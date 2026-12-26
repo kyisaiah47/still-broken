@@ -3,6 +3,7 @@ import {findAddresses, readBuilding, readOwner, readViolations, shift} from "./l
 import {closedByAge, countWaiting} from "./lib/city-count.js";
 import {checkReply, replyNote} from "./lib/check-reply.js";
 import {cliff} from "./cliff.js";
+import {pictureOf} from "./pictures.js";
 import {CHECKED, CITY_PHONE, OFFICES, RULES, SOURCES, sourceOf} from "./lib/facts.js";
 import {WINDOW_DAYS, checkMarks, cityDate, cleanUnit, longDate, readCase, readRecord, shortDate, todayInNewYork} from "./lib/rules.js";
 import {watchlistNote} from "./lib/services.js";
@@ -35,7 +36,7 @@ function h(tag, props = {}, ...kids) {
 }
 const ring = () => {
   const box = document.createElement("span");
-  box.innerHTML = '<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 4C34 1 5 9 4 22c-1 13 27 19 58 18 32-1 55-9 54-21C115 7 82 2 44 6"/></svg>';
+  box.innerHTML = '<svg class="ring" viewBox="2 2 30 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4"/></svg>';
   return box.firstChild;
 };
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -157,11 +158,14 @@ export function drawReplyCheck({ok, title, lines, records}) {
     h("p", {className: "small"}, "The page checks violation numbers, dates and days left. It does not check the rest of the reply."));
 }
 
+/** How soon the city can close it: red for the last 10 days, yellow for the last 30. */
+const tone = ({daysLeft}) => daysLeft === null || daysLeft === undefined ? "none" : daysLeft < 0 ? "past" : daysLeft <= 10 ? "soon" : daysLeft <= 30 ? "next" : "later";
 function rail(record) {
-  if (record.daysLeft === null || record.daysLeft === undefined) return h("p", {className: "days"}, "No 70-day limit");
+  if (record.daysLeft === null || record.daysLeft === undefined) return h("p", {className: "days words"}, "No 70-day limit");
   const gone = Math.min(WINDOW_DAYS, Math.max(0, WINDOW_DAYS - record.daysLeft));
-  const label = record.daysLeft < 0 ? "Day 70 has passed" : record.daysLeft === 0 ? "Last day today" : `${count(record.daysLeft, "day")} left`;
-  return [h("p", {className: "days"}, label), h("div", {className: "rail", "aria-hidden": "true"}, h("i", {style: `width:${gone / WINDOW_DAYS * 100}%`})), h("p", {className: "small"}, record.daysLeft < 0 ? `Was about ${brief(record.closesOn)}` : `Can close about ${brief(record.closesOn)}`)];
+  const label = record.daysLeft < 0 ? "Day 70 has passed" : record.daysLeft === 0 ? "Last day today" : null;
+  return [label ? h("p", {className: "days words"}, label) : h("p", {className: "days"}, h("b", {}, String(record.daysLeft)), h("span", {}, record.daysLeft === 1 ? " day left" : " days left")),
+    h("div", {className: "rail", "aria-hidden": "true"}, h("i", {style: `width:${gone / WINDOW_DAYS * 100}%`})), h("p", {}, record.daysLeft < 0 ? `Was about ${brief(record.closesOn)}` : `Can close about ${brief(record.closesOn)}`)];
 }
 
 function markPanel(record) {
@@ -225,9 +229,9 @@ async function cleanPhoto(file) {
 function line(record) {
   const marked = state.marks.has(record.id);
   const item = h("li", {className: `line${marked ? " marked" : ""}`, id: `v-${record.id}`},
-    h("div", {className: "circle"}, h("button", {type: "button", className: "no", "aria-pressed": String(marked), "aria-label": `${marked ? "Remove the circle from" : "Circle"} violation ${record.id}, ${record.topic.name}`, onclick: () => toggle(record)}, record.id, ring()), h("span", {className: "hint"}, marked ? "Not fixed" : "Tap to circle")),
-    h("div", {className: "what"}, h("h3", {}, record.topic.name), h("p", {className: "small"}, [where(record), record.class && `class ${record.class}`].filter(Boolean).join(" · ")), record.topic.look && h("p", {}, record.topic.look), h("details", {open: ["repair", "other", "nuisance"].includes(record.topic.key) || visible().filter(other => other.kind === "claimed" && other.topic.name === record.topic.name).length > 1}, h("summary", {}, "The city’s exact words"), h("p", {className: "city", lang: "en", translate: "no"}, record.plain)), listen(record.topic.name, button => aloud(button.closest(".line").querySelectorAll(".what > h3, .what > p, .when > p")))),
-    h("div", {className: "when"}, h("p", {className: "small"}, `Owner certified it ${brief(record.claimedOn)}`), rail(record), record.visit && h("p", {className: "visit"}, record.visit === "missed" ? "An inspector came and could not get in. That does not stop the clock." : "The city plans to check it. That does not stop the clock."), record.late && h("p", {className: "small"}, "Filed late, so it may stay open longer."), (record.special === "lead" || record.special === "mold") && h("p", {className: "small"}, "It still helps to tell the city.")));
+    h("div", {className: "circle"}, h("button", {type: "button", className: "no", "aria-pressed": String(marked), "aria-label": `${marked ? "Remove the circle from" : "Circle"} violation ${record.id}, ${record.topic.name}`, onclick: () => toggle(record)}, h("img", {src: pictureOf(record.topic), alt: "", width: 440, height: 440}), h("span", {className: "id"}, record.id), ring()), h("span", {className: "hint"}, marked ? "Not fixed" : "Tap to circle")),
+    h("div", {className: "what"}, h("h3", {}, record.topic.name), h("p", {className: "small"}, [where(record), record.class && `class ${record.class}`].filter(Boolean).join(" · ")), record.topic.look && h("p", {}, record.topic.look), h("details", {open: !matchMedia("(max-width:640px)").matches && (["repair", "other", "nuisance"].includes(record.topic.key) || visible().filter(other => other.kind === "claimed" && other.topic.name === record.topic.name).length > 1)}, h("summary", {}, "The city’s exact words"), h("p", {className: "city", lang: "en", translate: "no"}, record.plain)), listen(record.topic.name, button => aloud(button.closest(".line").querySelectorAll(".what > h3, .what > p, .when > p")))),
+    h("div", {className: `when ${tone(record)}`}, rail(record), h("p", {}, `Owner certified it ${brief(record.claimedOn)}`), record.visit && h("p", {className: "visit"}, record.visit === "missed" ? "An inspector came and could not get in. That does not stop the clock." : "The city plans to check it. That does not stop the clock."), record.late && h("p", {}, "Filed late, so it may stay open longer."), (record.special === "lead" || record.special === "mold") && h("p", {}, "It still helps to tell the city.")));
   if (marked) item.append(markPanel(record));
   return item;
 }
@@ -276,20 +280,21 @@ function renderCase() {
   const unitAsk = (!state.unit || unlisted) && hidden().length ? h("form", {className: "ask-unit", onsubmit: event => { event.preventDefault(); const value = event.target.elements.own.value; if (!cleanUnit(value)) return; $("#unit").value = value; state.unit = cleanUnit(value); state.list = readCase(state.building, {today: todayInNewYork(), unit: state.unit}); renderCase(); $("#case-title").focus(); }}, h("label", {for: "own"}, unlisted ? `The city has no recent records for apartment ${state.unit}. It may write yours another way, such as 2A for A2. Try it here.` : `${count(others, "more claim")} and ${count(hidden().length - others, "other record")} are inside apartments. Which one is yours?`), h("input", {id: "own", name: "own", maxlength: "12", autocomplete: "off"}), h("button", {}, "Show mine")) : null;
   const watch = building.buildingId ? watchlistNote(building.buildingId, todayInNewYork()) : null;
   const helper = `{{RECORDS}}/?building=${building.buildingId}`;
-  box.replaceChildren(...[
+  box.replaceChildren(h("div", {className: "wrap"}, [
     state.practice && h("p", {className: "practice"}, h("strong", {}, "Example building. "), state.savedCopy ? `This is a saved copy of the city’s records from ${longDate(state.savedCopy.on)}. ` : "These are its real city records. ", "Try everything, but don’t send a challenge for a home that isn’t yours."),
     h("div", {className: "case-head"}, h("p", {className: "case-address"}, h("span", {translate: "no"}, addressLine(building.place, state.unit)), building.buildingId && ` · city building number ${building.buildingId}`), h("h2", {id: "case-title", tabIndex: -1}, title), h("p", {}, text)),
     watch?.listed && h("p", {className: "watch"}, watch.text, " ", h("a", {href: SOURCES.watchlist.url}, "Read about the list")),
     building.buildingId && h("p", {className: "track"}, h("a", {href: helper}, "How did this owner’s other claims turn out?"), " Counted from the city’s records on our partner site, Tenant Records."),
     unitAsk,
     claims.length ? h("ol", {className: "lines"}, claims.map(line)) : null,
+    claims.length ? h("div", {id: "access", className: "access"}) : null,
     claims.length ? h("div", {className: "makebar", id: "makebar"}) : null,
     building.known && building.buildingId ? h("div", {className: "groups"}, ["rejected", "found", "overdue", "open", "visit", "unknown", "closed"].map(group)) : null,
     h("p", {className: "source"}, `Read from `, h("a", {href: SOURCES.data.url, translate: "no"}, "NYC Open Data"), ` ${clock(state.readAt)}. The city updates it daily. The record shows what the owner claimed. It cannot show if the repair was really made, so only someone who looks can say.`,
       state.unit && hidden().length ? ` ${count(hidden().length, "record")} in other apartments ${hidden().length === 1 ? "is" : "are"} not shown.` : "",
       building.otherBuildings ? ` This lot has ${count(building.otherBuildings, "other building")}. We left ${building.otherBuildings === 1 ? "it" : "them"} out.` : "",
       building.closed === null ? " We could not read recently closed records just now." : "", building.openCapped ? " This building has more than 5,000 open records, so the list may be incomplete." : ""),
-  ].filter(Boolean));
+  ]));
   box.hidden = false;
   renderBar();
 }
@@ -299,7 +304,9 @@ function renderBar(message = "") {
   if (!bar) return;
   const n = state.marks.size;
   bar.classList.toggle("on", n > 0);
-  bar.replaceChildren(...[h("p", {role: "status"}, message || (n ? `${count(n, "repair")} circled` : "Nothing circled yet")), n > 0 && h("label", {className: "access"}, h("input", {type: "checkbox", checked: state.access, onchange: event => { state.access = event.target.checked; if (state.pack) { state.pack = null; renderPack(); } }}), "I can let an inspector in"), h("button", {type: "button", className: "main", disabled: n === 0 || state.busy, onclick: press}, state.busy ? "Checking with the city…" : "Make my challenge")].filter(Boolean));
+  $("#access").hidden = n === 0;
+  if (n && !$("#access input")) $("#access").replaceChildren(h("label", {}, h("input", {type: "checkbox", checked: state.access, onchange: event => { state.access = event.target.checked; if (state.pack) { state.pack = null; renderPack(); } }}), h("span", {}, "I can let an inspector in")));
+  bar.replaceChildren(...[h("p", {role: "status"}, message || (n ? `${count(n, "repair")} circled` : "Nothing circled yet")), h("button", {type: "button", className: "main", disabled: n === 0 || state.busy, onclick: press}, state.busy ? "Checking with the city…" : "Make my challenge")].filter(Boolean));
 }
 
 async function press() {
@@ -340,12 +347,13 @@ function renderPack() {
       keepEnglish(() => h("article", {className: "sheet", lang: "en"}, h("p", {className: "tab"}, "City copy"), stamp(), h("h3", {}, "Tenant challenge: repairs not made"), h("p", {className: "small"}, "This is not the city’s own form. If you got form CIV-14 in the mail, circle these same numbers on it too."),
         h("dl", {className: "boxes"}, [["To", `HPD Code Enforcement, ${office.borough}`], ["Address", pack.where], ["Building no.", pack.buildingId], ["Date", shortDate(pack.madeOn)]].map(([label, value]) => h("div", {}, h("dt", {}, label), h("dd", {}, value)))),
         table, h("p", {}, `The violations circled above have not been corrected. I challenge the owner’s certification and ask for a reinspection.${pack.access ? " I can let the inspector in." : ""}`), sign(["Name", "Phone", "Signature", "Date signed"]), photos.length ? h("div", {className: "evidence"}, h("h4", {}, "Photos"), photos) : null)),
-      h("article", {className: "sheet yours"}, h("p", {className: "tab"}, "Your copy"), stamp(), h("h3", {}, "What to do, in order"), listen("What to do, in order", button => aloud(button.closest(".sheet").querySelectorAll(".todo > li"))),
+      h("div", {className: "side"}, h("article", {className: "sheet yours"}, h("p", {className: "tab"}, "Your copy"), stamp(), h("h3", {}, "What to do, in order"), listen("What to do, in order", button => aloud(button.closest(".sheet").querySelectorAll(".todo > li"))),
         h("ol", {className: "todo"}, pack.steps.map(step => h("li", {}, h("strong", {}, step.title), step.when && h("time", {datetime: step.when}, shortDate(step.when)), h("p", {}, step.text)))),
         h("h4", {}, "Where it goes"), h("p", {}, `Challenge line ${CITY_PHONE.number}. ${office.borough} office ${office.phone}, ${places}. ${pack.email.toNote}`),
         h("h4", {}, "What to say on the phone"), keepEnglish(() => h("p", {className: "script", lang: "en"}, pack.phone)), inSpanish() && h("p", {className: "script small"}, pack.phone), h("h4", {}, "Write down"), sign(["Date called", "Who answered", "Inspection date"])),
-      keepEnglish(() => h("article", {className: "sheet mail", lang: "en"}, h("p", {className: "tab"}, "Email to the city"), stamp(), h("p", {className: "small"}, `To: ${pack.email.to ?? "the address on your notice"}`), h("p", {}, h("strong", {}, pack.email.subject)), h("pre", {}, pack.email.body), h("div", {className: "actions"}, mail, copyButton(pack.email.body, "Copy the email")))),
-      keepEnglish(() => h("article", {className: "sheet letter", lang: "en"}, h("p", {className: "tab"}, "Letter to the owner"), stamp(), state.practice ? h("p", {className: "small"}, "For your own home, this is filled from the building’s city registration.") : pack.owner.to.length ? h("p", {className: "small"}, "Names and addresses from the building’s city registration.") : h("p", {className: "small"}, "We could not read the owner’s registered address. Use the one on your lease or rent bill."), h("pre", {}, pack.owner.body), h("div", {className: "actions"}, copyButton(pack.owner.body, "Copy the letter"))))),
+        h("img", {className: "pack-picture", src: "./img/mailing.webp", alt: "", loading: "lazy"})),
+      h("div", {className: "side"}, keepEnglish(() => h("article", {className: "sheet mail", lang: "en"}, h("p", {className: "tab"}, "Email to the city"), stamp(), h("p", {className: "small"}, `To: ${pack.email.to ?? "the address on your notice"}`), h("p", {}, h("strong", {}, pack.email.subject)), h("pre", {}, pack.email.body), h("div", {className: "actions"}, mail, copyButton(pack.email.body, "Copy the email")))),
+      keepEnglish(() => h("article", {className: "sheet letter", lang: "en"}, h("p", {className: "tab"}, "Letter to the owner"), stamp(), state.practice ? h("p", {className: "small"}, "For your own home, this is filled from the building’s city registration.") : pack.owner.to.length ? h("p", {className: "small"}, "Names and addresses from the building’s city registration.") : h("p", {className: "small"}, "We could not read the owner’s registered address. Use the one on your lease or rent bill."), h("pre", {}, pack.owner.body), h("div", {className: "actions"}, copyButton(pack.owner.body, "Copy the letter")))))),
     keepBox(), h("p", {className: "source"}, "Rules: ", h("a", {href: SOURCES.law.url, translate: "no"}, `${SOURCES.law.title}(f)`), ", ", h("a", {href: SOURCES.report.url}, "the city’s 2025 report"), " and ", h("a", {href: SOURCES.court.url}, "Housing Court"), `, read ${longDate(CHECKED)}. General information, not legal advice.`)));
   box.hidden = false;
 }
@@ -370,14 +378,14 @@ function keepBox() {
 function renderKept(changes, message) {
   const kept = readKept(), box = $("#saved");
   if (!kept) { box.hidden = true; return; }
-  box.replaceChildren(h("h2", {}, `Your challenge for ${kept.where}`), h("p", {role: "status"}, message ?? `${count(kept.items.length, "repair")}, saved ${longDate(kept.savedOn)}.`),
+  box.replaceChildren(h("div", {className: "wrap"}, h("h2", {}, `Your challenge for ${kept.where}`), h("p", {role: "status"}, message ?? `${count(kept.items.length, "repair")}, saved ${longDate(kept.savedOn)}.`),
     changes && h("ul", {}, changes.map(item => h("li", {className: item.changed ? "changed" : ""}, h("span", {className: "city"}, item.id), h("span", {}, h("strong", {}, item.name), h("small", {}, item.changed ? "Changed. " : "", item.text))))),
     h("div", {className: "actions"}, h("button", {type: "button", onclick: async () => {
       const fresh = await readViolations(kept.items.map(item => item.id));
       if (!fresh.ok) return renderKept(null, `${fresh.message} Try again later.`);
       const list = changesSince(kept.items, fresh.value, readRecord, todayInNewYork()), n = list.filter(item => item.changed || !item.to).length;
       renderKept(list, n ? `The city changed ${n} of ${list.length}.` : `No changes yet, as of ${clock(fresh.at)}.`);
-    }}, "Check for changes"), h("button", {type: "button", className: "quiet", onclick: () => { localStorage.removeItem(KEEP); box.hidden = true; }}, "Forget it")));
+    }}, "Check for changes"), h("button", {type: "button", className: "quiet", onclick: () => { localStorage.removeItem(KEEP); box.hidden = true; }}, "Forget it"))));
   box.hidden = false;
 }
 
@@ -387,8 +395,22 @@ async function showRecorded() {
   if (!box) return;
   try {
     const {ranOn, model, chats} = await (await fetch(new URL("./recorded.json", import.meta.url))).json();
-    box.replaceChildren(h("p", {className: "small"}, `Recorded ${longDate(ranOn)} on this site, with ${model} as the AI model and a scripted visitor. Nothing here is live, and the city’s records may have changed since.`),
-      ...keepEnglish(() => chats.map((chat, index) => h("details", {lang: "en", open: index === 0}, h("summary", {}, chat.about), h("ol", {}, chat.log.map(({who, text}) => h("li", {className: `by-${who.toLowerCase()}`}, h("b", {}, who), h("p", {}, text)))), h("p", {className: "small"}, `What the agents did: ${chat.calls.map(call => call.tool.replace("website_", "").replaceAll("_", " ")).join(", then ") || "nothing"}. Repairs circled at the end: ${chat.circled.length}.`)))));
+    const say1 = ({who, text}) => {
+      // A table in the reply was saved with tabs between its cells, so it is drawn as a table again.
+      const parts = text.split(/((?:^[^\n]*\t[^\n]*(?:\n|$))+)/m).filter(part => part.trim());
+      const words = h("div", {className: "said", translate: "no"}, parts.map(part => part.includes("\t")
+        ? h("table", {}, part.trim().split("\n").map((row, index) => h("tr", {}, row.split("\t").map(cell => h(index ? "td" : "th", {}, cell)))))
+        : h("p", {}, part.trim())));
+      const long = text.length > 420;
+      if (long) words.classList.add("cut");
+      return h("li", {className: `by-${who.toLowerCase()}`}, h("b", {}, who), words, long && h("button", {type: "button", className: "more", onclick: event => { words.classList.remove("cut"); event.target.remove(); }}, "Show all"));
+    };
+    const did = chat => h("p", {className: "small"}, h("span", {}, `What the agents did: ${chat.calls.map(call => call.tool.replace("website_", "").replaceAll("_", " ")).join(", then ") || "nothing"}.`), " ", h("span", {}, `Repairs circled at the end: ${chat.circled.length}.`));
+    const talk = chat => [h("ol", {className: "chat"}, chat.log.map(say1)), did(chat)];
+    const [first, ...rest] = chats;
+    box.replaceChildren(h("div", {className: "chat-box"}, h("p", {className: "chat-about"}, first.about), talk(first)),
+      h("details", {className: "more-chats"}, h("summary", {}, `Read ${rest.length} more real chats`), rest.map(chat => h("details", {}, h("summary", {}, chat.about), talk(chat)))),
+      h("p", {className: "small"}, `Recorded ${longDate(ranOn)} on this site, with ${model} as the AI model and a scripted visitor. Nothing here is live, and the city’s records may have changed since.`));
   } catch { box.replaceChildren(h("p", {}, "The recordings could not load.")); }
 }
 
@@ -399,7 +421,7 @@ async function showNow() {
   if (!reply.ok) return;
   counted = reply;
   const n = value => value.toLocaleString("en-US");
-  $("#now").textContent = say(`Today ${n(reply.value.waiting)} repairs in the city wait on the owner’s word. ${n(reply.value.week)} of them reach day 70 within a week.`);
+  $("#now").replaceChildren(h("b", {}, n(reply.value.waiting)), " ", h("span", {}, "repairs in the city wait on the owner’s word today."), " ", h("span", {}, `${n(reply.value.week)} of them reach day 70 within a week.`));
   $("#now").hidden = false;
 }
 async function showCliff() {
@@ -463,3 +485,7 @@ function start() {
   if (new URLSearchParams(location.search).get("example") === "1") document.querySelector("[data-sample]").click();
 }
 if (inBrowser) start();
+
+// A link to the assistant opens it, because it is folded until someone asks for it.
+const openLive = () => { if (location.hash === "#live") { $("#live").open = true; $("#live").scrollIntoView(); } };
+if (inBrowser) { addEventListener("hashchange", openLive); openLive(); }

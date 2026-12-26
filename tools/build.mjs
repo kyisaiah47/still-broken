@@ -52,7 +52,7 @@ for (const [name, site] of Object.entries(SITES)) {
     allowed_peers: site.peers,
     peer_policy: {mode: "closed", deny_origins: [], note: site.peers.length ? "Calls the partner sites in allowed_peers only after the visitor agrees." : "Calls no other site."},
     agent_mcp: {protocol: "nsdeploy-agent-mcp/v1", network: site.network, front_man: site.front, available: false, reason: "This is a static bundle; a public MCP facade requires an application host."},
-    theme: {primary: "#17233a"},
+    theme: {primary: "#0f5a47"},
     linking: {protocol: "nsdeploy-link/v1", exports: [{network: site.network, front_man: site.front, aliases: [site.network, site.front], url: site.network}], imports: [], link_updates: {mode: "browser-local"}},
     deployment: {mode: "static", self_contained_runtime: true, browser_mock: false, direct_byok: true, direct_mcp_requires_cors: true, public_mcp_facade: false},
     actions: {version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html", agentTools: site.tools},

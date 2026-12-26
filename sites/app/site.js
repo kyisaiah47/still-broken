@@ -48,6 +48,7 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      document.querySelector("#ns-input")?.setAttribute("aria-label", "Your message");
       AssistantMount.watchReplies();
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
@@ -59,6 +60,7 @@ export class AssistantMount {
         : "Assistant connected to this page.");
       if (!needsKey) {
         AssistantMount.greet();
+        document.querySelector("#live").open = true;
       }
       return booted.engine;
     } catch (error) {

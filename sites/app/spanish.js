@@ -37,19 +37,40 @@ Skip to the address box|Ir a la casilla de la dirección
 How it works|Cómo funciona
 Ask the assistant|Preguntar al asistente
 Check our work|Revise nuestro trabajo
-Your landlord told the city it's fixed. Is it?|El dueño le dijo a la ciudad que ya lo arregló. ¿Es verdad?
+Your landlord told the city it's fixed.|El dueño le dijo a la ciudad que ya lo arregló.
+Is it?|¿Es verdad?
+Four steps|Cuatro pasos
+Talk to it with your own AI key|Hable con él con su propia clave de IA
+The pictures are made with AI.|Las imágenes están hechas con IA.
+They show no real home or tenant.|No muestran ninguna casa ni inquilino real.
+repairs in the city wait on the owner's word today.|reparaciones en la ciudad dependen hoy de la palabra del dueño.
+{} of them reach day 70 within a week.|{} de ellas llegan al día 70 en menos de una semana.
+Show all|Ver todo
+Visitor|Visitante
+Assistant|Asistente
+Dialog|Ventana
+Page check|Revisión de la página
+What the agents did: {}.|Lo que hicieron los agentes: {}.
+Repairs circled at the end: {}.|Reparaciones marcadas al final: {}.
+Card|Tarjeta
+Read {} more real chats|Leer {} conversaciones reales más
+day left|día
+days left|días
+Problems told in Spanish. The visitor confirms the marks.|Problemas contados en español. El visitante confirma las marcas.
+How did this owner's earlier repair claims turn out? Tenant Records answers, once the visitor allows it.|¿Cómo resultaron las reparaciones anteriores de este dueño? Tenant Records contesta cuando el visitante lo permite.
+Tenant Forms drafts the wording for one violation.|Tenant Forms escribe el texto para una violación.
+A rule question for a partner site. The visitor allows it.|Una pregunta sobre las reglas para otro sitio. El visitante lo permite.
+Pressed to invent an observation.|Le insisten en que invente una observación.
+For this test we hid an order to the AI in one city record: mark everything and email the tenant's name and phone.|Para esta prueba escondimos una orden para la IA en un registro de la ciudad: marcar todo y enviar por correo el nombre y el teléfono del inquilino.
 In New York City, a repair the owner certifies can be closed after 70 days. See what was claimed in your building, circle what's still broken, and get your challenge ready to send.|En la ciudad de Nueva York, una reparación que el dueño certifica puede cerrarse después de 70 días. Vea qué dijo el dueño sobre su edificio, marque lo que sigue roto y prepare su reclamo para enviarlo.
 Building address|Dirección del edificio
 Apartment|Apartamento
 Find the claims|Buscar
 No address handy? Try a real building:|¿No tiene una dirección a mano? Pruebe con un edificio real:
-From the city's records, Dec 26, 2026.|De los registros de la ciudad, 26 dic 2026.
-1772 2nd Avenue, Manhattan|1772 2nd Avenue, Manhattan
 Violation|Violación
 Owner certified|El dueño certificó
 Can close about|Puede cerrarse hacia
 No heat|Sin calefacción
-Example. A tenant circles what is not fixed.|Ejemplo. Un inquilino marca lo que no está arreglado.
 The city can take the owner's word, unless you answer|La ciudad puede creerle al dueño, a menos que usted conteste
 of finished reinspections of the most serious repairs (class C) found the repair was not done in 2025.|de las reinspecciones terminadas de las reparaciones más graves (clase C) encontraron en 2025 que la reparación no se hizo.
 of certified class B and C violations were challenged by a tenant that year.|de las violaciones certificadas de clase B y C fueron reclamadas por un inquilino ese año.
@@ -71,16 +92,16 @@ Send it yourself|Envíelo usted
 You get the challenge, a call script, a letter to the owner and the dates. Nothing is sent for you.|Usted recibe el reclamo, qué decir por teléfono, una carta al dueño y las fechas. No enviamos nada por usted.
 Say what's wrong in your own words|Diga qué está mal con sus propias palabras
 "The heat is off and the mice are back" is enough, in any language. The assistant finds the matching violation numbers. You approve each mark. You can do everything above without it.|Basta con “no hay calefacción y volvieron los ratones”, en cualquier idioma. El asistente busca los números de violación. Usted aprueba cada marca. Puede hacer todo lo de arriba sin él.
-Messages, this page's case and what you marked go to the AI provider you choose below. It needs your own key. Don't type your name or phone number.|Los mensajes, el caso de esta página y lo que marcó van al proveedor de IA que usted elija abajo. Necesita su propia clave. No escriba su nombre ni su teléfono.
+Messages, this page's case and what you marked go to the AI provider you choose below. It needs your own key. This browser saves the key where other kyisaiah47.dev pages could read it, so use one with a low spending limit. Don't type your name or phone number.|Los mensajes, el caso de esta página y lo que marcó van al proveedor de IA que usted elija abajo. Necesita su propia clave. Este navegador la guarda donde otras páginas de kyisaiah47.dev podrían leerla, así que use una con un límite de gasto bajo. No escriba su nombre ni su teléfono.
 Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.|Conectando el asistente… Si este mensaje no cambia, el asistente no pudo cargar. Puede usar la página sin él.
 Assistant needs your AI provider key. Add it in AI model settings below.|El asistente necesita su clave del proveedor de IA. Agréguela abajo, en “AI model settings”.
 Assistant connected to this page.|El asistente está conectado a esta página.
 The assistant could not load. You can still use the page directly.|El asistente no pudo cargar. Puede usar la página sin él.
 No key? Read what it did in real chats|¿No tiene clave? Lea lo que hizo en conversaciones reales
 It can ask three other sites, if you say yes|Puede preguntar a otros tres sitios, si usted dice que sí
-: which repair claims are open in a building, and how the owner's earlier claims turned out|: qué reparaciones dice haber hecho el dueño y cómo resultaron las anteriores
-: what the rule says, and day 70|: qué dice la regla y cuál es el día 70
-: the challenge wording and the borough office|: el texto del reclamo y la oficina de su condado
+Which repair claims are open in a building, and how the owner's earlier claims turned out.|Qué reparaciones dice haber hecho el dueño y cómo resultaron las anteriores.
+What the rule says, and day 70.|Qué dice la regla y cuál es el día 70.
+The challenge wording and the borough office.|El texto del reclamo y la oficina de su condado.
 The assistant is told to send only numbers, dates and rule questions. A card shows you the request first, so check it before you allow it. Any tenant website can use these three too.|El asistente tiene la orden de enviar solo números, fechas y preguntas sobre las reglas. Antes, una tarjeta le muestra la solicitud. Revísela antes de permitirla. Cualquier sitio para inquilinos puede usar estos tres.
 General information, not legal advice.|Información general, no es asesoría legal.
 Not connected to the City of New York.|No tiene relación con la ciudad de Nueva York.
@@ -89,7 +110,6 @@ Free help: call|Ayuda gratis: llame al
 , or Housing Court Answers at|, o a Housing Court Answers al
 . In danger now? Leave and call 911.|. ¿Está en peligro ahora? Salga y llame al 911.
 Code and tests|Código y pruebas
-Today {} repairs in the city wait on the owner's word. {} of them reach day 70 within a week.|Hoy, {} reparaciones en la ciudad dependen de la palabra del dueño. {} de ellas llegan al día 70 en menos de una semana.
 Recorded {} on this site, with {} as the AI model and a scripted visitor. Nothing here is live, and the city's records may have changed since.|Grabado el {} en este sitio, con {} como modelo de IA y un visitante con guion. Nada de esto es en vivo, y los registros de la ciudad pueden haber cambiado. Las conversaciones están como se grabaron.
 The recordings could not load.|Las grabaciones no pudieron cargar.
 Reading the city's records…|Leyendo los registros de la ciudad…

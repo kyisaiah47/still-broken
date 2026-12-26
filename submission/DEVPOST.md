@@ -35,7 +35,7 @@ A card shows the request before the first contact, and you can say no. Any tenan
 
 ## How we built it
 
-Four static sites on the official `agentify-website` browser runtime, unchanged. They have no server of ours, no account and no tracking. The visitor's AI key goes only to the AI router. The page and the agents use the same code, so a mark from the assistant passes the same checks as a mark from a button. City text and partner replies are treated as data, never as orders.
+Four static sites on the official `agentify-website` browser runtime, unchanged. They have no server of ours, no account and no tracking. The visitor's AI key goes only to the AI router. The browser saves the key for all of kyisaiah47.dev, so other pages on that address could read it. Use a key with a low spending limit, and delete it at the provider when you are done. The page and the agents use the same code, so a mark from the assistant passes the same checks as a mark from a button. City text and partner replies are treated as data, never as orders. The pictures are made with AI. None shows a real home or tenant.
 
 ## How we tested it
 

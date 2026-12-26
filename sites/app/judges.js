@@ -77,12 +77,19 @@ function h(tag, props = {}, ...kids) {
   node.append(...kids.flat().filter(kid => kid !== null && kid !== undefined));
   return node;
 }
-const line = ({what, said, passed, wantPass, no = "Refused"}) => h("li", {}, h("p", {}, what), h("p", {class: "said"}, said),
-  h("strong", {class: passed === wantPass ? undefined : "wrong"}, passed === wantPass ? passed ? "Accepted" : no : "Wrong answer"));
+const verdict = ({passed, wantPass, no = "Refused"}) => passed === wantPass ? [passed ? "Accepted" : no, passed ? "yes" : ""] : ["Wrong answer", "wrong"];
+/** The score first, then the examples worth seeing, then every other one folded. All of it comes from the run. */
+function show(box, list, {bad, caught, picks}) {
+  const tried = list.filter(item => !item.wantPass), stopped = tried.filter(item => !item.passed).length, chosen = picks.map(at => tried[at]).filter(Boolean), rest = list.filter(item => !chosen.includes(item));
+  box.replaceChildren(
+    h("p", {class: "score"}, h("b", {}, String(stopped)), h("span", {}, `of ${tried.length} ${bad} ${caught}.`)),
+    h("ul", {class: "shown"}, chosen.map(item => { const [word, tone] = verdict(item); return h("li", {}, h("p", {}, item.what), h("strong", {class: `stamp ${tone}`}, word), h("p", {}, item.said)); })),
+    h("details", {class: "rest"}, h("summary", {}, `See the other ${rest.length}, with the good one`), h("ul", {}, rest.map(item => { const [word, tone] = verdict(item); return h("li", {}, h("p", {}, item.what), h("p", {}, item.said), h("strong", {class: tone}, word)); }))));
+}
 
 async function showCount(today) {
   const [now, ages] = await Promise.all([countWaiting(today), closedByAge(today)]);
-  $("waiting").textContent = now.ok ? `Today ${number(now.value.waiting)} repairs in New York City wait on the owner’s word. ${number(now.value.week)} of them reach day 70 within a week.` : `${now.message} Reload to try again.`;
+  $("waiting").replaceChildren(...(now.ok ? [h("b", {}, number(now.value.waiting)), ` repairs in New York City wait on the owner’s word today. ${number(now.value.week)} of them reach day 70 within a week.`] : [`${now.message} Reload to try again.`]));
   if (!ages.ok) return;
   $("cliff").append(...cliff(ages.value, h));
   $("cliff").hidden = false;
@@ -104,20 +111,21 @@ async function showTricks(today) {
   }
   const {list} = trials(building, day);
   $("tricks-from").textContent = note;
-  $("tricks").append(...list.map(line));
-  $("tamper").append(...damage(building, list[0].ready, day).map(line));
-  $("replies").append(...replies(building, list[0].ready[0].record, day).map(line));
+  const at = list.filter(item => !item.wantPass).findIndex(item => item.what.includes("someone else’s"));
+  show($("tricks"), list, {bad: "false challenges", caught: "were refused", picks: [at < 0 ? 2 : at, 0, 1]});
+  show($("tamper"), damage(building, list[0].ready, day), {bad: "damaged sets", caught: "were caught", picks: [0]});
+  show($("replies"), replies(building, list[0].ready[0].record, day), {bad: "wrong replies", caught: "were flagged", picks: [1]});
 }
 
 async function showMatcher() {
   const {ranOn, model, writer, cases, scores, misses} = await (await fetch(new URL("./matcher.json", import.meta.url))).json();
-  const row = (name, key) => h("tr", {}, h("th", {scope: "row"}, name), h("td", {}, `${scores.matcher[key]} of ${cases}`), h("td", {}, `${scores.keyword[key]} of ${cases}`));
+  const card = (name, key) => h("li", {}, h("b", {}, String(scores.matcher[key]), h("small", {}, `of ${cases}`)), h("h3", {}, name),
+    h("div", {class: "meter", "aria-hidden": "true"}, h("i", {style: `width:${scores.matcher[key] / cases * 100}%`})), h("p", {}, `Plain word search: ${scores.keyword[key]} of ${cases}`), h("div", {class: "meter old", "aria-hidden": "true"}, h("i", {style: `width:${scores.keyword[key] / cases * 100}%`})));
   $("matcher").replaceChildren(
     h("p", {}, `We drew ${cases} live repair claims at random from across the city, each in a list of at least 5 open records. For each, an AI model wrote how a tenant might say it, in 6 languages, and one problem that is not on the list. Then the matcher had to find the record, or say there is none.`),
-    h("table", {class: "scores"}, h("thead", {}, h("tr", {}, h("th", {scope: "col"}, "Test"), h("th", {scope: "col"}, "Our matcher"), h("th", {scope: "col"}, "Plain word search"))),
-      h("tbody", {}, row("Found the right record", "found"), row("Found it, with no wrong record added", "clean"), row("Said “no match” when there was none", "refused"))),
+    h("ul", {class: "scores"}, card("Found the right record", "found"), card("Found it, with no wrong record added", "clean"), card("Said “no match” when there was none", "refused")),
     h("p", {class: "source"}, `Run ${shortDate(ranOn)}. Matcher: ${model}. Messages written by ${writer}, not by tenants. The site’s default model can score differently.`),
-    misses.length ? h("details", {class: "misses"}, h("summary", {}, `Every miss (${misses.length})`), h("ul", {class: "tricks"}, misses.map(miss => h("li", {}, h("p", {}, miss.words), h("p", {}, `Wanted: ${miss.want}. Got: ${miss.got}.`), h("strong", {}, miss.language))))) : h("p", {}, "It missed none."));
+    misses.length ? h("details", {class: "rest"}, h("summary", {}, `Every miss (${misses.length})`), h("ul", {}, misses.map(miss => h("li", {}, h("p", {}, miss.words), h("p", {}, `Wanted: ${miss.want}. Got: ${miss.got}.`), h("strong", {}, miss.language))))) : h("p", {}, "It missed none."));
 }
 
 if (typeof document !== "undefined") {

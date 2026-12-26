@@ -5,108 +5,124 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Still Broken | Answer a false repair claim in New York City</title>
 <meta name="description" content="Your landlord told the city it's fixed. See which repairs were certified, how many days are left, and make your challenge.">
-<meta name="theme-color" content="#f7f9fa">
+<meta name="theme-color" content="#0f5a47">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Still Broken">
 <meta property="og:description" content="Your landlord told the city it's fixed. Is it?">
 <meta property="og:image" content="{{APP}}/preview.png">
-<meta property="og:image:alt" content="A city repair form with one violation number circled in red pen.">
+<meta property="og:image:alt" content="A New York apartment with a ruined ceiling, circled in red pen.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preload" href="./fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 <script type="module" src="./site.js"></script>
 </head>
 <body>
 <a class="skip" href="#find">Skip to the address box</a>
-<header class="bar wrap">
-  <a class="brand" href="./" translate="no"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Still Broken</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#assistant">Ask the assistant</a><a class="proof" href="./judges.html">Check our work</a><button type="button" id="language" lang="es" translate="no">Español</button></nav>
+<header class="bar dark">
+  <a class="brand" href="./" translate="no"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Still Broken</a>
+  <nav aria-label="Page"><a class="wide" href="#how">How it works</a><a class="wide" href="#assistant">Ask the assistant</a><a class="narrow-off" href="./judges.html">Check our work</a><button type="button" id="language" lang="es" translate="no">Español</button></nav>
 </header>
 <main>
-  <section class="hero wrap" aria-labelledby="title">
-    <div>
-      <h1 id="title">Your landlord told the city it’s fixed. Is it?</h1>
+  <section class="hero dark" aria-labelledby="title">
+    <div class="scene" aria-hidden="true">
+      <picture><source media="(max-width:900px)" srcset="./img/hero-tall.webp"><img src="./img/hero-wide.webp" alt="" fetchpriority="high"></picture>
+      <svg class="scene-ring wide-ring" viewBox="0 0 1536 1024" preserveAspectRatio="xMaxYMid slice"><path pathLength="1" d="M1326 119C1204 98 1123 205 1137 334C1150 463 1258 527 1367 506C1475 484 1542 377 1515 248C1488 141 1394 98 1272 141"/></svg>
+      <svg class="scene-ring tall-ring" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMin slice"><path pathLength="1" d="M705 169C522 142 400 276 420 437C441 598 603 679 766 652C929 625 1031 491 990 330C949 196 807 142 624 196"/></svg>
+    </div>
+    <div class="wrap hero-in">
+      <h1 id="title">Your landlord told the city it’s fixed. <em>Is it?</em></h1>
       <p class="lede">In New York City, a repair the owner certifies can be closed after 70 days. See what was claimed in your building, circle what’s still broken, and get your challenge ready to send.</p>
       <form id="find" novalidate>
         <div class="field grow"><label for="address">Building address</label><input id="address" name="address" autocomplete="street-address" maxlength="120" placeholder="490 East 189 Street, Bronx" aria-describedby="find-message"></div>
         <div class="field"><label for="unit">Apartment</label><input id="unit" name="unit" autocomplete="off" maxlength="12" placeholder="28"></div>
         <button class="main" type="submit">Find the claims</button>
+        <p id="find-message" class="message" role="status"></p>
+        <div id="choices"></div>
       </form>
-      <p id="find-message" class="message" role="status"></p>
-      <div id="choices"></div>
       <p class="try">No address handy? Try a real building:</p>
       <p class="samples" translate="no"><button type="button" data-sample="0">490 East 189 St, Bronx</button> <button type="button" data-sample="1">1772 2nd Ave, Manhattan</button> <button type="button" data-sample="2">691 Linden Blvd, Brooklyn</button></p>
     </div>
-    <figure class="slip">
-      <table>
-        <caption>From the city’s records, Dec 26, 2026.<br>1772 2nd Avenue, Manhattan</caption>
-        <thead><tr><th scope="col">Violation</th><th scope="col">Owner certified</th><th scope="col">Can close about</th></tr></thead>
-        <tbody>
-          <tr><td><span class="no">19403276</span><small>Access to the heating system</small></td><td>Nov 25</td><td>Feb 3</td></tr>
-          <tr><td><span class="no ringed">19403277<svg class="ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d="M70 4C34 1 5 9 4 22c-1 13 27 19 58 18 32-1 55-9 54-21C115 7 82 2 44 6"/></svg></span><small>No heat</small></td><td>Dec 2</td><td>Feb 10</td></tr>
-        </tbody>
-      </table>
-      <figcaption>Example. A tenant circles what is not fixed.</figcaption>
-    </figure>
   </section>
 
-  <section id="saved" class="wrap" hidden></section>
-  <section id="case" class="wrap" aria-labelledby="case-title" hidden></section>
-  <section id="pack" aria-labelledby="pack-title" hidden></section>
+  <section id="saved" hidden></section>
+  <section id="case" aria-labelledby="case-title" hidden></section>
+  <section id="pack" class="dark" aria-labelledby="pack-title" hidden></section>
 
-  <section id="how" class="wrap how" aria-labelledby="how-title">
-    <div class="how-top">
-      <div><h2 id="how-title">The city can take the owner’s word, unless you answer</h2><p id="now" class="now" hidden></p></div>
-      <figure id="cliff" hidden></figure>
+  <section id="how" class="city dark" aria-labelledby="how-title">
+    <img class="backdrop" src="./img/building.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 id="how-title">The city can take the owner’s word, unless you answer</h2>
+      <p id="now" class="now" hidden></p>
+      <figure id="cliff" class="chart" hidden></figure>
     </div>
-    <dl class="numbers">
-      <div><dt>32%</dt><dd>of finished reinspections of the most serious repairs (class C) found the repair was not done in 2025.</dd></div>
-      <div><dt>1%</dt><dd>of certified class B and C violations were challenged by a tenant that year.</dd></div>
-      <div><dt>70 days</dt><dd>is how long the city has to find the claim false before the violation counts as corrected.</dd></div>
-    </dl>
-    <p>A planned visit, or an inspector who could not get in, does not stop the 70 days. If the building is being sold or refinanced, it can be 30 days instead, and then the city must reinspect.</p>
-    <p class="source">Sources: <a href="https://www.nyc.gov/assets/hpd/downloads/pdfs/services/certification-of-corrections-cy25.pdf">the city’s 2025 certification report</a> and <a translate="no" href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267">NYC Administrative Code § 27-2115</a>, read Dec 26, 2026.</p>
+  </section>
+
+  <dl class="numbers">
+    <div><dt>32%</dt><dd>of finished reinspections of the most serious repairs (class C) found the repair was not done in 2025.</dd></div>
+    <div><dt>1%</dt><dd>of certified class B and C violations were challenged by a tenant that year.</dd></div>
+    <div><dt>70 days</dt><dd>is how long the city has to find the claim false before the violation counts as corrected.</dd></div>
+  </dl>
+
+  <section class="how wrap" aria-labelledby="steps-title">
+    <h2 id="steps-title">Four steps</h2>
     <ol class="steps">
-      <li><h3>Look it up</h3><p>Your browser reads the city’s open records. We keep nothing.</p></li>
-      <li><h3>Look at it</h3><p>Check each repair in person, then circle only what is still broken.</p></li>
-      <li><h3>We try to prove you wrong</h3><p>Each mark is checked against a fresh copy of the city’s record. If a challenge doesn’t fit, it stays out, and you see why.</p></li>
-      <li><h3>Send it yourself</h3><p>You get the challenge, a call script, a letter to the owner and the dates. Nothing is sent for you.</p></li>
+      <li><img src="./img/phone.webp" alt="" loading="lazy"><h3>Look it up</h3><p>Your browser reads the city’s open records. We keep nothing.</p></li>
+      <li><img src="./img/person.webp" alt="" loading="lazy"><h3>Look at it</h3><p>Check each repair in person, then circle only what is still broken.</p></li>
+      <li><img src="./img/pen.webp" alt="" loading="lazy"><h3>We try to prove you wrong</h3><p>Each mark is checked against a fresh copy of the city’s record. If a challenge doesn’t fit, it stays out, and you see why.</p></li>
+      <li><img src="./img/mailing.webp" alt="" loading="lazy"><h3>Send it yourself</h3><p>You get the challenge, a call script, a letter to the owner and the dates. Nothing is sent for you.</p></li>
     </ol>
+    <div class="fine">
+      <p>A planned visit, or an inspector who could not get in, does not stop the 70 days. If the building is being sold or refinanced, it can be 30 days instead, and then the city must reinspect.</p>
+      <p class="source">Sources: <a href="https://www.nyc.gov/assets/hpd/downloads/pdfs/services/certification-of-corrections-cy25.pdf">the city’s 2025 certification report</a> and <a translate="no" href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267">NYC Administrative Code § 27-2115</a>, read Dec 26, 2026.</p>
+    </div>
   </section>
 
-  <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
-    <h2 id="assistant-heading">Say what’s wrong in your own words</h2>
-    <p>“The heat is off and the mice are back” is enough, in any language. The assistant finds the matching violation numbers. You approve each mark. You can do everything above without it.</p>
-    <p class="assistant-note">Messages, this page’s case and what you marked go to the AI provider you choose below. It needs your own key. Don’t type your name or phone number.</p>
-    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-    <section id="recorded" class="recorded" aria-labelledby="recorded-title">
-      <h3 id="recorded-title">No key? Read what it did in real chats</h3>
-      <div></div>
-    </section>
-    <div id="agent-app">
-      <div data-ns-slot="header"></div>
-      <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
-      <div data-ns-slot="settings"></div>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="wrap">
+      <div class="talk">
+        <div class="talk-words">
+          <h2 id="assistant-heading">Say what’s wrong in your own words</h2>
+          <p class="lede">“The heat is off and the mice are back” is enough, in any language. The assistant finds the matching violation numbers. You approve each mark. You can do everything above without it.</p>
+        </div>
+        <section id="recorded" class="recorded" aria-labelledby="recorded-title">
+          <h3 id="recorded-title">No key? Read what it did in real chats</h3>
+          <div></div>
+        </section>
+      <img class="talk-picture" src="./img/talking.webp" alt="" loading="lazy">
+      <details id="live" class="live">
+        <summary>Talk to it with your own AI key</summary>
+        <p class="assistant-note">Messages, this page’s case and what you marked go to the AI provider you choose below. It needs your own key. This browser saves the key where other kyisaiah47.dev pages could read it, so use one with a low spending limit. Don’t type your name or phone number.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        </div>
+      </details>
+      </div>
     </div>
-    <div class="partners">
-      <h3>It can ask three other sites, if you say yes</h3>
-      <ul>
-        <li><a translate="no" href="{{RECORDS}}/">Tenant Records</a>: which repair claims are open in a building, and how the owner’s earlier claims turned out</li>
-        <li><a translate="no" href="{{CODE}}/">Housing Code</a>: what the rule says, and day 70</li>
-        <li><a translate="no" href="{{FORMS}}/">Tenant Forms</a>: the challenge wording and the borough office</li>
-      </ul>
-      <p>The assistant is told to send only numbers, dates and rule questions. A card shows you the request first, so check it before you allow it. Any tenant website can use these three too.</p>
-    </div>
+  </section>
+
+  <section class="partners wrap" aria-labelledby="partners-title">
+    <h2 id="partners-title">It can ask three other sites, if you say yes</h2>
+    <ul class="cards">
+      <li><img src="./img/mailboxes.webp" alt="" loading="lazy"><div><h3><a translate="no" href="{{RECORDS}}/">Tenant Records</a></h3><p>Which repair claims are open in a building, and how the owner’s earlier claims turned out.</p></div></li>
+      <li><img src="./img/books.webp" alt="" loading="lazy"><div><h3><a translate="no" href="{{CODE}}/">Housing Code</a></h3><p>What the rule says, and day 70.</p></div></li>
+      <li><img src="./img/envelope.webp" alt="" loading="lazy"><div><h3><a translate="no" href="{{FORMS}}/">Tenant Forms</a></h3><p>The challenge wording and the borough office.</p></div></li>
+    </ul>
+    <p class="after">The assistant is told to send only numbers, dates and rule questions. A card shows you the request first, so check it before you allow it. Any tenant website can use these three too.</p>
   </section>
 </main>
-<footer class="wrap">
+<footer class="dark"><div class="wrap">
+  <p class="brand" translate="no"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Still Broken</p>
   <p id="made-by-ai" lang="es" translate="no" hidden>Traducción hecha con ayuda de IA. Ninguna persona que hable español la ha revisado todavía. Las palabras exactas de la ciudad, los papeles y el asistente quedan en inglés, pero al asistente le puede escribir en español.</p>
   <p>General information, not legal advice. Not connected to the City of New York. City records can be late or wrong.</p>
   <p>Free help: call <a translate="no" href="tel:311">311</a>, or Housing Court Answers at <a href="tel:+12129624795">212-962-4795</a>. In danger now? Leave and call 911.</p>
+  <p>The pictures are made with AI. They show no real home or tenant.</p>
   <p><a href="./judges.html">Check our work</a> · <a href="https://github.com/kyisaiah47/still-broken">Code and tests</a></p>
-</footer>
+</div></footer>
 <noscript><p class="wrap">This page needs JavaScript to read the city’s records. You can also look up your building on <a href="https://hpdonline.nyc.gov/hpdonline/">HPD Online</a>.</p></noscript>
 </body>
 </html>

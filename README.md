@@ -28,7 +28,9 @@ Nothing is sent for the tenant. Names, phone numbers and signatures are blank li
 | Dates, days left, violation class, who can challenge, office addresses | Plain code (`shared/`) |
 | Decide a repair is not fixed | The tenant, in a dialog AI cannot press |
 
-The whole job works with no AI, in English or Spanish, and the page can read each repair aloud. The assistant needs the visitor's own key, which goes only to the AI router and never to us.
+The whole job works with no AI, in English or Spanish, and the page can read each repair aloud. The assistant needs the visitor's own key, which goes only to the AI router and never to us. The browser saves the key for all of kyisaiah47.dev, so other pages on that address could read it. Use a key with a low spending limit, and delete it at the provider when you are done.
+
+The pictures are made with AI (Codex image generation). None shows a real home or tenant.
 
 ## Four sites that call each other
 

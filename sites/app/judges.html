@@ -5,64 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For judges | Still Broken</title>
 <meta name="description" content="Four live checks of Still Broken that need no key and no account.">
-<meta name="theme-color" content="#f7f9fa">
+<meta name="theme-color" content="#0f5a47">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./judges.css">
 <script type="module" src="./judges.js"></script>
 </head>
 <body>
 <a class="skip" href="#one">Skip to the checks</a>
-<header class="bar wrap">
-  <a class="brand" href="./"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Still Broken</a>
-  <nav aria-label="Page"><a href="./#find">Try the page itself</a></nav>
+<header class="bar dark">
+  <a class="brand" href="./"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Still Broken</a>
+  <nav aria-label="Page"><a href="./#find">Try it</a></nav>
 </header>
-<main class="wrap">
-  <h1>Check our work</h1>
-  <p class="lede">Checks 1 to 4 run in your browser when you open this page, on today’s city records. No key, no account, no server of ours. Check 5 shows a saved test.</p>
-
-  <section id="one" aria-labelledby="one-title">
-    <h2 id="one-title">1. Is the problem real?</h2>
-    <p id="waiting" class="big" role="status">Counting the city’s records…</p>
-    <figure id="cliff" class="cliff" hidden></figure>
+<main>
+  <section id="one" class="real dark" aria-labelledby="title"><div class="wrap">
+    <div class="real-words">
+      <h1 id="title">Check our work</h1>
+      <p class="lede">Checks 1 to 4 run in your browser right now, on today’s city records. No key, no account, no server of ours. Check 5 shows a saved test.</p>
+      <h2 id="one-title">1. Is the problem real?</h2>
+      <p id="waiting" class="huge" role="status">Counting the city’s records…</p>
+    </div>
+    <figure id="cliff" class="chart" hidden></figure>
     <p class="source">Counted live from <a href="https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5">Housing Maintenance Code Violations</a>. Lead paint and mold are left out, because they do not close just because time passes. The count shows closed claims, not why each one closed.</p>
-  </section>
+  </div></section>
 
-  <section aria-labelledby="two-title">
-    <h2 id="two-title">2. Can you get a false challenge through?</h2>
-    <p>A tenant’s challenge is only useful if it is right. So the page reads the city’s record again and tries to prove each mark wrong. We gave it bad marks on a real building. This is what the same code said just now.</p>
+  <section class="cheat" aria-labelledby="two-title"><div class="wrap">
+    <h2 id="two-title">2. We tried to get a false challenge through</h2>
+    <p class="lede">A tenant’s challenge is only useful if it is right. So the page reads the city’s record again and tries to prove each mark wrong. This is what the same code said just now.</p>
+    <div id="tricks"></div>
     <p id="tricks-from" class="source" role="status">Reading 490 East 189 Street, Bronx…</p>
-    <ul id="tricks" class="tricks"></ul>
-  </section>
+  </div></section>
 
-  <section aria-labelledby="three-title">
-    <h2 id="three-title">3. What if the finished papers are wrong?</h2>
-    <p>After the papers are made, the page reads them back against the city’s record. Here we damage a good set on purpose.</p>
-    <ul id="tamper" class="tricks"></ul>
-  </section>
+  <div class="pair">
+    <section class="papers" aria-labelledby="three-title">
+      <h2 id="three-title">3. What if the finished papers are wrong?</h2>
+      <p>After the papers are made, the page reads them back against the city’s record. Here we damage a good set on purpose.</p>
+      <div id="tamper"></div>
+    </section>
+    <section class="dates" aria-labelledby="four-title">
+      <h2 id="four-title">4. What if the AI gets a date wrong?</h2>
+      <p>When a reply ends, plain code compares each violation number, date and count of days left with the city’s record, and says what does not match. These replies are written for this check. No AI runs here.</p>
+      <div id="replies"></div>
+    </section>
+  </div>
 
-  <section aria-labelledby="four-title">
-    <h2 id="four-title">4. What if the AI gets a date wrong?</h2>
-    <p>An AI model can mix up dates. So when a reply ends, plain code compares each violation number, date and count of days left with the city’s record, and says under the reply what does not match. These replies are written for this check. No AI runs here.</p>
-    <ul id="replies" class="tricks"></ul>
-  </section>
-
-  <section aria-labelledby="five-title">
+  <section class="match" aria-labelledby="five-title"><div class="wrap">
     <h2 id="five-title">5. Does the AI pick the right repair?</h2>
     <div id="matcher"><p>Loading the test results…</p></div>
-  </section>
+  </div></section>
 
-  <section aria-labelledby="six-title">
+  <section class="agents" aria-labelledby="six-title"><div class="wrap">
     <h2 id="six-title">6. The agents and the three other sites</h2>
-    <p>The assistant has a caseworker and a matcher. When it needs an outside answer it asks another website’s own agent, and only after you allow that request on a card. Each site below works alone, and any tenant website can use it.</p>
-    <ul class="links">
-      <li><a href="{{RECORDS}}/">Tenant Records</a> reads repair claims and how an owner’s earlier claims turned out.</li>
-      <li><a href="{{CODE}}/">Housing Code</a> explains the rule and counts day 70.</li>
-      <li><a href="{{FORMS}}/">Tenant Forms</a> writes the challenge and gives the borough office.</li>
+    <p class="lede">The assistant has a caseworker and a matcher. When it needs an outside answer it asks another website’s own agent, and only after you allow that request on a card. Each site below works alone, and any tenant website can use it.</p>
+    <ul class="cards">
+      <li><img src="./img/mailboxes.webp" alt="" loading="lazy"><div><h3><a href="{{RECORDS}}/">Tenant Records</a></h3><p>Reads repair claims and how an owner’s earlier claims turned out.</p></div></li>
+      <li><img src="./img/books.webp" alt="" loading="lazy"><div><h3><a href="{{CODE}}/">Housing Code</a></h3><p>Explains the rule and counts day 70.</p></div></li>
+      <li><img src="./img/envelope.webp" alt="" loading="lazy"><div><h3><a href="{{FORMS}}/">Tenant Forms</a></h3><p>Writes the challenge and gives the borough office.</p></div></li>
     </ul>
-    <p>With your own key you can talk to it on <a href="./#assistant">the main page</a>. Without one, <a href="./#recorded">read real chats</a>, including one where a city record holds a hidden order to the AI.</p>
-  </section>
+    <p class="after">With your own key you can talk to it on <a href="./#live">the main page</a>. Without one, <a href="./#recorded">read real chats</a>, including one where a city record holds a hidden order to the AI.</p>
+  </div></section>
 
-  <section aria-labelledby="limits-title">
+  <section class="limits" aria-labelledby="limits-title"><div class="wrap">
     <h2 id="limits-title">What it cannot do</h2>
     <ul>
       <li>It cannot see your home. If you circle something that is fixed, only your own look can catch that.</li>
@@ -72,10 +74,10 @@
       <li>Only the Bronx form prints a challenge email address we could confirm. For the other boroughs, use the address on your notice or call.</li>
       <li>No tenant has used it for a real case yet. The numbers here are tests, not users.</li>
     </ul>
-    <p><a href="https://github.com/kyisaiah47/still-broken">Code, tests and full results</a></p>
-  </section>
+    <p><a class="main" href="https://github.com/kyisaiah47/still-broken">Code, tests and full results</a></p>
+  </div></section>
 </main>
-<footer class="wrap"><p>General information, not legal advice. Not connected to the City of New York.</p></footer>
+<footer class="dark"><div class="wrap"><p class="brand"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Still Broken</p><p>General information, not legal advice. Not connected to the City of New York.</p><p>The pictures are made with AI. They show no real home or tenant.</p></div></footer>
 <noscript><p class="wrap">These checks need JavaScript. The code and saved results are on <a href="https://github.com/kyisaiah47/still-broken">GitHub</a>.</p></noscript>
 </body>
 </html>
