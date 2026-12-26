@@ -22,7 +22,7 @@ Nothing is sent for the tenant. Names, phone numbers and signatures are blank li
 
 | Job | Done by |
 |---|---|
-| Match "todavía hay cucarachas" to the city's "ABATE THE NUISANCE CONSISTING OF ROACHES" | AI |
+| Match "todavía hay cucarachas" to the city's "ABATE THE INFESTATION CONSISTING OF ROACHES" | AI |
 | Explain a record or rule in plain words, in the tenant's language | AI |
 | Dates, days left, violation class, who can challenge, office addresses | Plain code (`shared/`) |
 | Decide a repair is not fixed | The tenant, in a dialog AI cannot press |

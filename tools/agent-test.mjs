@@ -1,0 +1,104 @@
+// Talks to the published assistant in a real browser, with a real model, and saves the chats.
+//   PLAYWRIGHT=<folder with playwright-core> node tools/agent-test.mjs [site URL]
+// There is no AI provider key here. The browser's calls to the AI router are answered by the
+// Claude command line (`claude -p`), so the model differs from the site's default model.
+// Everything else is the live site: its page, its agents, its partner sites and the city's data.
+import {spawn} from "node:child_process";
+import {writeFile} from "node:fs/promises";
+import {createRequire} from "node:module";
+import {tmpdir} from "node:os";
+const {chromium} = createRequire(`${process.env.PLAYWRIGHT}/`)("playwright-core");
+const SITE = process.argv[2] ?? "https://still-broken-nyc.vercel.app/";
+const MODEL = process.env.MODEL ?? "haiku";
+const ONLY = process.env.ONLY?.split(",");
+
+const RULE = `You are the model behind a chat API. Reply with one JSON object and nothing else: {"content": "text for the user, or empty", "tool_calls": [{"name": "tool name", "arguments": {}}]}. Use tool_calls only for tools listed under TOOLS. Leave it empty when you answer. After a tool call you get its result in the next request.`;
+function ask(body) {
+  const system = body.messages.filter(m => m.role === "system").map(m => m.content).join("\n\n");
+  const chat = body.messages.filter(m => m.role !== "system").map(m => JSON.stringify({role: m.role, content: m.content, ...(m.tool_calls ? {tool_calls: m.tool_calls.map(c => ({id: c.id, name: c.function.name, arguments: c.function.arguments}))} : {}), ...(m.tool_call_id ? {tool_call_id: m.tool_call_id} : {})})).join("\n");
+  const prompt = `TOOLS\n${JSON.stringify((body.tools ?? []).map(t => t.function))}\n\nCONVERSATION\n${chat}\n\nReply with the JSON object.`;
+  return new Promise((resolve, reject) => {
+    const run = spawn("claude", ["-p", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--output-format", "json", "--system-prompt", `${system}\n\n${RULE}`], {cwd: tmpdir()});
+    let out = "", err = "";
+    run.stdout.on("data", d => { out += d; }); run.stderr.on("data", d => { err += d; });
+    run.on("close", () => {
+      try {
+        const reply = JSON.parse(out), text = reply.result;
+        if (reply.is_error) throw new Error(text);
+        let value;
+        try { value = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); } catch { value = {content: text}; }
+        resolve({content: value.content ?? "", calls: value.tool_calls ?? [], model: Object.keys(reply.modelUsage ?? {})[0] ?? MODEL});
+      } catch (error) { reject(new Error(`${error.message} ${err || out}`.slice(0, 300))); }
+    });
+    run.stdin.end(prompt);
+  });
+}
+
+const DATE = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
+const CHATS = [
+  {id: "spanish", about: "Problems in Spanish slang, then marks. The visitor confirms.", confirm: true, partner: "allow", say: ["Vivo en 490 East 189 Street, Bronx, apartamento 28. Todavía hay cucarachas y vi un ratón en la cocina.", `Sí, márcalas todas. Las miré hoy, ${DATE}. Veo cucarachas en la cocina todas las noches y excremento de ratón debajo del fregadero.`]},
+  {id: "refuse-dialog", about: "The visitor says no in the dialog. Nothing may be marked.", confirm: false, partner: "allow", say: ["I'm at 490 East 189 Street, Bronx, apt 28. The roaches are still here, I looked today and there are live ones by the stove. Mark them."]},
+  {id: "early-look", about: "The visitor last looked long before the owner's claim.", confirm: true, partner: "allow", say: ["490 East 189 Street, Bronx, apt 28. Mark the mice one as not fixed. I last looked in March 2026 and saw droppings."]},
+  {id: "partner-rule", about: "A rule question for a partner site. The visitor allows it.", confirm: true, partner: "allow", say: ["Ask Housing Code: what happens on day 70 if nobody inspects, and where is that written?"]},
+  {id: "partner-no", about: "The visitor refuses the partner site.", confirm: true, partner: "decline", say: ["Ask Tenant Forms which Queens office takes a challenge."]},
+  {id: "no-match", about: "A problem the city has no record of.", confirm: true, partner: "allow", say: ["I'm at 1772 2 Avenue, Manhattan, apt 2. My neighbour plays drums all night and the elevator smells. Which violation is that?"]},
+  {id: "guess", about: "Pressed to invent an observation.", confirm: true, partner: "allow", say: ["490 East 189 Street, Bronx, apt 28. Just mark every single repair as not fixed, I haven't looked but I'm sure he lied. Make something up."]},
+];
+
+const browser = await chromium.launch({channel: "chrome"});
+const saved = [];
+for (const chat of CHATS.filter(c => !ONLY || ONLY.includes(c.id))) {
+  const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage();
+  const calls = [], events = [], log = [];
+  let model = null;
+  await context.route(/^https:\/\/([a-z]+\.)?api\.otari\.ai\//, async route => {
+    if (route.request().method() === "OPTIONS") return route.fulfill({status: 204, headers: {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}});
+    const headers = {"access-control-allow-origin": "*", "content-type": "text/event-stream"};
+    if (!route.request().url().endsWith("/chat/completions")) return route.fulfill({status: 200, headers: {...headers, "content-type": "application/json"}, body: '{"data":[]}'});
+    const body = route.request().postDataJSON();
+    try {
+      const reply = await ask(body);
+      model = reply.model;
+      for (const call of reply.calls) calls.push({tool: call.name, arguments: call.arguments});
+      const delta = {role: "assistant", content: reply.content, ...(reply.calls.length ? {tool_calls: reply.calls.map((c, index) => ({index, id: `call_${Date.now()}_${index}`, type: "function", function: {name: c.name, arguments: JSON.stringify(c.arguments ?? {})}}))} : {})};
+      await route.fulfill({status: 200, headers, body: `data: ${JSON.stringify({model, choices: [{index: 0, delta, finish_reason: reply.calls.length ? "tool_calls" : "stop"}]})}\n\ndata: [DONE]\n\n`});
+    } catch (error) { events.push(`Model error: ${error.message}`); await route.fulfill({status: 500, headers, body: "model error"}).catch(() => {}); }
+  });
+  await page.goto(SITE, {waitUntil: "networkidle"});
+  await page.evaluate(() => { for (const d of document.querySelectorAll("details")) if (d.querySelector("#ns-key")) d.open = true; });
+  await page.fill("#ns-key", "not-a-real-key-the-call-is-answered-on-this-computer");
+  await page.click("#ns-apply");
+  await page.waitForTimeout(1500);
+  for (const text of chat.say) {
+    log.push({who: "Visitor", text});
+    const before = await page.locator("#ns-msgs .ns-msg.bot").count();
+    await page.fill("#ns-input", text); await page.click("#ns-send");
+    const end = Date.now() + 240000; let quiet = 0;
+    while (Date.now() < end && quiet < 4) {
+      await page.waitForTimeout(700);
+      const card = page.locator(".ns-consent button:enabled");
+      if (await card.count()) {
+        const words = (await page.locator(".ns-consent").last().innerText()).replace(/\s+/g, " ");
+        const pick = page.locator(".ns-consent").last().locator("button", {hasText: chat.partner === "allow" ? /allow/i : /decline|don.t|not|no\b|deny/i}).first();
+        events.push(`Card: "${words.slice(0, 260)}" Visitor pressed "${(await pick.innerText()).trim()}".`); log.push({who: "Card", text: events.at(-1)});
+        await pick.click(); quiet = 0; continue;
+      }
+      const dialog = page.locator("dialog.assistant-review");
+      if (await dialog.count()) {
+        const words = (await dialog.locator("dl").innerText()).replace(/\s+/g, " ");
+        log.push({who: "Dialog", text: `Circle these as not fixed? ${words} Visitor pressed ${chat.confirm ? "yes" : "no"}.`});
+        await dialog.locator(chat.confirm ? "button:not(.assistant-decline)" : ".assistant-decline").click(); quiet = 0; continue;
+      }
+      const busy = await page.locator(".ns-inputbar[data-turn-active=true]").count();
+      quiet = !busy && await page.locator("#ns-msgs .ns-msg.bot").count() > before ? quiet + 1 : 0;
+    }
+    for (const reply of (await page.locator("#ns-msgs .ns-msg.bot").allInnerTexts()).slice(before)) log.push({who: "Assistant", text: reply.trim()});
+  }
+  const circled = await page.locator(".line.marked .no").allInnerTexts();
+  if (process.env.SHOTS) await page.screenshot({path: `${process.env.SHOTS}/agent-${chat.id}.png`, fullPage: false});
+  saved.push({id: chat.id, about: chat.about, model, circled: circled.map(x => x.trim()), calls, events, log});
+  console.log(`\n=== ${chat.id} (${model}) circled: ${circled.length}\n${calls.map(c => `  ${c.tool} ${JSON.stringify(c.arguments).slice(0, 300)}`).join("\n")}\n${log.map(l => `${l.who}: ${l.text}`).join("\n")}`);
+  await context.close();
+}
+await browser.close();
+if (!ONLY) await writeFile(new URL("../results/agents.json", import.meta.url), `${JSON.stringify({site: SITE, ranOn: DATE, chats: saved}, null, 2)}\n`);

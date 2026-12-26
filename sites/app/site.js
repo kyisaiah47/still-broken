@@ -219,7 +219,7 @@ export class AssistantMount {
       }
       return Object.fromEntries(check.marks.map(({record, mark}) => [
         `${record.id}, ${record.topic.name}`,
-        `You see: ${mark.text}. You last looked: ${mark.lookedOn}.`,
+        `You see: ${mark.text.replace(/\.+$/, "")}. You last looked: ${mark.lookedOn}.`,
       ]));
     }
     return {};
