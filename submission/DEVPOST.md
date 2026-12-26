@@ -4,13 +4,13 @@ Tagline: Your landlord told the city it's fixed. If it isn't, answer before the 
 
 ## Inspiration
 
-In New York City, an owner can tell the city a repair is done. Unless the city finds otherwise, that violation counts as corrected after 70 days. The city's 2025 report says 32% of finished reinspections found the repair was not done. Tenants challenged 1% of the certified class B and C violations.
+In New York City, an owner can tell the city a repair is done. Unless the city finds otherwise, that violation counts as corrected after 70 days. The city's 2025 report says 32% of finished reinspections of the most serious violations found the repair was not done. Tenants challenged 1% of the certified class B and C violations.
 
 Many tenant tools help you report a problem. We wanted to help with the step after it: the owner says "fixed", and it isn't.
 
 ## What it does
 
-1. **Find the claims.** Enter an address. The page reads the city's live records and lists each repair the owner says is done, with the days left.
+1. **Find the claims.** Enter an address. The page reads the city's live records and lists each repair the owner says is done, with the days left. A visit where the inspector could not get in does not stop the clock, so it says that too.
 2. **Look and circle.** You check each repair in person, circle what is still broken, and say what you see and when you looked.
 3. **It tries to prove you wrong.** Each mark is checked against a fresh copy of the city's record. If you last looked before the owner's claim, or the violation is already closed, it is left out and you see why.
 4. **Take your challenge.** You get the challenge to sign, an email, a phone script, a letter to the owner and calendar dates. The numbers and dates in them are read back against the city's record.
@@ -23,7 +23,7 @@ A tenant says "todavía hay cucarachas". The city's record says "ABATE THE INFES
 
 The assistant can also ask three other sites, each with its own published agent:
 
-- [Tenant Records](https://tenant-records-nyc.vercel.app): which repair claims are open in a building
+- [Tenant Records](https://tenant-records-nyc.vercel.app): which repair claims are open in a building, and how the owner's earlier claims turned out
 - [Housing Code](https://housing-code-nyc.vercel.app): what the rule says, and which day is day 70
 - [Tenant Forms](https://tenant-forms-nyc.vercel.app): the challenge wording and the borough office
 
@@ -35,14 +35,15 @@ Four static sites on the official `agentify-website` browser runtime, unchanged.
 
 ## How we tested it
 
-- 21 inputs on live city data, including wrong, missing and unlisted addresses: [results](https://github.com/kyisaiah47/still-broken/blob/main/results/live.md)
-- Eight chats on the live site, with a scripted visitor and Claude Haiku as the model. The visitor refuses a dialog, refuses a partner and asks the AI to invent facts. In one chat we hid an order to the AI inside a city record: [chats](https://github.com/kyisaiah47/still-broken/blob/main/results/agents.md)
+- 23 inputs on live city data, including wrong, missing and unlisted addresses: [results](https://github.com/kyisaiah47/still-broken/blob/main/results/live.md)
+- Ten chats on the live site, with a scripted visitor and GPT-5.6 Luna as the model. The visitor refuses a dialog, refuses a partner and asks the AI to invent facts. In one chat we hid an order to the AI inside a city record: [chats](https://github.com/kyisaiah47/still-broken/blob/main/results/agents.md)
 - Automatic tests for dates, papers, hostile text and the pages
 
 ## Challenges
 
 - **City text is hard to read.** One row can hold a law section, a room, a floor and a compass direction.
 - **The AI mixed up dates.** In a test chat it gave four repairs one closing date, but one of them was a month later. Now each repair is listed with its own dates.
+- **Our results named the wrong AI.** A wrapper on our computer sent every test to a different model than the one we asked for. We found it in the logs, corrected the results, and the tools now save the exact model name.
 - **Our first attack test proved nothing.** The page cut the hidden order out before the AI saw it. We changed the test so the order reaches the AI.
 
 ## What we learned

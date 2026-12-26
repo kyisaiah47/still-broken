@@ -1,8 +1,11 @@
 // Draws one form for each read this site shares, and shows the same answer its agent gets.
 import {ACTIONS} from "./lib/service-actions.js";
 const {site, network} = document.body.dataset;
-const TITLES = {find_building: "Find a building’s city number", list_claims: "List the open repair claims", look_up_rule: "Read a rule", closing_date: "Find day 70", borough_office: "Find the borough office", draft_challenge: "Draft a challenge"};
+const TITLES = {find_building: "Find a building’s city number", list_claims: "List the open repair claims", check_track_record: "See how earlier claims turned out", look_up_rule: "Read a rule", closing_date: "Find day 70", borough_office: "Find the borough office", draft_challenge: "Draft a challenge"};
 const EXAMPLES = {address: "1772 2 Avenue, Manhattan", building_number: "1067", violation_numbers: "19403275, 19403277", claimed_on: "2026-12-02"};
+// Another page can link here with a building number already filled in.
+const asked = new URLSearchParams(location.search).get("building");
+if (/^\d{1,12}$/.test(asked ?? "")) EXAMPLES.building_number = asked;
 const words = name => { const text = name.replaceAll("_", " "); return text[0].toUpperCase() + text.slice(1); };
 const make = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
 const draw = value => {

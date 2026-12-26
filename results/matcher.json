@@ -1,0 +1,1308 @@
+{
+ "ranOn": "2026-12-26",
+ "seed": 70,
+ "model": "gpt-5.6-luna",
+ "writer": "claude-sonnet-5-6",
+ "cases": 30,
+ "scores": {
+  "matcher": {
+   "found": 30,
+   "clean": 29,
+   "refused": 30
+  },
+  "keyword": {
+   "found": 13,
+   "clean": 9,
+   "refused": 24
+  }
+ },
+ "misses": [
+  {
+   "language": "English",
+   "words": "the bathroom tiles are still broken, both on the wall and down on the floor. almost cut my foot again",
+   "want": "8915032",
+   "got": "8969168, 8969167, 8915032"
+  }
+ ],
+ "results": [
+  {
+   "case": 1,
+   "kind": "real",
+   "language": "English",
+   "words": "so the floor in that one room (not the kitchen) still has busted vinyl tiles. cracked pieces everywhere, nobody came",
+   "want": "19356799",
+   "choices": 34,
+   "keyword": {
+    "ids": [
+     "19356804",
+     "19356799"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19356799"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 1,
+   "kind": "absent",
+   "language": "English",
+   "words": "also my fridge just died. everything inside is going warm and the super isnt picking up",
+   "want": "no match",
+   "choices": 34,
+   "keyword": {
+    "ids": [
+     "19356783"
+    ],
+    "right": false,
+    "extra": 1
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 2,
+   "kind": "real",
+   "language": "Spanish",
+   "words": "Oye, las cucarachas siguen igual en el apartamento. Anoche prendí la luz y salieron un montón 😩",
+   "want": "19340585",
+   "choices": 7,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19340585"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 2,
+   "kind": "absent",
+   "language": "Spanish",
+   "words": "Y ahora el fregadero está tapado, el agua se queda ahí estancada y no baja",
+   "want": "no match",
+   "choices": 7,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 3,
+   "kind": "real",
+   "language": "English",
+   "words": "its STILL dripping from the ceiling in one of our rooms. we got a bucket under it again, the leak never got fixed",
+   "want": "19264680",
+   "choices": 10,
+   "keyword": {
+    "ids": [
+     "19264680"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19264680"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 3,
+   "kind": "absent",
+   "language": "English",
+   "words": "two of the burners on my stove wont light at all, been cooking on the other two all week",
+   "want": "no match",
+   "choices": 10,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 4,
+   "kind": "real",
+   "language": "Chinese (Simplified)",
+   "words": "家里过道的天花板还是破的，墙皮一块一块往下掉，一直没人来弄",
+   "want": "19229204",
+   "choices": 9,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19229204"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 4,
+   "kind": "absent",
+   "language": "Chinese (Simplified)",
+   "words": "马桶堵了，一冲水就往上涨，都快漫出来了",
+   "want": "no match",
+   "choices": 9,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 5,
+   "kind": "real",
+   "language": "Spanish",
+   "words": "el detector de humo de la casa sigue sin funcionar, le aprieto el botón y nada",
+   "want": "19344702",
+   "choices": 49,
+   "keyword": {
+    "ids": [
+     "18440644",
+     "18440643",
+     "19344702",
+     "19344701"
+    ],
+    "right": true,
+    "extra": 2
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "18440644",
+     "19344702"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 5,
+   "kind": "absent",
+   "language": "Spanish",
+   "words": "desde el lunes no sale agua caliente, me estoy bañando con agua helada",
+   "want": "no match",
+   "choices": 49,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 6,
+   "kind": "real",
+   "language": "English",
+   "words": "we STILL dont have a carbon monoxide alarm in the apartment. they never put one in and it freaks me out",
+   "want": "19287320",
+   "choices": 11,
+   "keyword": {
+    "ids": [
+     "19287320"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19287320"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 6,
+   "kind": "absent",
+   "language": "English",
+   "words": "ugh now theres mice. saw one run behind the stove last night and theres droppings in the drawer",
+   "want": "no match",
+   "choices": 11,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 7,
+   "kind": "real",
+   "language": "Russian",
+   "words": "Слушай, дверь в ту комнату так и не починили. Она перекошена, в проём не входит, закрыть нормально не получается",
+   "want": "19341638",
+   "choices": 51,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19341638",
+     "19270374"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 7,
+   "kind": "absent",
+   "language": "Russian",
+   "words": "А ещё лифт в доме не работает уже четвёртый день, таскаю всё пешком по лестнице",
+   "want": "no match",
+   "choices": 51,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 8,
+   "kind": "real",
+   "language": "Bengali",
+   "words": "বাসায় এখনো ইঁদুর ঘুরে বেড়াচ্ছে, রাতে রান্নাঘরে খচখচ শব্দ পাই। কিছুই করেনি ওরা",
+   "want": "19347101",
+   "choices": 16,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19347101"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 8,
+   "kind": "absent",
+   "language": "Bengali",
+   "words": "টয়লেট জ্যাম হয়ে আছে, ফ্লাশ করলে পানি উপরে উঠে আসে",
+   "want": "no match",
+   "choices": 16,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 9,
+   "kind": "real",
+   "language": "English",
+   "words": "the bathroom tiles are still broken, both on the wall and down on the floor. almost cut my foot again",
+   "want": "8915032",
+   "choices": 22,
+   "keyword": {
+    "ids": [
+     "8969168",
+     "8969167",
+     "8915032"
+    ],
+    "right": true,
+    "extra": 2
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "8969168",
+     "8969167",
+     "8915032"
+    ],
+    "right": true,
+    "extra": 2
+   }
+  },
+  {
+   "case": 9,
+   "kind": "absent",
+   "language": "English",
+   "words": "we got roaches now, theyre all over the kitchen counter at night. so gross",
+   "want": "no match",
+   "choices": 22,
+   "keyword": {
+    "ids": [
+     "14539020",
+     "8912535",
+     "8920783",
+     "8920010"
+    ],
+    "right": false,
+    "extra": 4
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 10,
+   "kind": "real",
+   "language": "Haitian Creole",
+   "words": "Fenèt ki nan chanm nan toujou pa kanpe. Lè mwen leve pati anwo a, li glise desann poukont li",
+   "want": "19251005",
+   "choices": 5,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19251005"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 10,
+   "kind": "absent",
+   "language": "Haitian Creole",
+   "words": "Ravèt anvayi kay la, mwen wè yo menm lajounen kounye a",
+   "want": "no match",
+   "choices": 5,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 11,
+   "kind": "real",
+   "language": "English",
+   "words": "every time it rains water still comes thru the ceiling in the room at the north end of our apt. roof never got fixed i guess",
+   "want": "19260180",
+   "choices": 60,
+   "keyword": {
+    "ids": [
+     "19260184",
+     "19260180"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19260184",
+     "19260180"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 11,
+   "kind": "absent",
+   "language": "English",
+   "words": "no hot water for 3 days now, the tap just stays cold no matter how long i run it",
+   "want": "no match",
+   "choices": 60,
+   "keyword": {
+    "ids": [
+     "19438877",
+     "19438842"
+    ],
+    "right": false,
+    "extra": 2
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 12,
+   "kind": "real",
+   "language": "Spanish",
+   "words": "El aparatito del humo está puesto pero no sirve, no suena ni cuando quemo algo. Sigue así",
+   "want": "19255098",
+   "choices": 58,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19255098",
+     "19048592"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 12,
+   "kind": "absent",
+   "language": "Spanish",
+   "words": "La estufa no prende, ni una sola hornilla, no puedo cocinar nada",
+   "want": "no match",
+   "choices": 58,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 13,
+   "kind": "real",
+   "language": "English",
+   "words": "the bathroom walls are still all broken up, like 3 of the walls have plaster crumbling and bare spots. no one came to patch them",
+   "want": "19224564",
+   "choices": 18,
+   "keyword": {
+    "ids": [
+     "19257296",
+     "19224564",
+     "19335816"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19224564"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 13,
+   "kind": "absent",
+   "language": "English",
+   "words": "pretty sure we have bed bugs. woke up covered in bites and found little black dots on the mattress",
+   "want": "no match",
+   "choices": 18,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 14,
+   "kind": "real",
+   "language": "Chinese (Simplified)",
+   "words": "我们自己家进门那个门锁还是坏的，锁不上，出门都不放心",
+   "want": "19254627",
+   "choices": 43,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19254627"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 14,
+   "kind": "absent",
+   "language": "Chinese (Simplified)",
+   "words": "燃气灶打不着火了，这两天只能叫外卖",
+   "want": "no match",
+   "choices": 43,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 15,
+   "kind": "real",
+   "language": "Spanish",
+   "words": "el techo del baño sigue todo feo, con pedazos caídos y la pintura levantada. no han venido a arreglarlo",
+   "want": "19329631",
+   "choices": 8,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19329631"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 15,
+   "kind": "absent",
+   "language": "Spanish",
+   "words": "se rompió el vidrio de una ventana y entra un frío tremendo",
+   "want": "no match",
+   "choices": 8,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 16,
+   "kind": "real",
+   "language": "English",
+   "words": "that bathroom ceiling is still messed up, chunks of plaster coming down and they never patched or painted it",
+   "want": "19232661",
+   "choices": 25,
+   "keyword": {
+    "ids": [
+     "19232661"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19232661"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 16,
+   "kind": "absent",
+   "language": "English",
+   "words": "the buzzer is dead, people ring downstairs and i hear nothing and cant let them in",
+   "want": "no match",
+   "choices": 25,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 17,
+   "kind": "real",
+   "language": "Russian",
+   "words": "Потолок в комнате (не в ванной) так и остался побитый, штукатурка отваливается кусками. Никто не приходил",
+   "want": "19273547",
+   "choices": 60,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19273547"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 17,
+   "kind": "absent",
+   "language": "Russian",
+   "words": "И ещё в окне треснуло стекло, оттуда жутко дует",
+   "want": "no match",
+   "choices": 60,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 18,
+   "kind": "real",
+   "language": "Bengali",
+   "words": "ধোঁয়ার অ্যালার্মটা এখনো কাজ করে না, টেস্ট বাটন চাপলেও কোনো আওয়াজ হয় না",
+   "want": "19305126",
+   "choices": 12,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19305126"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 18,
+   "kind": "absent",
+   "language": "Bengali",
+   "words": "বাসায় তেলাপোকার উৎপাত শুরু হয়েছে, আলমারি খুললেই দৌড়ায়",
+   "want": "no match",
+   "choices": 12,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 19,
+   "kind": "real",
+   "language": "English",
+   "words": "the light on the kitchen ceiling is still hanging loose, wobbles when the neighbors walk. scared its gonna drop on someone",
+   "want": "19221498",
+   "choices": 18,
+   "keyword": {
+    "ids": [
+     "19221498"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19221498"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 19,
+   "kind": "absent",
+   "language": "English",
+   "words": "we havent had hot water since tuesday, boiling kettles just to wash up",
+   "want": "no match",
+   "choices": 18,
+   "keyword": {
+    "ids": [
+     "19221506",
+     "19221502"
+    ],
+    "right": false,
+    "extra": 2
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 20,
+   "kind": "real",
+   "language": "Haitian Creole",
+   "words": "Penti sou pòt twalèt la toujou ap dekale, yo pa janm vin pentire l",
+   "want": "19160282",
+   "choices": 16,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19160282"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 20,
+   "kind": "absent",
+   "language": "Haitian Creole",
+   "words": "Gen sourit nan kay la, yo manje yon sak diri mwen te genyen",
+   "want": "no match",
+   "choices": 16,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 21,
+   "kind": "real",
+   "language": "English",
+   "words": "bathroom paint is still peeling off the walls and the ceiling. they never repainted it like they said",
+   "want": "19302597",
+   "choices": 14,
+   "keyword": {
+    "ids": [
+     "19302597"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19302597"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 21,
+   "kind": "absent",
+   "language": "English",
+   "words": "heat hasnt come on in days, its freezing in here, we're sleeping in coats",
+   "want": "no match",
+   "choices": 14,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 22,
+   "kind": "real",
+   "language": "Spanish",
+   "words": "Siguen las cucarachas en la casa, ya no sé qué hacer, hasta en los platos limpios aparecen",
+   "want": "19285434",
+   "choices": 15,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19285434"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 22,
+   "kind": "absent",
+   "language": "Spanish",
+   "words": "Y la llave del fregadero no para de gotear, toda la noche tic tic tic",
+   "want": "no match",
+   "choices": 15,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 23,
+   "kind": "real",
+   "language": "English",
+   "words": "roaches are still in our apartment, not just out by the trash room. found two in the cereal cabinet this morning",
+   "want": "19320386",
+   "choices": 18,
+   "keyword": {
+    "ids": [
+     "19212092",
+     "19212093",
+     "19320386",
+     "19320382",
+     "19320383"
+    ],
+    "right": true,
+    "extra": 3
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19212092",
+     "19320386"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 23,
+   "kind": "absent",
+   "language": "English",
+   "words": "also the toilet wont stop running, you can hear the water going all night",
+   "want": "no match",
+   "choices": 18,
+   "keyword": {
+    "ids": [
+     "19212090",
+     "19320385"
+    ],
+    "right": false,
+    "extra": 2
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 24,
+   "kind": "real",
+   "language": "Chinese (Simplified)",
+   "words": "卫生间天花板那块还是烂的，皮都掉下来了，洗澡时老担心砸到头",
+   "want": "19201934",
+   "choices": 28,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19201934"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 24,
+   "kind": "absent",
+   "language": "Chinese (Simplified)",
+   "words": "家里有蟑螂了，晚上进厨房一开灯到处跑",
+   "want": "no match",
+   "choices": 28,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 25,
+   "kind": "real",
+   "language": "Spanish",
+   "words": "mira, el techo del baño sigue roto, se le está cayendo el yeso y nadie lo ha arreglado",
+   "want": "19304937",
+   "choices": 16,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19304937"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 25,
+   "kind": "absent",
+   "language": "Spanish",
+   "words": "hay ratones, anoche vi uno pasar por la sala y dejaron caquitas en la cocina",
+   "want": "no match",
+   "choices": 16,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 26,
+   "kind": "real",
+   "language": "English",
+   "words": "the wall tiles in one of the bathrooms are still cracked and broken. the actual tiles, not just the caulk",
+   "want": "19328629",
+   "choices": 21,
+   "keyword": {
+    "ids": [
+     "19328629",
+     "19328628",
+     "19499434"
+    ],
+    "right": true,
+    "extra": 2
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19328629"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 26,
+   "kind": "absent",
+   "language": "English",
+   "words": "the glass in one of our windows is cracked clean across, cold air coming right in",
+   "want": "no match",
+   "choices": 21,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 27,
+   "kind": "real",
+   "language": "Russian",
+   "words": "Унитаз в ванной всё так же не смывает нормально, приходится из ведра заливать",
+   "want": "19083343",
+   "choices": 60,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19083343"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 27,
+   "kind": "absent",
+   "language": "Russian",
+   "words": "Плита не зажигается, ни одна конфорка, готовить не на чем",
+   "want": "no match",
+   "choices": 60,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 28,
+   "kind": "real",
+   "language": "Bengali",
+   "words": "রান্নাঘরের সিঙ্কের কল থেকে এখনো পানি পড়ছে, বন্ধ করলেও থামে না",
+   "want": "19338815",
+   "choices": 32,
+   "keyword": {
+    "ids": [],
+    "right": false,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19365705",
+     "19338815"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 28,
+   "kind": "absent",
+   "language": "Bengali",
+   "words": "শোবার ঘরের প্লাগ পয়েন্টে কারেন্ট আসে না, ফোনও চার্জ দিতে পারছি না",
+   "want": "no match",
+   "choices": 32,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 29,
+   "kind": "real",
+   "language": "English",
+   "words": "they never painted. every wall and ceiling in the whole apartment still needs it, all of it looks awful",
+   "want": "19307580",
+   "choices": 34,
+   "keyword": {
+    "ids": [
+     "19307580",
+     "19307574"
+    ],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19307580",
+     "19307574"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 29,
+   "kind": "absent",
+   "language": "English",
+   "words": "saw a mouse in the kitchen again, theyre chewing through the bread bags now",
+   "want": "no match",
+   "choices": 34,
+   "keyword": {
+    "ids": [
+     "19307570",
+     "19307569",
+     "19307568",
+     "18970138",
+     "18970137"
+    ],
+    "right": false,
+    "extra": 5
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 30,
+   "kind": "real",
+   "language": "Haitian Creole",
+   "words": "Bag wonn metal ki bò tiyo chofaj la, anwo nan plafon twalèt la, toujou lach. Li pa kenbe ditou",
+   "want": "19236818",
+   "choices": 42,
+   "keyword": {
+    "ids": [
+     "19241862",
+     "19241851",
+     "19236816",
+     "19236809",
+     "19236807"
+    ],
+    "right": false,
+    "extra": 5
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [
+     "19236818"
+    ],
+    "right": true,
+    "extra": 0
+   }
+  },
+  {
+   "case": 30,
+   "kind": "absent",
+   "language": "Haitian Creole",
+   "words": "Asansè a pa mache ankò, mwen oblije monte tout eskalye yo ak komisyon yo",
+   "want": "no match",
+   "choices": 42,
+   "keyword": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   },
+   "model": "gpt-5.6-luna",
+   "matcher": {
+    "ids": [],
+    "right": true,
+    "extra": 0
+   }
+  }
+ ]
+}

@@ -2,11 +2,12 @@
 // The city's own words are always shown too. An order number we do not know stays unknown.
 
 const T = (name, look, see, shoot) => ({name, look, see, shoot});
-const TOPICS = {
+export const TOPICS = {
   plaster: T("Broken plaster or paint", "Look at the exact wall, ceiling or frame the city names.", ["Still broken or peeling", "Painted over, damage is back", "Only part was fixed"], "One photo of the whole wall and one close up."),
   repair: T("Broken part", "Find the exact part the city names and try to use it.", ["Still broken", "Still missing", "Fixed, then broke again", "Only part was fixed"], "One photo that shows where it is and one close up."),
   paint: T("Needs painting", "Look at the surface the city names.", ["Not painted", "Paint is peeling", "Only part was painted"], "One photo of the whole surface in daylight."),
   roaches: T("Roaches", "Check the kitchen and bathroom at night, behind and under things.", ["I still see roaches", "I see droppings or egg cases", "Someone sprayed once, they came back"], "Photos of roaches, droppings or traps, with the date."),
+  pests: T("Pests", "Look where the city names, at night too.", ["Still there", "Came back after treatment"], "A photo of what you see and where."),
   mice: T("Mice", "Look for droppings, gnaw marks and open holes near pipes.", ["I still see mice", "I see fresh droppings", "Holes are still open"], "Photos of droppings, holes or traps, with the date."),
   rats: T("Rats", "Look for burrows, droppings and open holes. Do not touch them.", ["I still see rats", "I see fresh droppings or burrows", "Holes are still open"], "Photos of holes, burrows or droppings, with the date."),
   bedbugs: T("Bedbugs", "Check mattress seams, bed frames and nearby walls.", ["I still see bedbugs", "New bites or stains", "Treated once, they came back"], "Photos of bugs, stains or shed skins, with the date."),
@@ -32,6 +33,7 @@ const TOPICS = {
   light: T("Lighting in shared areas", "Look at the light after dark.", ["No light", "Too dark", "Bulb or fixture is missing"], "A photo after dark."),
   gas: T("Cooking gas", "Try each burner. If you smell gas, leave and call 911.", ["No gas", "Some burners do not work"], "A photo of the stove and any notice from the gas company."),
   trash: T("Garbage or dirty shared area", "Go to the place the city names.", ["Garbage is still there", "Still dirty", "Cleaned, then piled up again"], "One photo that shows where it is."),
+  doorfit: T("Door that does not fit or shut", "Open and close the door the city names.", ["Does not shut", "Sticks or scrapes", "Off its hinges"], "A photo or short video of the door."),
   window: T("Window that does not fit or work", "Open, close and lock the window. Feel for air.", ["Does not open or close", "Drafty", "Does not lock"], "A photo or short video of the window."),
   lock: T("Illegal lock or fastening", "Look at the door or gate the city names.", ["The lock is still there", "It can still trap people inside"], "A photo of the lock."),
   lead: T("Lead paint", "Look for peeling paint or dust where the city names. Keep children away. Do not scrape it.", ["Paint is still peeling", "Work left dust behind", "No work was done"], "A photo without touching the paint."),
@@ -46,8 +48,8 @@ const CODES = {
   co: "1502 1503", smoke: "702 703 704", leak: "583 578 883", roof: "507 807", mold: "550 850", hotwater: "577 670 877 970",
   heat: "664 665 666 964 966", boiler: "672 671 972", nuisance: "510 810", faucet: "579 879", plumbing: "591 593 594 595 598 592 649 893 949",
   coldwater: "576 876", stairs: "506 509 809 806", egress: "538 539 521 522 524 525 527 838", fireescape: "106 512 513 515", guards: "790 791",
-  electric: "688 689 988", light: "683 684 686", gas: "742", trash: "551 552 553 571 573 852", window: "529 829", lock: "526 546",
-  lead: "610 611 612 613 614 616 617 618 619 620 621 622 623 624 625 626 627 628", notice: "484 485 500 700 708 722 778 1501 1506 1520", sensor: "497 498",
+  electric: "688 689 988", light: "683 684 686", gas: "742", trash: "551 552 553 571 852", doorfit: "529 829", lock: "526 546",
+  lead: "610 611 612 613 614 616 617 618 619 620 621 622 623 624 625 626 627 628", notice: "484 485 500 573 700 708 722 778 1501 1506 1520", sensor: "497 498",
 };
 const BY_CODE = new Map(Object.entries(CODES).flatMap(([key, list]) => list.split(" ").map(code => [code, key])));
 
@@ -57,24 +59,30 @@ export function topicOf(row) {
   const text = String(row.novdescription ?? "").toUpperCase();
   let key = BY_CODE.get(code) ?? "other";
   // Order 806 and 506 cover any "replace with new". Only call it stairs when it is.
-  if (key === "stairs" && !/STAIR|TREAD|RISER|BALUST|RAIL|STEP|STOOP|NEWEL/.test(text)) key = /BULB|LIGHT/.test(text) ? "light" : "repair";
+  if (key === "stairs" && (/ESCUTCHEON/.test(text) || !/STAIR|TREAD|(?<!STEAM |HEAT |WATER |GAS )RISER(?! PIPE)|BALUST|RAIL|STEP|STOOP|NEWEL/.test(text.replace(/HALL STAIRS?/g, "")))) key = /BULB|LIGHT/.test(text) && !partOf(text) ? "light" : "repair";
   if (key === "repair" && /BALUST|TREAD|HANDRAIL|HAND RAIL/.test(text)) key = "stairs";
-  if (key === "nuisance" && /\bMOLD\b/.test(text)) key = "mold";
+  if (key === "nuisance") key = /\bMOLD\b/.test(text) ? "mold" : /\bLEAK/.test(text) ? "leak" : /CYLINDER|PADLOCK/.test(text) ? "lock" : key;
+  // Orders 529 and 829 are nearly always a door. Order 566 is any "vermin", so read which one.
+  if (key === "doorfit" && /WINDOW|SASH/.test(text) && !/DOOR/.test(text)) key = "window";
+  if (key === "bedbugs" && !/BED ?BUG/.test(text)) key = /ROACH/.test(text) ? "roaches" : /\bRATS?\b/.test(text) ? "rats" : /MICE|MOUSE|RODENT/.test(text) ? "mice" : "pests";
   if (key === "other") {
     if (/LEAD-BASED|LEAD BASED/.test(text)) key = "lead";
     else if (/\bPOST\b.*(NOTICE|SIGN)/.test(text)) key = "notice";
     else if (/SELF-CLOSING/.test(text)) key = "door";
   }
   const topic = {key, ...TOPICS[key]}, part = key === "repair" ? partOf(text) : null;
-  return part ? {...topic, name: `Broken ${part}`} : topic;
+  return part ? {...topic, name: part} : topic;
 }
 
-/** The part an order names, such as "wood floor". Null when it is not a short, clear name. */
+/** The part an order names, such as "Broken wood floor" or "Loose wash basin". Null when it is not a short, clear name. */
 function partOf(text) {
-  const hit = /BROKEN (?:OR|AND|\/) DEFECTIVE (?:INOPERABLE |AT |MISSING |LOOSE |THE |CRACKED |WARP+ED )*([A-Z][A-Z \/-]*?)(?=[ ,.]*(?:\b(?:AT|IN|ON|OF|TO|FOR|LOCATED|THROUGHOUT|LEADING|FROM|BY|AROUND|AND ITS)\b|,|\.|$))/.exec(text);
-  const part = hit?.[1].trim();
-  if (!part || part.length > 34 || part.split(" ").length > 4 || /^(CEILING|WALL|RE-|REPLACE)|\b(NORTH|SOUTH|EAST|WEST)\b/.test(part)) return null;
-  return part.toLowerCase();
+  const end = "(?=[ ,.]*(?:\\b(?:AT|IN|ON|OF|TO|FOR|LOCATED|THROUGHOUT|LEADING|FROM|BY|AROUND|BETWEEN|ABOVE|BELOW|NEAR|NORTH|SOUTH|EAST|WEST|AND ITS)\\b|,|\\.|$|\\d))";
+  for (const [state, start] of [["Broken", "BROKEN (?:OR|AND|\\/) DEFECTIVE"], ["Missing", "REPLACE WITH NEW THE MISSING"], ["Loose", "SECURE THE LOOSE"]]) {
+    const part = new RegExp(`${start} (?:INOPERABLE |AT |MISSING |LOOSE |THE |CRACKED |WARP+ED )*([A-Z][A-Z \\/-]*?)${end}`).exec(text)?.[1].trim();
+    if (!part || part.length > 34 || part.split(" ").length > 4 || /^(CEILING|WALL|RE-|REPLACE|IN THE|CRACKED|HOLE)|\b(NORTH|SOUTH|EAST|WEST|STY|APT)\b/.test(part)) continue;
+    return `${state} ${part.toLowerCase()}`;
+  }
+  return null;
 }
 
 /** The city's order without the legal reference in front, in sentence case. */

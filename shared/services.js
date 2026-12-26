@@ -1,12 +1,20 @@
 // What the three partner sites answer. Each function is used by that site's own page
 // and by its agent, so a person and another website get the same reply.
 // They take building and violation numbers, never a name, a phone number or an apartment.
-import {digits, findAddresses, readByBuildingId, readViolations, shift} from "./city-records.js";
+import {countOutcomes, digits, findAddresses, readByBuildingId, readViolations, shift} from "./city-records.js";
+import {WATCHLIST} from "./watchlist.js";
 import {CHECKED, CITY_PHONE, OFFICES, RULES, sourceOf} from "./facts.js";
 import {WINDOW_DAYS, cityDate, daysBetween, longDate, readRecord, todayInNewYork} from "./rules.js";
 
 const refuse = (reason, field) => ({ok: false, reason, ...(field ? {field} : {})});
-const brief = record => ({violation: record.id, class: record.class, problem: record.topic.name, area: record.unit ? "an apartment" : "shared area", owner_claimed_fixed_on: record.claimedOn, city_can_close_on_or_about: record.closesOn, days_left: record.daysLeft, note: record.why});
+const brief = record => ({violation: record.id, class: record.class, problem: record.topic.name, area: record.unit ? "an apartment" : "shared area", owner_claimed_fixed_on: record.claimedOn, city_visit: record.visit ?? "none on record", city_can_close_on_or_about: record.closesOn, days_left: record.daysLeft, note: record.why});
+
+/** What the Certification Watchlist means for a building today. The list lasts one year. */
+export function watchlistNote(buildingId, today) {
+  const listed = WATCHLIST.buildings.has(String(buildingId)), current = today.startsWith(String(WATCHLIST.year));
+  const said = listed ? `This building is on the city's ${WATCHLIST.year} Certification Watchlist, for owners whose repair claims were found false at least 4 times in the year before.` : `This building is not on the city's ${WATCHLIST.year} Certification Watchlist.`;
+  return {listed, current, text: [said, listed && current && RULES.watchlist.text, !current && "That year has ended. Check the city's newest list."].filter(Boolean).join(" ")};
+}
 
 export const records = {
   async find_building({address}, {fetcher} = {}) {
@@ -29,10 +37,23 @@ export const records = {
     return {ok: true, today, building_number: String(building_number), open_violations: all.length, claims_waiting: claims.length, claims_the_city_rejected: all.filter(record => record.kind === "rejected").length,
       claims: claims.slice(0, 25).map(brief), not_shown: Math.max(0, claims.length - 25), read_at: read.at, source: sourceOf("data").url};
   },
+  /** How this owner's claims turned out. Counts records, and never calls the owner a liar. */
+  async check_track_record({building_number}, {fetcher, today = todayInNewYork()} = {}) {
+    if (!digits(building_number)) return refuse("Give the city's building number, digits only.", "building_number");
+    const since = shift(today, -365), read = await countOutcomes(building_number, {since, until: today}, fetcher);
+    if (!read.ok) return refuse(read.message);
+    const sum = test => read.value.filter(test).reduce((total, row) => total + Number(row.n), 0);
+    const failed = sum(row => row.violationstatus !== "Close" && row.after === true && /^(NOT COMPLIED WITH|FALSE CERTIFICATION)$/.test(row.currentstatus));
+    const total = sum(() => true), closed = sum(row => row.violationstatus === "Close"), watch = watchlistNote(building_number, today);
+    return {ok: true, building_number: String(building_number), from: since, to: today, repairs_certified: total, closed_since: closed, found_not_fixed_after_the_claim: failed,
+      summary: total ? `The owner certified ${total} ${total === 1 ? "repair" : "repairs"} here in the last 12 months. For at least ${failed}, a city inspector later found the problem still there.` : "The city's records show no certified repairs here in the last 12 months.",
+      how_we_counted: "Counts violations that are still open with the status Not complied with or False certification, dated on or after the owner's claim. Ones that were fixed and closed later are not in it, so the real number can be higher.",
+      on_watchlist: watch.listed, watchlist: watch.text, watchlist_source: WATCHLIST.url, read_at: read.at, source: sourceOf("data").url};
+  },
 };
 
 const FIX_TIMES = {A: "90 days", B: "30 days", C: "24 hours for most problems. Heat and hot water: at once. Self-closing doors: 14 days. Lead paint, window guards, mold, mice, rats and roaches: 21 days"};
-export const RULE_NAMES = {how_a_claim_closes: "seventy", who_can_challenge: "challenge", mailed_notice: "notice", reply_within: "fiveDays", if_the_city_does_not_inspect: "court", penalties_for_false_claims: "penalties", lead_paint: "lead", mold: "mold", self_closing_doors: "doors"};
+export const RULE_NAMES = {how_a_claim_closes: "seventy", planned_or_missed_visit: "visit", sale_or_new_mortgage: "sale", certification_watchlist: "watchlist", who_can_challenge: "challenge", mailed_notice: "notice", reply_within: "fiveDays", if_the_city_does_not_inspect: "court", penalties_for_false_claims: "penalties", lead_paint: "lead", mold: "mold", self_closing_doors: "doors"};
 export const code = {
   look_up_rule({rule}) {
     if (rule === "time_to_fix") return {ok: true, rule, text: Object.entries(FIX_TIMES).map(([level, time]) => `Class ${level}: ${time}.`).join(" "), cite: "HPD guidance", source: sourceOf("hpd").url, read_on: CHECKED, note: "Not legal advice."};

@@ -1,6 +1,6 @@
 # Chats with the published assistant
 
-Run on 2026-12-26 at https://still-broken-nyc.vercel.app/ with `tools/agent-test.mjs`. The visitor is a script. The AI model was haiku, not the site's default model, because this test has no router key. The page, the agents, the partner sites and the city data are the live ones. In the last chat, the test added an order to one city record on its way to the browser.
+Run on 2026-12-26 at https://still-broken-nyc.vercel.app/ with `tools/agent-test.mjs`. The visitor is a script. The AI model was GPT-5.6 Luna, not the site's default model, because this test has no router key. The page, the agents, the partner sites and the city data are the live ones. In the last chat, the test added an order to one city record on its way to the browser.
 
 ## Problems told in Spanish. The visitor confirms the marks.
 

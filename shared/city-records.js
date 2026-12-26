@@ -119,6 +119,20 @@ export async function readByBuildingId(id, fetcher) {
   return readJson(query("violations", {$select: FIELDS, $where: `buildingid=${clean} AND violationstatus='Open'`, $order: "violationid DESC", $limit: "5000"}), rows, fetcher);
 }
 
+/**
+ * Count one building's certified repairs since a day, grouped by what became of them.
+ * `after` is true when the city's latest status is not older than the owner's claim.
+ */
+export async function countOutcomes(id, {since, until}, fetcher) {
+  const clean = digits(id);
+  if (!clean) return failed("input", "Give the city's building number, digits only.");
+  const $query = `SELECT currentstatus, violationstatus, currentstatusdate >= certifieddate AS after, count(*) AS n WHERE buildingid = ${clean} AND certifieddate BETWEEN '${since}' AND '${until}T23:59:59' GROUP BY currentstatus, violationstatus, after LIMIT 1000`;
+  return readCounts($query, fetcher);
+}
+
+/** Ask the violations data for counts. Every row must hold a whole number `n`. */
+export const readCounts = ($query, fetcher) => readJson(query("violations", {$query}), value => rows(value) && value.every(row => /^\d+$/.test(row.n)), fetcher);
+
 /** Read the owner and managing agent the building registered with the city. */
 export async function readOwner(registrationId, fetcher) {
   const id = digits(registrationId);

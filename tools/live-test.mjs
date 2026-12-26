@@ -10,7 +10,7 @@ const CASES = [
   ["1772 2nd Avenue, Manhattan", "*"], ["3260 Perry Avenue, Bronx", "*"], ["691 Linden Boulevard, Brooklyn", "*"],
   ["490 East 189 Street, Bronx", "28"], ["490 East 189 Street, Bronx", ""], ["2322 Crotona Avenue, Bronx", ""],
   ["1520 Sedgwick Avenue, Bronx", "*"], ["495 East 158 Street, Bronx", ""], ["1192 Ocean Avenue, Brooklyn", ""],
-  ["37-52 80 Street, Queens", "*"], ["37-52 80 Street, Queens", ""], ["225 Parkhill Avenue, Staten Island", ""], ["120-55 Queens Boulevard, Queens", "3"],
+  ["37-52 80 Street, Queens", "*"], ["37-52 80 Street, Queens", ""], ["225 Parkhill Avenue, Staten Island", ""], ["120-55 Queens Boulevard, Queens", "3"], ["871 Hart Street, Brooklyn", "2"], ["260 Park Hill Avenue, Staten Island", "*"],
   ["100 Broadway", ""], ["490 East 189", "28"], ["99999 Grand Concourse, Bronx", ""], ["10 Downing Street, London", ""],
   ["Grand Concourse", ""], ["", ""], ["<script>alert(1)</script>", ""], ["490 East 189 Street, Bronx", "ZZ99"],
 ];

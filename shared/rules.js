@@ -27,13 +27,23 @@ const REJECTED = {
   "INVALID CERTIFICATION": "The city did not accept the owner's paperwork.",
   "NOT COMPLIED WITH": "A city inspector checked and the problem was still there.",
 };
+const CLAIMED = /^(CIV14 MAILED|NOV CERTIFIED (ON TIME|LATE))$/;
+/** Older than this, a planned or missed visit is history, not a live claim. */
+const VISIT_MATTERS_FOR = 365;
+const VISITS = {
+  missed: {why: "An inspector came and could not get in.", now: "An inspector came and could not get in, so nobody has checked. The 70 days keep running. Call to set a new visit."},
+  planned: {why: "The city plans to come back and check.", now: "The city plans to check this one, but the 70 days keep running until an inspector has looked. Call to ask for the date."},
+};
 
 /**
  * Work out what a city record means today.
  *
  * kind: claimed     the owner says it is fixed and the city has not closed it
+ *                   This includes a planned or missed city visit, because § 27-2115(f)(3)(i)
+ *                   stops the 70 days only when a reinspection finds the repair was not made
  *       rejected    the city did not accept the owner's claim
- *       visit       a city visit is planned, or the inspector could not get in
+ *       found       an inspector found the problem still there, and the owner has made no claim
+ *       visit       a planned or missed visit that is old, or has no owner's claim behind it
  *       overdue     no claim, and the date to fix it has passed
  *       open        no claim, and the owner still has time, or there is no date
  *       closed      the city closed it
@@ -50,13 +60,15 @@ export function readRecord(row, today) {
     class: /^[ABC]$/.test(row.class ?? "") ? row.class : null, order: String(row.ordernumber ?? ""), topic, unit: unit || null,
     floor: row.story ? String(row.story) : null, room: roomOf(row), plain: plainOrder(row),
     issuedOn: cityDate(row.novissueddate), fixBy, claimedOn, status, statusOn: cityDate(row.currentstatusdate),
-    closesOn: null, daysLeft: null, special: null, canDispute: false,
+    closesOn: null, daysLeft: null, special: null, visit: null, canDispute: false,
   };
   if (row.violationstatus === "Close") return {...base, kind: "closed", why: "The city has closed this violation."};
+  if (status === "NOT COMPLIED WITH" && !claimedOn) return {...base, kind: "found", why: "A city inspector checked and the problem was still there."};
   if (REJECTED[status]) return {...base, kind: "rejected", why: REJECTED[status]};
-  if (/NO ACCESS/.test(status)) return {...base, kind: "visit", why: "An inspector came and could not get in. Call the city to set a new visit."};
-  if (/WILL BE REINSPECTED/.test(status)) return {...base, kind: "visit", why: "The city plans to come back and check."};
-  if (/^(CIV14 MAILED|NOV CERTIFIED (ON TIME|LATE))$/.test(status)) {
+  const visit = /NO ACCESS/.test(status) ? "missed" : /WILL BE REINSPECTED/.test(status) ? "planned" : null;
+  const recent = claimedOn && claimedOn <= today && daysBetween(claimedOn, today) <= VISIT_MATTERS_FOR;
+  if (visit && !recent) return {...base, kind: "visit", visit, why: VISITS[visit].why};
+  if (visit || CLAIMED.test(status)) {
     if (!claimedOn || claimedOn > today) return {...base, kind: "unknown", why: "The owner claimed a repair, but the city's date is missing or wrong. Ask the city."};
     const special = topic.key === "lead" ? "lead" : topic.key === "mold" && base.class !== "A" ? "mold" : topic.key === "door" ? "doors" : null;
     const closesOn = special === "lead" || special === "mold" ? null : shift(claimedOn, WINDOW_DAYS);
@@ -65,9 +77,10 @@ export function readRecord(row, today) {
     const why = special === "lead" || special === "mold" ? "The owner says it is fixed. This kind does not close just because time passes, but the city still needs to hear if it is not fixed."
       : daysLeft < 0 ? "The 70 days have passed, but the city still lists it as open. Tell the city now."
       : `The owner says it is fixed. The city can close it on or about ${shortDate(closesOn)}.${late ? " The owner filed late, so the city may keep it open longer. Use this date to be safe." : ""}`;
-    return {...base, kind: "claimed", closesOn, daysLeft, special, late, canDispute: true, why};
+    return {...base, kind: "claimed", closesOn, daysLeft, special, late, visit, canDispute: true, why: !visit ? why : daysLeft !== null && daysLeft >= 0 ? `${why} ${VISITS[visit].now}` : `${why} ${VISITS[visit].why}`};
   }
-  if (/^(VIOLATION OPEN|NOTICE OF ISSUANCE SENT TO TENANT|NOV SENT OUT|DEFECT LETTER ISSUED|VIOLATION REOPEN|CERTIFICATION POSTPON\w* (DENIED|GRANTED)|LEAD DOCS SUBMITTED, (NOT )?ACCEPTABLE|INFO NOV SENT OUT|VIOLATION ACTIVE)$/.test(status) || /^$/.test(status)) {
+  if (status === "LEAD DOCS SUBMITTED, ACCEPTABLE") return {...base, kind: "unknown", why: "The city accepted the owner's lead paint papers, but it still lists the violation as open. Ask the city what is left to do."};
+  if (/^(VIOLATION OPEN|NOTICE OF ISSUANCE SENT TO TENANT|NOV SENT OUT|DEFECT LETTER ISSUED|VIOLATION REOPEN|CERTIFICATION POSTPON\w* (DENIED|GRANTED)|LEAD DOCS SUBMITTED, NOT ACCEPTABLE|INFO NOV SENT OUT|VIOLATION ACTIVE)$/.test(status) || /^$/.test(status)) {
     if (!status) return {...base, kind: "unknown", why: "The city's record has no status."};
     if (fixBy && fixBy < today) return {...base, kind: "overdue", why: `The date to fix it was ${shortDate(fixBy)}. The owner has not claimed a repair that the city accepted.`};
     return {...base, kind: "open", why: fixBy ? `The owner has until ${shortDate(fixBy)} to fix it.` : "The city lists it as open."};
@@ -82,7 +95,7 @@ export function placeOf(record, unit) {
   return mine && record.unit === mine ? "mine" : "other";
 }
 
-const ORDER = ["claimed", "visit", "rejected", "overdue", "open", "unknown", "closed"];
+const ORDER = ["claimed", "rejected", "found", "overdue", "open", "visit", "unknown", "closed"];
 /** Read all of a building's records and sort them by what needs attention first. */
 export function readCase(building, {today, unit = ""}) {
   const records = [...building.open, ...(building.closed ?? [])].map(row => readRecord(row, today)).map(record => ({...record, place: placeOf(record, unit)}));

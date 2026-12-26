@@ -17,7 +17,7 @@ const ROUTER = "https://api.otari.ai/api/v1";
 const partners = [HOSTS.RECORDS, HOSTS.CODE, HOSTS.FORMS];
 const SITES = {
   app: {network: "still_broken", front: "caseworker", brand: "Still Broken assistant", tools: ["get_case", "open_building", "mark_repairs"], peers: partners},
-  records: {network: "tenant_records", front: "records_clerk", brand: "Tenant Records", tools: ["find_building", "list_claims"], peers: []},
+  records: {network: "tenant_records", front: "records_clerk", brand: "Tenant Records", tools: ["find_building", "list_claims", "check_track_record"], peers: []},
   code: {network: "housing_code", front: "code_reader", brand: "Housing Code", tools: ["look_up_rule", "closing_date"], peers: []},
   forms: {network: "tenant_forms", front: "forms_clerk", brand: "Tenant Forms", tools: ["borough_office", "draft_challenge"], peers: []},
 };
@@ -36,8 +36,9 @@ for (const [name, site] of Object.entries(SITES)) {
   await cp(at("vendor/agentify-website/runtime"), path.join(out, "runtime"), {recursive: true});
   for (const file of await readdir(out)) if (/\.(html|js)$/.test(file)) await writeFile(path.join(out, file), fill(await readFile(path.join(out, file), "utf8")));
   if (name === "app") {
+    await cp(at("results/matcher.json"), path.join(out, "matcher.json"));
     const all = JSON.parse(await readFile(at("results/agents.json"), "utf8"));
-    await writeFile(path.join(out, "recorded.json"), json({ranOn: all.ranOn, chats: ["spanish", "partner-rule", "guess", "hostile"].map(id => all.chats.find(chat => chat.id === id)).filter(Boolean)}));
+    await writeFile(path.join(out, "recorded.json"), json({ranOn: all.ranOn, model: all.chats[0].model, chats: ["spanish", "track-record", "partner-form", "partner-rule", "guess", "hostile"].map(id => all.chats.find(chat => chat.id === id)).filter(Boolean)}));
   }
   const hocon = path.join(out, `${site.network}.hocon`);
   const source = fill((await readFile(hocon, "utf8")).replace("{{COMMON}}", () => common));

@@ -1,6 +1,6 @@
 {
   "ranOn": "2026-12-26",
-  "finishedAt": "2026-12-26T16:58:12.805Z",
+  "finishedAt": "2026-12-26T18:18:39.307Z",
   "results": [
     {
       "address": "1772 2nd Avenue, Manhattan",
@@ -51,13 +51,13 @@
       "opened": "691 LINDEN BOULEVARD, Brooklyn, NY",
       "building": "327475",
       "open": 67,
-      "claims": 3,
+      "claims": 4,
       "unclear": 0,
       "canMark": 1,
       "problems": [
-        "Door that does not close by itself"
+        "Mold"
       ],
-      "nextDay70": "2027-02-24",
+      "nextDay70": "2027-01-05",
       "heldEarlyLook": true,
       "pack": {
         "repairs": 1,
@@ -72,7 +72,7 @@
       "opened": "490 EAST 189 STREET, Bronx, NY",
       "building": "66833",
       "open": 127,
-      "claims": 34,
+      "claims": 35,
       "unclear": 0,
       "canMark": 17,
       "problems": [
@@ -98,7 +98,7 @@
       "opened": "490 EAST 189 STREET, Bronx, NY",
       "building": "66833",
       "open": 127,
-      "claims": 34,
+      "claims": 35,
       "unclear": 0,
       "canMark": 5,
       "problems": [
@@ -144,20 +144,20 @@
       "opened": "1520 SEDGWICK AVENUE, Bronx, NY",
       "building": "108415",
       "open": 127,
-      "claims": 1,
+      "claims": 3,
       "unclear": 0,
-      "canMark": 1,
+      "canMark": 2,
       "problems": [
-        "Broken intercom system"
+        "Broken all fixtures and outlets"
       ],
-      "nextDay70": "2027-01-20",
+      "nextDay70": "2026-07-02",
       "heldEarlyLook": true,
       "pack": {
-        "repairs": 1,
+        "repairs": 2,
         "readBack": true,
         "office": "Bronx"
       },
-      "outcome": "Pack made with 1 repair. Read back: all match"
+      "outcome": "Pack made with 2 repairs. Read back: all match"
     },
     {
       "address": "495 East 158 Street, Bronx",
@@ -165,12 +165,12 @@
       "opened": "495 EAST 158 STREET, Bronx, NY",
       "building": "934312",
       "open": 24,
-      "claims": 0,
+      "claims": 6,
       "unclear": 0,
       "canMark": 0,
       "problems": [],
       "nextDay70": null,
-      "outcome": "No repair claim is waiting. Made no challenge."
+      "outcome": "Claims wait, but only in other apartments. Made no challenge."
     },
     {
       "address": "1192 Ocean Avenue, Brooklyn",
@@ -178,12 +178,20 @@
       "opened": "1192 OCEAN AVENUE, Brooklyn, NY",
       "building": "809052",
       "open": 136,
-      "claims": 0,
+      "claims": 14,
       "unclear": 0,
-      "canMark": 0,
-      "problems": [],
-      "nextDay70": null,
-      "outcome": "No repair claim is waiting. Made no challenge."
+      "canMark": 1,
+      "problems": [
+        "Missing sign or notice"
+      ],
+      "nextDay70": "2026-12-29",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 1,
+        "readBack": true,
+        "office": "Brooklyn"
+      },
+      "outcome": "Pack made with 1 repair. Read back: all match"
     },
     {
       "address": "37-52 80 Street, Queens",
@@ -227,25 +235,75 @@
       "opened": "225 PARKHILL AVENUE, Staten Island, NY",
       "building": "769127",
       "open": 430,
-      "claims": 4,
+      "claims": 142,
       "unclear": 0,
-      "canMark": 1,
+      "canMark": 92,
       "problems": [
+        "Blocked way out",
+        "Broken fire retardant plaster",
+        "Door with gaps",
+        "Garbage or dirty shared area",
+        "Door that does not close by itself",
         "Needs painting"
       ],
-      "nextDay70": "2027-02-26",
+      "nextDay70": "2026-07-21",
       "heldEarlyLook": true,
       "pack": {
-        "repairs": 1,
+        "repairs": 3,
         "readBack": true,
         "office": "Staten Island"
       },
-      "outcome": "Pack made with 1 repair. Read back: all match"
+      "outcome": "Pack made with 3 repairs. Read back: all match"
     },
     {
       "address": "120-55 Queens Boulevard, Queens",
       "unit": "3",
       "outcome": "The city's housing records do not list it. Said so, and did not call it problem-free."
+    },
+    {
+      "address": "871 Hart Street, Brooklyn",
+      "unit": "2",
+      "opened": "871 HART STREET, Brooklyn, NY",
+      "building": "308799",
+      "open": 49,
+      "claims": 5,
+      "unclear": 0,
+      "canMark": 2,
+      "problems": [
+        "Door that does not close by itself"
+      ],
+      "nextDay70": "2026-12-29",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 2,
+        "readBack": true,
+        "office": "Brooklyn"
+      },
+      "outcome": "Pack made with 2 repairs. Read back: all match"
+    },
+    {
+      "address": "260 Park Hill Avenue, Staten Island",
+      "unit": "one with a claim",
+      "opened": "260 PARK HILL AVENUE, Staten Island, NY",
+      "building": "812538",
+      "open": 288,
+      "claims": 64,
+      "unclear": 0,
+      "canMark": 4,
+      "problems": [
+        "Mice",
+        "Door that does not close by itself",
+        "Missing electrical outlet cover",
+        "Missing safety caps"
+      ],
+      "nextDay70": "2026-06-09",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Staten Island"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
     },
     {
       "address": "100 Broadway",
@@ -258,7 +316,7 @@
       "opened": "490 EAST 189 STREET, Bronx, NY",
       "building": "66833",
       "open": 127,
-      "claims": 34,
+      "claims": 35,
       "unclear": 0,
       "canMark": 17,
       "problems": [
@@ -309,7 +367,7 @@
       "opened": "490 EAST 189 STREET, Bronx, NY",
       "building": "66833",
       "open": 127,
-      "claims": 34,
+      "claims": 35,
       "unclear": 0,
       "canMark": 5,
       "problems": [

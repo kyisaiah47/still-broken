@@ -21,8 +21,8 @@
 <body>
 <a class="skip" href="#find">Skip to the address box</a>
 <header class="bar wrap">
-  <a class="brand" href="./"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Still Broken</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#assistant">Ask the assistant</a></nav>
+  <a class="brand" href="./" translate="no"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M17 3C8 2 2 7 3 13c1 6 9 9 17 8 8-1 13-6 11-12C29 4 22 2 13 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Still Broken</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#assistant">Ask the assistant</a><a class="proof" href="./judges.html">Check our work</a><button type="button" id="language" lang="es" translate="no">Español</button></nav>
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="title">
@@ -37,7 +37,7 @@
       <p id="find-message" class="message" role="status"></p>
       <div id="choices"></div>
       <p class="try">No address handy? Try a real building:</p>
-      <p class="samples"><button type="button" data-sample="0">490 East 189 St, Bronx</button> <button type="button" data-sample="1">1772 2nd Ave, Manhattan</button> <button type="button" data-sample="2">691 Linden Blvd, Brooklyn</button></p>
+      <p class="samples" translate="no"><button type="button" data-sample="0">490 East 189 St, Bronx</button> <button type="button" data-sample="1">1772 2nd Ave, Manhattan</button> <button type="button" data-sample="2">691 Linden Blvd, Brooklyn</button></p>
     </div>
     <figure class="slip">
       <table>
@@ -57,13 +57,15 @@
   <section id="pack" aria-labelledby="pack-title" hidden></section>
 
   <section id="how" class="wrap how" aria-labelledby="how-title">
-    <h2 id="how-title">The city takes the owner’s word, unless you answer</h2>
+    <h2 id="how-title">The city can take the owner’s word, unless you answer</h2>
+    <p id="now" class="now" hidden></p>
     <dl class="numbers">
-      <div><dt>32%</dt><dd>of finished reinspections in 2025 found the repair was not done.</dd></div>
+      <div><dt>32%</dt><dd>of finished reinspections of the most serious repairs (class C) found the repair was not done in 2025.</dd></div>
       <div><dt>1%</dt><dd>of certified class B and C violations were challenged by a tenant that year.</dd></div>
       <div><dt>70 days</dt><dd>is how long the city has to find the claim false before the violation counts as corrected.</dd></div>
     </dl>
-    <p class="source">Sources: <a href="https://www.nyc.gov/assets/hpd/downloads/pdfs/services/certification-of-corrections-cy25.pdf">the city’s 2025 certification report</a> and <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267">NYC Administrative Code § 27-2115</a>, read Dec 26, 2026.</p>
+    <p>A planned visit, or an inspector who could not get in, does not stop the 70 days. If the building is being sold or refinanced, it can be 30 days instead, and then the city must reinspect.</p>
+    <p class="source">Sources: <a href="https://www.nyc.gov/assets/hpd/downloads/pdfs/services/certification-of-corrections-cy25.pdf">the city’s 2025 certification report</a> and <a translate="no" href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267">NYC Administrative Code § 27-2115</a>, read Dec 26, 2026.</p>
     <ol class="steps">
       <li><h3>Look it up</h3><p>Your browser reads the city’s open records. We keep nothing.</p></li>
       <li><h3>Look at it</h3><p>Check each repair in person, then circle only what is still broken.</p></li>
@@ -77,10 +79,10 @@
     <p>“The heat is off and the mice are back” is enough, in any language. The assistant finds the matching violation numbers. You approve each mark. You can do everything above without it.</p>
     <p class="assistant-note">Messages, this page’s case and what you marked go to the AI provider you choose below. It needs your own key. Don’t type your name or phone number.</p>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-    <details id="recorded" class="recorded">
-      <summary>No key? Read real chats we recorded</summary>
+    <section id="recorded" class="recorded" aria-labelledby="recorded-title">
+      <h3 id="recorded-title">No key? Read what it did in real chats</h3>
       <div></div>
-    </details>
+    </section>
     <div id="agent-app">
       <div data-ns-slot="header"></div>
       <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
@@ -89,18 +91,19 @@
     <div class="partners">
       <h3>It can ask three other sites, if you say yes</h3>
       <ul>
-        <li><a href="{{RECORDS}}/">Tenant Records</a>: which repair claims are open in a building</li>
-        <li><a href="{{CODE}}/">Housing Code</a>: what the rule says, and day 70</li>
-        <li><a href="{{FORMS}}/">Tenant Forms</a>: the challenge wording and the borough office</li>
+        <li><a translate="no" href="{{RECORDS}}/">Tenant Records</a>: which repair claims are open in a building, and how the owner’s earlier claims turned out</li>
+        <li><a translate="no" href="{{CODE}}/">Housing Code</a>: what the rule says, and day 70</li>
+        <li><a translate="no" href="{{FORMS}}/">Tenant Forms</a>: the challenge wording and the borough office</li>
       </ul>
       <p>The assistant is told to send only numbers, dates and rule questions. A card shows you the request first, so check it before you allow it. Any tenant website can use these three too.</p>
     </div>
   </section>
 </main>
 <footer class="wrap">
+  <p id="made-by-ai" lang="es" translate="no" hidden>Traducción hecha con ayuda de IA. Ninguna persona que hable español la ha revisado todavía. Las palabras exactas de la ciudad, los papeles y el asistente quedan en inglés, pero al asistente le puede escribir en español.</p>
   <p>General information, not legal advice. Not connected to the City of New York. City records can be late or wrong.</p>
-  <p>Free help: call <a href="tel:311">311</a>, or Housing Court Answers at <a href="tel:+12129624795">212-962-4795</a>. In danger now? Leave and call 911.</p>
-  <p><a href="https://github.com/kyisaiah47/still-broken">Code and tests</a></p>
+  <p>Free help: call <a translate="no" href="tel:311">311</a>, or Housing Court Answers at <a href="tel:+12129624795">212-962-4795</a>. In danger now? Leave and call 911.</p>
+  <p><a href="./judges.html">Check our work</a> · <a href="https://github.com/kyisaiah47/still-broken">Code and tests</a></p>
 </footer>
 <noscript><p class="wrap">This page needs JavaScript to read the city’s records. You can also look up your building on <a href="https://hpdonline.nyc.gov/hpdonline/">HPD Online</a>.</p></noscript>
 </body>

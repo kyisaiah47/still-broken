@@ -5,6 +5,7 @@ import {findAddresses, readBuilding, readViolations, readOwner, shift} from "../
 import {checkMarks, cityDate, cleanUnit, readCase, readRecord, todayInNewYork} from "../shared/rules.js";
 import {buildPack, changesSince, checkPack} from "../shared/pack.js";
 import {plainOrder, topicOf} from "../shared/topics.js";
+import {LIVE, closedByAge, countWaiting} from "../shared/city-count.js";
 
 const TODAY = "2026-12-26";
 const row = extra => ({violationid: "19403275", buildingid: "1067", class: "C", ordernumber: "666", apartment: "1", story: "1", novid: "9", novdescription: "§ 27-2029 ADM CODE PROVIDE AN ADEQUATE SUPPLY OF HEAT FOR THE APARTMENT IN THE ENTIRE APARTMENT LOCATED AT APT 1, 1st STORY", certifieddate: "2026-12-02T00:00:00.000", originalcorrectbydate: "2026-11-20T00:00:00.000", currentstatus: "CIV14 MAILED", currentstatusdate: "2026-12-05T00:00:00.000", violationstatus: "Open", ...extra});
@@ -35,9 +36,27 @@ test("lead and class C mold have no day-70 countdown", () => {
 test("each city status is read, and an unfamiliar one stays unknown", () => {
   const kind = (currentstatus, extra) => readRecord(row({currentstatus, ...extra}), TODAY).kind;
   assert.equal(kind("NOV CERTIFIED LATE"), "claimed"); assert.equal(kind("FALSE CERTIFICATION"), "rejected");
-  assert.equal(kind("FIRST NO ACCESS TO RE- INSPECT VIOLATION"), "visit"); assert.equal(kind("NOV SENT OUT"), "overdue");
+  assert.equal(kind("NOV SENT OUT"), "overdue");
   assert.equal(kind("NOV SENT OUT", {originalcorrectbydate: "2027-01-20"}), "open");
   assert.equal(kind("CIV14 MAILED", {violationstatus: "Close"}), "closed"); assert.equal(kind("SOMETHING NEW"), "unknown");
+  assert.equal(kind("NOT COMPLIED WITH"), "rejected"); assert.equal(kind("NOT COMPLIED WITH", {certifieddate: undefined}), "found");
+  assert.match(readRecord(row({currentstatus: "LEAD DOCS SUBMITTED, ACCEPTABLE"}), TODAY).why, /accepted the owner's lead paint papers/);
+});
+test("a planned or missed visit does not stop the 70 days", () => {
+  for (const [currentstatus, visit] of [["FIRST NO ACCESS TO RE- INSPECT VIOLATION", "missed"], ["SECOND NO ACCESS TO RE-INSPECT VIOLATION", "missed"], ["VIOLATION WILL BE REINSPECTED", "planned"]]) {
+    const read = extra => readRecord(row({currentstatus, ...extra}), TODAY), record = read();
+    assert.deepEqual([record.kind, record.visit, record.closesOn, record.canDispute], ["claimed", visit, "2027-02-10", true]); assert.match(record.why, /70 days keep running/);
+    assert.equal(read({ordernumber: "617"}).closesOn, null); assert.doesNotMatch(read({ordernumber: "617"}).why, /keep running/);
+    assert.doesNotMatch(read({certifieddate: "2026-06-01"}).why, /keep running/); assert.equal(read({certifieddate: "2026-06-01"}).canDispute, true);
+    for (const old of [undefined, "2020-01-01", "9202-01-01"]) { assert.equal(read({certifieddate: old}).kind, "visit"); assert.equal(read({certifieddate: old}).canDispute, false); }
+  }
+});
+test("a missed visit puts a new inspection day first, and access is promised only when ticked", () => {
+  const rows = [row({currentstatus: "FIRST NO ACCESS TO RE- INSPECT VIOLATION"})], {ready} = checkMarks([mark()], rows, {buildingId: "1067", unit: "1", today: TODAY});
+  const make = access => buildPack({building, unit: "1", ready, access, today: TODAY, readAt: "2026-12-26T15:00:00.000Z"}), pack = make(false);
+  assert.match(pack.steps[0].title, /new inspection day/); assert.match(pack.email.body, /could not get in/); assert.match(pack.phone, /set a new day/);
+  assert.doesNotMatch(JSON.stringify([pack.email, pack.owner, pack.phone]), /let (the|you)/); assert.match(make(true).email.body, /I can let the inspector in/);
+  assert.equal(checkPack(pack, rows).ok, true);
 });
 test("apartment numbers match however they are written", () => {
   for (const same of ["2A", "apt 2a", "Apt. 2-A", "APT2A", "unit 2A"]) assert.equal(cleanUnit(same), "2A");
@@ -91,7 +110,7 @@ test("no name or phone number is ever filled in, and an empty pack is refused", 
 test("coming back later shows what the city changed", () => {
   const saved = [{id: "19403275", name: "Heat", status: "CIV14 MAILED"}];
   assert.equal(changesSince(saved, [row()], readRecord, TODAY)[0].changed, false);
-  assert.match(changesSince(saved, [row({currentstatus: "VIOLATION WILL BE REINSPECTED"})], readRecord, TODAY)[0].text, /come back and check/);
+  assert.match(changesSince(saved, [row({currentstatus: "VIOLATION WILL BE REINSPECTED"})], readRecord, TODAY)[0].text, /plans to check/);
   assert.match(changesSince(saved, [], readRecord, TODAY)[0].text, /does not include/);
 });
 test("a failed city read is an error, never an empty building", async () => {
@@ -126,3 +145,34 @@ test("the case is sorted by what runs out first", () => {
   assert.deepEqual(out.records.map(record => record.id), ["2", "1", "3"]); assert.equal(out.counts.claimed, 2);
 });
 test("today is New York's date, not the visitor's", () => assert.equal(todayInNewYork(new Date("2026-12-27T03:00:00Z")), "2026-12-26"));
+
+test("names follow the city's words when its order number covers several things", () => {
+  const name = (ordernumber, novdescription) => topicOf({ordernumber, novdescription}).name;
+  assert.equal(name("529", "REFIT ENTRANCE DOOR IN THE BATHROOM"), "Door that does not fit or shut");
+  assert.equal(name("529", "REFIT UPPER SASH AT WINDOW"), "Window that does not fit or work");
+  assert.equal(name("566", "ABATE THE NUISANCE CONSISTING OF VERMIN ROACHES KITCHEN"), "Roaches");
+  assert.equal(name("566", "ABATE THE NUISANCE CONSISTING OF VERMIN THROUGHOUT"), "Pests");
+  assert.equal(name("566", "ABATE THE NUISANCE CONSISTING OF BEDBUGS"), "Bedbugs");
+  assert.equal(name("510", "ABATE THE NUISANCE CONSISTING OF CONCEALED LEAK CEILING"), "Water leak");
+  assert.equal(name("509", "PROPERLY SECURE THE LOOSE WASH BASIN 4 STY"), "Loose wash basin");
+  assert.equal(name("506", "REPLACE WITH NEW THE MISSING ESCUTCHEON PLATE AT STEAM RISER"), "Missing escutcheon plate");
+  assert.equal(name("506", "REPLACE WITH NEW THE MISSING BALUSTERS 1 & 2 STY"), "Stairs or railing");
+});
+
+test("city count: same statuses as the rules, bad dates and empty replies are never a number", async () => {
+  const today = "2026-12-26", reply = rows => async url => { reply.url = String(url); return {ok: true, json: async () => rows}; };
+  for (const currentstatus of LIVE) assert.equal(readRecord({violationid: "1", ordernumber: "569", certifieddate: "2026-12-01T00:00:00.000", currentstatus, violationstatus: "Open"}, today).kind, "claimed", currentstatus);
+  const good = await countWaiting(today, reply([{certifieddate: "2026-10-20T00:00:00.000", n: "5"}, {certifieddate: "2026-12-20T00:00:00.000", n: "7"}, {certifieddate: "9202-01-01T00:00:00.000", n: "99"}]));
+  assert.deepEqual(good.value, {waiting: 12, week: 5});
+  assert.equal((await countWaiting(today, reply([]))).ok, false);
+  assert.equal((await countWaiting(today, reply([{certifieddate: "2026-12-20", n: "many"}]))).ok, false);
+  assert.equal((await closedByAge(today, reply([{certifieddate: "2026-10-20T00:00:00.000", violationstatus: "Close", n: "5"}]))).ok, false);
+});
+test("a place name or a plate is not the repair", () => {
+  const name = (ordernumber, novdescription) => topicOf({ordernumber, novdescription}).name;
+  assert.equal(name("509", "PROPERLY SECURE THE LOOSE LIGHT FIXTURE AT THE CEILING IN THE KITCHEN LOCATED AT APT 2F"), "Loose light fixture");
+  assert.equal(name("509", "PROPERLY SECURE THE LOOSE ESCUTCHEON PLATE AT, CEILING, HEAT RISER, SOUTH WALL"), "Loose escutcheon plate");
+  assert.equal(name("506", "REPLACE WITH NEW THE MISSING GLASS PANE AT UPPER SASH WINDOW AT EAST WALL AT PUBLIC HALL STAIRS, 2nd STORY"), "Missing glass pane");
+  assert.equal(name("509", "PROPERLY SECURE THE LOOSE MARBLE TREAD AT PUBLIC HALL STAIRS"), "Stairs or railing");
+  assert.equal(name("502", "PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CERAMIC TILE SOUTH WALL & FLOOR IN THE BATHROOM"), "Broken ceramic tile");
+});

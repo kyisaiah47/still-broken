@@ -3,6 +3,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { page } from "./app.js";
+import { say } from "./spanish.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -52,19 +53,31 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
+      AssistantMount.report(status, needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        : "Assistant connected to this page.");
       if (!needsKey) {
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      AssistantMount.report(status, "The assistant could not load. You can still use the page directly.");
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Show the assistant's state. The English stays on the element, so app.js can change
+   * the language later.
+   *
+   * :param status: The status line.
+   * :param text: What to say, in English.
+   */
+  static report(status, text) {
+    status.dataset.english = text;
+    status.textContent = say(text);
   }
 
   /**
@@ -87,7 +100,7 @@ export class AssistantMount {
   static greet() {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) {
-      first.textContent = AssistantMount.GREETING;
+      first.textContent = say(AssistantMount.GREETING);
     }
   }
 
@@ -238,16 +251,16 @@ export class AssistantMount {
     dialog.setAttribute("aria-labelledby", "assistant-review-title");
     const heading = document.createElement("h2");
     heading.id = "assistant-review-title";
-    heading.textContent = content.title;
+    heading.textContent = say(content.title);
     // Start on the heading, which Enter cannot activate, so a stray Enter confirms nothing.
     heading.tabIndex = -1;
     heading.autofocus = true;
     const sentence = document.createElement("p");
-    sentence.textContent = content.sentence;
+    sentence.textContent = say(content.sentence);
     dialog.append(heading, sentence);
     const exact = document.createElement("details");
     const exactLabel = document.createElement("summary");
-    exactLabel.textContent = "Technical details";
+    exactLabel.textContent = say("Technical details");
     const exactText = document.createElement("pre");
     exactText.textContent = content.exact;
     exact.append(exactLabel, exactText);
@@ -256,9 +269,9 @@ export class AssistantMount {
       const list = document.createElement("dl");
       for (const [label, value] of entries) {
         const term = document.createElement("dt");
-        term.textContent = label;
+        term.textContent = say(label);
         const description = document.createElement("dd");
-        description.textContent = String(value);
+        description.textContent = say(String(value));
         list.append(term, description);
       }
       dialog.append(list);
@@ -267,11 +280,11 @@ export class AssistantMount {
       exact.open = true;
     }
     const confirmButton = document.createElement("button");
-    confirmButton.textContent = content.confirm;
+    confirmButton.textContent = say(content.confirm);
     confirmButton.addEventListener("click", dialog.close.bind(dialog, "confirm"));
     const declineButton = document.createElement("button");
     declineButton.className = "assistant-decline";
-    declineButton.textContent = content.decline;
+    declineButton.textContent = say(content.decline);
     declineButton.addEventListener("click", dialog.close.bind(dialog, "decline"));
     // Escape also closes the dialog, without "confirm".
     dialog.addEventListener("close", AssistantMount.finishDialog.bind(null, dialog, resolve));

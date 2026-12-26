@@ -2,16 +2,17 @@
 
 **When a New York City landlord tells the city "I fixed it" and it is still broken, this helps the tenant say so before the 70 days run out.**
 
-- Live site: https://still-broken-nyc.vercel.app (try "Example building", no account or key needed)
+- Live site: https://still-broken-nyc.vercel.app (try 490 East 189 St, Bronx: no account or key needed)
+- **For judges:** https://still-broken-nyc.vercel.app/judges.html runs our checks live in your browser in about 3 minutes
 - The three helper sites: [Tenant Records](https://tenant-records-nyc.vercel.app), [Housing Code](https://housing-code-nyc.vercel.app), [Tenant Forms](https://tenant-forms-nyc.vercel.app)
 
 ## The problem
 
-An owner can certify to the city that a violation is fixed. Unless a reinspection finds otherwise, the violation is deemed corrected 70 days after the city receives that ([§ 27-2115(f)](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267)). The city's [2025 report](https://www.nyc.gov/assets/hpd/downloads/pdfs/services/certification-of-corrections-cy25.pdf) says 32% of completed reinspections found the repair was not done, and that tenants challenged 1% of certified class B and C violations.
+An owner can certify to the city that a violation is fixed. Unless a reinspection finds otherwise, the violation is deemed corrected 70 days after the city receives that ([§ 27-2115(f)](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267)). The city's [2025 report](https://www.nyc.gov/assets/hpd/downloads/pdfs/services/certification-of-corrections-cy25.pdf) says 32% of completed reinspections of class C (the most serious) violations found the repair was not done, and that tenants challenged 1% of certified class B and C violations. A planned city visit, or an inspector who could not get in, does not stop the 70 days.
 
 ## What it does
 
-1. Reads the city's live records for an address and lists each repair the owner says is done, with the days left.
+1. Reads the city's live records for an address and lists each repair the owner says is done, with the days left. It also says when an inspector could not get in, when the building is on the city's 2026 Certification Watchlist, and how the owner's earlier claims turned out.
 2. The tenant looks, circles what is not fixed, and says what they see and when they looked.
 3. It reads the city's record again and tries to prove each mark wrong: closed already, wrong building, another apartment, or a look from before the owner's claim. Anything that fails is held back, with the reason.
 4. It makes the challenge, an email, a phone script, a letter to the owner and a calendar, then reads them back against the city's record.
@@ -47,7 +48,7 @@ The assistant can ask three partner sites. Before the first contact, a card name
 
 | Site | Network URL | Reads it shares |
 |---|---|---|
-| Tenant Records | `https://tenant-records-nyc.vercel.app/tenant_records` | `find_building`, `list_claims` |
+| Tenant Records | `https://tenant-records-nyc.vercel.app/tenant_records` | `find_building`, `list_claims`, `check_track_record` |
 | Housing Code | `https://housing-code-nyc.vercel.app/housing_code` | `look_up_rule`, `closing_date` |
 | Tenant Forms | `https://tenant-forms-nyc.vercel.app/tenant_forms` | `borough_office`, `draft_challenge` |
 
@@ -70,11 +71,12 @@ Needs Node 20 or later and no packages.
 ```sh
 npm run build:local && npm start     # app on http://127.0.0.1:8080, helpers on localhost:8081 to 8083
 npm test                             # rules, papers, page and helper site checks
-node tools/live-test.mjs             # 21 inputs on live city data, saved to results/
+node tools/live-test.mjs             # 23 inputs on live city data, saved to results/
 ```
 
-- [Live results](results/live.md): 21 inputs, including wrong, missing and unlisted addresses.
-- [Chats with the assistant](results/agents.md): eight chats on the live site, including a refused partner, a request to invent facts, and a city record with a planted order to the AI. Made with `tools/agent-test.mjs`, where Claude Haiku answers instead of the site's default model.
+- [Live results](results/live.md): 23 inputs, including wrong, missing and unlisted addresses.
+- [Chats with the assistant](results/agents.md): ten chats on the live site, including all three partners, a refused partner, a request to invent facts, and a city record with a planted order to the AI. Made with `tools/agent-test.mjs`, where GPT-5.6 Luna, run through the Codex command line, answers instead of the site's default model.
+- [Matcher test](results/matcher.md): 30 repair claims drawn at random from the city's live data, in six languages, against a plain word search. Claude Sonnet 5.6 wrote the tenants' messages and GPT-5.6 Luna ran the matcher. Every miss is listed.
 
 `npm run build` makes the public version in `dist/`.
 

@@ -6,13 +6,14 @@ import {shift} from "./city-records.js";
 
 const street = value => String(value ?? "").toLowerCase().replace(/\b[a-z]/g, letter => letter.toUpperCase());
 export const addressLine = (place, unit) => `${place.house} ${street(place.street)}${unit ? `, Apt ${unit}` : ""}, ${place.borough}${place.zip ? `, NY ${place.zip}` : ""}`;
-const placeText = record => [record.place === "shared" ? "Shared area" : record.unit ? `Apt ${record.unit}` : null, record.floor && record.floor !== "All Stories" ? `floor ${record.floor.replace(/(st|nd|rd|th)?\s*(story|floor)?$/i, "")}` : null, record.room].filter(Boolean).join(", ");
+const placeText = record => [record.place === "shared" ? "Shared area" : record.unit ? `Apt ${record.unit}` : null, record.floor && !["All Stories", "0"].includes(record.floor) ? `floor ${record.floor.replace(/(st|nd|rd|th)?\s*(story|floor)?$/i, "")}` : null, record.room].filter(Boolean).join(", ");
 
 const itemText = ({record, seen, lookedOn, note}, number) => [
   `${number}. Violation ${record.id}${record.class ? ` (class ${record.class})` : ""}: ${record.topic.name}`,
   `   Where: ${placeText(record) || "see the city's order"}`,
   `   Owner certified it fixed: ${longDate(record.claimedOn)}`,
   `   What I see: ${seen}. I looked on ${longDate(lookedOn)}.`,
+  ...(record.visit === "missed" ? ["   The city's record says an inspector could not get in. Please set a new visit."] : []),
   ...(note ? [`   ${note}`] : []),
 ].join("\n");
 
@@ -21,7 +22,7 @@ const checkDay = (closes, today) => [shift(closes, -7), shift(closes, -1)].find(
 const inOrder = steps => steps.sort((a, b) => (a.when ?? "9999").localeCompare(b.when ?? "9999"));
 
 /** Build every part of the pack. `ready` comes from checkMarks, never from the AI. */
-export function buildPack({building, unit, ready, owners = [], example = false, today, readAt}) {
+export function buildPack({building, unit, ready, owners = [], example = false, access = false, today, readAt}) {
   if (!ready.length) throw new Error("Nothing passed the checks, so there is no pack to make.");
   const {place} = building;
   const items = [...ready].sort((a, b) => (a.record.daysLeft ?? 999) - (b.record.daysLeft ?? 999));
@@ -32,6 +33,7 @@ export function buildPack({building, unit, ready, owners = [], example = false, 
   const firstClose = dated[0] ?? null;
   const ids = items.map(item => item.record.id);
   const plural = ids.length > 1;
+  const missed = items.filter(item => item.record.visit === "missed").map(item => item.record.id);
   const email = {
     to: office.email,
     toNote: office.email ? `Email ${office.email}, as printed on the city's Bronx form.` : `Use the email address printed on your mailed notice. If you have no notice, call ${CITY_PHONE.number} and ask for the ${office.borough} tenant challenge email.`,
@@ -44,7 +46,7 @@ The owner certified the repair${plural ? "s" : ""} below. ${plural ? "They have"
 
 ${list}
 
-Please tell me the inspection date. I can give the inspector access.
+Please tell me the inspection date.${access ? " I can let the inspector in." : ""}
 
 Name: ____________________
 Phone: ____________________
@@ -52,7 +54,8 @@ Signed and dated: ____________________`,
   };
   const phone = `Hello. I am a tenant at ${where}. My building number is ${building.buildingId}.
 I want to challenge the owner's certification for violation${plural ? "s" : ""} ${ids.join(", ")}.
-${plural ? "These repairs were" : "This repair was"} not made. Please record my challenge and send an inspector.
+${plural ? "These repairs were" : "This repair was"} not made. Please record my challenge and send an inspector.${missed.length ? `
+Your record says an inspector could not get in for ${missed.join(", ")}. I want to set a new day.` : ""}
 What is the date of the visit? What is your name or badge number?`;
   const owner = {
     to: owners,
@@ -66,12 +69,13 @@ The city's records say you certified the repair${plural ? "s" : ""} below. ${plu
 
 ${list}
 
-Please make ${plural ? "these repairs" : "this repair"}. Tell me in writing which day you will come, so I can let you in. I am also telling the city.
+Please make ${plural ? "these repairs" : "this repair"}. Tell me in writing which day you want to come. I am also telling the city.
 
 Name: ____________________
 Signed: ____________________`,
   };
   const steps = inOrder([
+    ...(missed.length ? [{title: "Set a new inspection day", when: today, text: `An inspector could not get in for ${missed.join(", ")}. That does not stop the 70 days. Call ${CITY_PHONE.number} and agree on a day when someone can open the door.`}] : []),
     {title: "Send the challenge today", when: today, text: `${office.email ? "Email it, or call" : "Call, or email the address on your notice at"} ${office.email ? CITY_PHONE.number : `${CITY_PHONE.number}`}. ${RULES.fiveDays.text} If those days have passed, send it anyway and call.`},
     {title: "Ask for the inspection date", when: shift(today, 7), text: `If you have heard nothing, call the ${office.borough} office at ${office.phone}. Write down who you spoke to.`},
     ...(firstClose ? [{title: "Check the city's record again", when: checkDay(firstClose, today), text: firstClose < today ? "Day 70 has passed for at least one of these. See if it is still open." : `The first violation can close on or about ${shortDate(firstClose)}. See if the city has set a visit or changed the record.`}] : []),
@@ -79,7 +83,7 @@ Signed: ____________________`,
   ]);
   const pack = {
     madeOn: today, readAt, where, unit: unit || null, buildingId: building.buildingId, registrationId: building.registrationId, office, items, ids, firstClose, email, phone, owner, steps,
-    places: office.places, hotline: HOTLINE.number, checked: CHECKED,
+    access, places: office.places, hotline: HOTLINE.number, checked: CHECKED,
   };
   pack.calendar = calendar(pack);
   return pack;

@@ -87,7 +87,7 @@ test("partner sites share reads only, and this site shares nothing", async () =>
   for (const folder of ["records", "code", "forms"]) {
     const shared = [];
     (await load(`${folder}/bridge/bridge-actions.js`)).registerActions({register: action => shared.push(action)});
-    assert.equal(shared.length, 2);
+    assert.equal(shared.length, folder === "records" ? 3 : 2);
     for (const action of shared) { assert.equal(action.effect, "read"); assert.equal(action.availability, "bridge"); }
   }
 });
@@ -97,4 +97,30 @@ test("city text keeps nyc.gov links and drops every other contact", () => {
   assert.match(plain("POST A PROPER NOTICE. PLEASE VISIT: HTTPS://WWW.NYC.GOV/SITE/HPD/SIGNAGE.PAGE"), /https:\/\/www\.nyc\.gov\/site/);
   assert.match(plain("POST THE BUILDING\u001aS NOTICE. FOUND AT WWW.NYC.GOV/HPD."), /building’s notice.*www\.nyc\.gov\/hpd/);
   for (const bad of ["HELP@EVIL.EXAMPLE", "HTTPS://NYC.GOV.EVIL.EXAMPLE/X", "WWW.EVIL.EXAMPLE/NYC.GOV", "HTTPS://A@EVIL.EXAMPLE", "HTTPS://WWW.NYC.GOV@EVIL.EXAMPLE/"]) assert.doesNotMatch(plain(`REPAIR THE DOOR. WRITE TO ${bad} NOW`), /evil/i, bad);
+});
+test("the judge page: bad marks and damaged papers are refused, and the good ones pass", async () => {
+  const {trials, damage} = await load("app/judges.js");
+  const saved = json("app/example.json"), today = saved.readAt.slice(0, 10);
+  const {list} = trials(saved.building, today);
+  assert.ok(list.length >= 7);
+  assert.deepEqual(list.filter(item => item.passed).map(item => item.wantPass), [true]);
+  const papers = damage(saved.building, list[0].ready, today);
+  assert.deepEqual(papers.map(item => item.passed), [true, false, false, false]);
+  assert.equal(trials({...saved.building, open: [], closed: []}, today), null);
+});
+
+test("Spanish: every problem has a translation, and the papers do not change", async () => {
+  const {TOPICS} = await load("app/lib/topics.js"), {say, setSpanish, keepEnglish, missing} = await load("app/spanish.js");
+  const english = JSON.stringify(await page.makePack());
+  setSpanish(true); missing.clear();
+  for (const topic of Object.values(TOPICS)) for (const text of [topic.name, topic.look, topic.shoot, ...topic.see ?? []]) if (text) say(text);
+  assert.deepEqual([...missing], []);
+  assert.equal(say("The first can close about Thu, January 7, 2027, 12 days from now."), "La primera puede cerrarse hacia el jueves 7 de enero de 2027, en 12 días.");
+  assert.equal(say("Apt 28, 4th room · class C"), "Apto. 28, cuarto n.º 4 · clase C");
+  assert.equal(say("What the tenant typed stays"), "What the tenant typed stays");
+  assert.equal(keepEnglish(() => say("Not fixed")), "Not fixed");
+  const clean = text => text.replace(/"readAt":"[^"]*"|DTSTAMP:\w+/g, "");
+  assert.equal(clean(JSON.stringify(await page.makePack())), clean(english));
+  setSpanish(false);
+  assert.equal(say("Not fixed"), "Not fixed");
 });

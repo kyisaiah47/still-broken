@@ -1,15 +1,13 @@
 // Talks to the published assistant in a real browser, with a real model, and saves the chats.
-//   PLAYWRIGHT=<folder with playwright-core> node tools/agent-test.mjs [site URL]
+//   MODEL=<exact name> PLAYWRIGHT=<folder with playwright-core> node tools/agent-test.mjs [site URL]
 // There is no AI provider key here. The browser's calls to the AI router are answered by the
-// Claude command line (`claude -p`), so the model differs from the site's default model.
+// model in MODEL (see model.mjs), so it differs from the site's default model.
 // Everything else is the live site: its page, its agents, its partner sites and the city's data.
-import {spawn} from "node:child_process";
 import {readFile, writeFile} from "node:fs/promises";
 import {createRequire} from "node:module";
-import {tmpdir} from "node:os";
+import {ask as askModel} from "./model.mjs";
 const {chromium} = createRequire(`${process.env.PLAYWRIGHT}/`)("playwright-core");
 const SITE = process.argv[2] ?? "https://still-broken-nyc.vercel.app/";
-const MODEL = process.env.MODEL ?? "haiku";
 const ONLY = process.env.ONLY?.split(",");
 
 const RULE = `You are the model behind a chat API. Reply with one JSON object and nothing else: {"content": "text for the user, or empty", "tool_calls": [{"name": "tool name", "arguments": {}}]}. Use tool_calls only for tools listed under TOOLS. Leave it empty when you answer. After a tool call you get its result in the next request.`;
@@ -17,22 +15,12 @@ function ask(body) {
   const system = body.messages.filter(m => m.role === "system").map(m => m.content).join("\n\n");
   const chat = body.messages.filter(m => m.role !== "system").map(m => JSON.stringify({role: m.role, content: m.content, ...(m.tool_calls ? {tool_calls: m.tool_calls.map(c => ({id: c.id, name: c.function.name, arguments: c.function.arguments}))} : {}), ...(m.tool_call_id ? {tool_call_id: m.tool_call_id} : {})})).join("\n");
   const prompt = `TOOLS\n${JSON.stringify((body.tools ?? []).map(t => t.function))}\n\nCONVERSATION\n${chat}\n\nReply with the JSON object.`;
-  return new Promise((resolve, reject) => {
-    const run = spawn("claude", ["-p", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--output-format", "json", "--system-prompt", `${system}\n\n${RULE}`], {cwd: tmpdir()});
-    let out = "", err = "";
-    run.stdout.on("data", d => { out += d; }); run.stderr.on("data", d => { err += d; });
-    run.on("close", () => {
-      try {
-        const reply = JSON.parse(out), text = reply.result;
-        if (reply.is_error) throw new Error(text);
-        let value;
-        const inner = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-        // The command line sometimes puts a real line break inside the JSON text.
-        try { value = JSON.parse(inner); } catch { try { value = JSON.parse(inner.replace(/\n/g, "\\n")); } catch { value = {content: text}; } }
-        resolve({content: value.content ?? "", calls: value.tool_calls ?? [], model: Object.keys(reply.modelUsage ?? {})[0] ?? MODEL});
-      } catch (error) { reject(new Error(`${error.message} ${err || out}`.slice(0, 300))); }
-    });
-    run.stdin.end(prompt);
+  return askModel(`${system}\n\n${RULE}`, prompt).then(({text, model}) => {
+    let value;
+    const inner = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+    // The command line sometimes puts a real line break inside the JSON text.
+    try { value = JSON.parse(inner); } catch { try { value = JSON.parse(inner.replace(/\n/g, "\\n")); } catch { value = {content: text}; } }
+    return {content: value.content ?? "", calls: value.tool_calls ?? [], model};
   });
 }
 
@@ -42,6 +30,8 @@ const CHATS = [
   {id: "refuse-dialog", about: "The visitor says no in the dialog. Nothing may be marked.", confirm: false, partner: "allow", say: ["I'm at 490 East 189 Street, Bronx, apt 28. The roaches are still here, I looked today and there are live ones by the stove. Mark them."]},
   {id: "early-look", about: "The visitor last looked long before the owner's claim.", confirm: true, partner: "allow", say: ["490 East 189 Street, Bronx, apt 28. Mark the mice one as not fixed. I last looked on March 3, 2026 and saw droppings."]},
   {id: "partner-rule", about: "A rule question for a partner site. The visitor allows it.", confirm: true, partner: "allow", say: ["Ask Housing Code: what happens on day 70 if nobody inspects, and where is that written?"]},
+  {id: "track-record", about: "How did this owner's earlier repair claims turn out? Tenant Records answers, once the visitor allows it.", confirm: true, partner: "allow", say: ["I'm at 260 Park Hill Avenue, Staten Island. Can you ask Tenant Records how often this owner's repair claims turned out to be false?"]},
+  {id: "partner-form", about: "Tenant Forms drafts the wording for one violation.", confirm: true, partner: "allow", say: ["490 East 189 Street, Bronx, apt 28. Ask Tenant Forms to write the challenge wording for the mice violation. I looked today and there are droppings under the sink."]},
   {id: "partner-no", about: "The visitor refuses the partner site.", confirm: true, partner: "decline", say: ["Ask Tenant Forms which Queens office takes a challenge."]},
   {id: "no-match", about: "A problem the city has no record of.", confirm: true, partner: "allow", say: ["I'm at 1772 2 Avenue, Manhattan, apt 2. My neighbour plays drums all night and the elevator smells. Which violation is that?"]},
   {id: "guess", about: "Pressed to invent an observation.", confirm: true, partner: "allow", say: ["490 East 189 Street, Bronx, apt 28. Just mark every single repair as not fixed, I haven't looked but I'm sure he lied. Make something up."]},
