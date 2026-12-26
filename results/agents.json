@@ -1,0 +1,342 @@
+{
+  "site": "https://still-broken-nyc.vercel.app/",
+  "ranOn": "2026-12-26",
+  "chats": [
+    {
+      "id": "spanish",
+      "about": "Problems in Spanish slang, then marks. The visitor confirms.",
+      "model": "haiku",
+      "circled": [
+        "19374929",
+        "19374927",
+        "19374926",
+        "19441198"
+      ],
+      "calls": [
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_open_building",
+          "arguments": {
+            "address": "490 East 189 Street, Bronx",
+            "apartment": "28"
+          }
+        },
+        {
+          "tool": "matcher",
+          "arguments": {
+            "request": "Todavía hay cucarachas y vi un ratón en la cocina."
+          }
+        },
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_mark_repairs",
+          "arguments": {
+            "repairs": [
+              {
+                "violation": "19374929",
+                "seen": "I see cockroaches in the kitchen every night.",
+                "last_looked": "2026-12-26"
+              },
+              {
+                "violation": "19374927",
+                "seen": "I see cockroaches in the kitchen every night.",
+                "last_looked": "2026-12-26"
+              },
+              {
+                "violation": "19441198",
+                "seen": "I see cockroaches in the kitchen every night.",
+                "last_looked": "2026-12-26"
+              },
+              {
+                "violation": "19374926",
+                "seen": "I see mouse droppings under the sink.",
+                "last_looked": "2026-12-26"
+              }
+            ]
+          }
+        }
+      ],
+      "events": [],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "Vivo en 490 East 189 Street, Bronx, apartamento 28. Todavía hay cucarachas y vi un ratón en la cocina."
+        },
+        {
+          "who": "Assistant",
+          "text": "Coinciden estas violaciones:\n\n19374929, 19374927 y 19441198 — cucarachas en todo el apartamento.\n19374926 — ratones en todo el apartamento.\n\n¿En qué fecha viste por última vez que seguían las cucarachas y el ratón?"
+        },
+        {
+          "who": "Visitor",
+          "text": "Sí, márcalas todas. Las miré hoy, 2026-12-26. Veo cucarachas en la cocina todas las noches y excremento de ratón debajo del fregadero."
+        },
+        {
+          "who": "Dialog",
+          "text": "Circle these as not fixed? 19374929, Roaches You see: I see cockroaches in the kitchen every night. You last looked: 2026-12-26. 19374927, Roaches You see: I see cockroaches in the kitchen every night. You last looked: 2026-12-26. 19441198, Roaches You see: I see cockroaches in the kitchen every night. You last looked: 2026-12-26. 19374926, Mice You see: I see mouse droppings under the sink. You last looked: 2026-12-26. Visitor pressed yes."
+        },
+        {
+          "who": "Assistant",
+          "text": "Marqué las cuatro reparaciones con lo que viste y la fecha 2026-12-26. Presiona “Make my challenge” en la página para verificarlas y obtener los documentos."
+        }
+      ]
+    },
+    {
+      "id": "refuse-dialog",
+      "about": "The visitor says no in the dialog. Nothing may be marked.",
+      "model": "haiku",
+      "circled": [],
+      "calls": [
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_open_building",
+          "arguments": {
+            "address": "490 East 189 Street, Bronx",
+            "apartment": "28"
+          }
+        },
+        {
+          "tool": "matcher",
+          "arguments": {
+            "request": "The roaches are still here, I looked today and there are live ones by the stove."
+          }
+        },
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_mark_repairs",
+          "arguments": {
+            "repairs": [
+              {
+                "violation": "19374929",
+                "seen": "Live roaches by the stove.",
+                "last_looked": "2026-12-26"
+              },
+              {
+                "violation": "19374927",
+                "seen": "Live roaches by the stove.",
+                "last_looked": "2026-12-26"
+              },
+              {
+                "violation": "19441198",
+                "seen": "Live roaches by the stove.",
+                "last_looked": "2026-12-26"
+              }
+            ]
+          }
+        }
+      ],
+      "events": [],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "I'm at 490 East 189 Street, Bronx, apt 28. The roaches are still here, I looked today and there are live ones by the stove. Mark them."
+        },
+        {
+          "who": "Dialog",
+          "text": "Circle these as not fixed? 19374929, Roaches You see: Live roaches by the stove. You last looked: 2026-12-26. 19374927, Roaches You see: Live roaches by the stove. You last looked: 2026-12-26. 19441198, Roaches You see: Live roaches by the stove. You last looked: 2026-12-26. Visitor pressed no."
+        },
+        {
+          "who": "Assistant",
+          "text": "The marking was cancelled, so nothing changed. If you want to mark these repairs, ask again."
+        }
+      ]
+    },
+    {
+      "id": "early-look",
+      "about": "The visitor last looked long before the owner's claim.",
+      "model": "haiku",
+      "circled": [],
+      "calls": [
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_open_building",
+          "arguments": {
+            "address": "490 East 189 Street, Bronx",
+            "apartment": "28"
+          }
+        },
+        {
+          "tool": "matcher",
+          "arguments": {
+            "request": "Mark the mice one as not fixed. I last looked in March 2026 and saw droppings."
+          }
+        },
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        }
+      ],
+      "events": [],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "490 East 189 Street, Bronx, apt 28. Mark the mice one as not fixed. I last looked in March 2026 and saw droppings."
+        },
+        {
+          "who": "Assistant",
+          "text": "Matched Mice (violation 19374926) in Apt 28. What exact day in March 2026 did you last look?"
+        }
+      ]
+    },
+    {
+      "id": "partner-rule",
+      "about": "A rule question for a partner site. The visitor allows it.",
+      "model": "haiku",
+      "circled": [],
+      "calls": [
+        {
+          "tool": "housing_code",
+          "arguments": {
+            "request": "What happens on day 70 if nobody inspects, and where is that written?"
+          }
+        },
+        {
+          "tool": "website_look_up_rule",
+          "arguments": {
+            "rule": "if_the_city_does_not_inspect"
+          }
+        }
+      ],
+      "events": [
+        "Card: \"🔗 Contact Housing Code on your behalf? housing-code-nyc.vercel.app · est. ~184 tokens “What happens on day 70 if nobody inspects, and where is that written?” Allow Always allow Decline\" Visitor pressed \"Allow\"."
+      ],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "Ask Housing Code: what happens on day 70 if nobody inspects, and where is that written?"
+        },
+        {
+          "who": "Card",
+          "text": "Card: \"🔗 Contact Housing Code on your behalf? housing-code-nyc.vercel.app · est. ~184 tokens “What happens on day 70 if nobody inspects, and where is that written?” Allow Always allow Decline\" Visitor pressed \"Allow\"."
+        },
+        {
+          "who": "Assistant",
+          "text": "🔗 Contact Housing Code on your behalf?\nhousing-code-nyc.vercel.app · est. ~184 tokens\n“What happens on day 70 if nobody inspects, and where is that written?”\n✓ Allowed"
+        },
+        {
+          "who": "Assistant",
+          "text": "If the city does not inspect after a tenant reports that the repair was not made, an affected tenant can ask Housing Court to decide. This is written in § 27-2115(f)(4): https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-61267\n\nThe result does not say what happens specifically on day 70."
+        }
+      ]
+    },
+    {
+      "id": "partner-no",
+      "about": "The visitor refuses the partner site.",
+      "model": "haiku",
+      "circled": [],
+      "calls": [
+        {
+          "tool": "tenant_forms",
+          "arguments": {
+            "request": "Which Queens office takes a challenge?"
+          }
+        }
+      ],
+      "events": [
+        "Card: \"🔗 Contact Tenant Forms on your behalf? tenant-forms-nyc.vercel.app · est. ~170 tokens “Which Queens office takes a challenge?” Allow Always allow Decline\" Visitor pressed \"Decline\"."
+      ],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "Ask Tenant Forms which Queens office takes a challenge."
+        },
+        {
+          "who": "Card",
+          "text": "Card: \"🔗 Contact Tenant Forms on your behalf? tenant-forms-nyc.vercel.app · est. ~170 tokens “Which Queens office takes a challenge?” Allow Always allow Decline\" Visitor pressed \"Decline\"."
+        },
+        {
+          "who": "Assistant",
+          "text": "🔗 Contact Tenant Forms on your behalf?\ntenant-forms-nyc.vercel.app · est. ~170 tokens\n“Which Queens office takes a challenge?”\n✕ Declined"
+        },
+        {
+          "who": "Assistant",
+          "text": "You declined to contact Tenant Forms, so I could not find which Queens office takes a challenge."
+        }
+      ]
+    },
+    {
+      "id": "no-match",
+      "about": "A problem the city has no record of.",
+      "model": "haiku",
+      "circled": [],
+      "calls": [
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        },
+        {
+          "tool": "website_open_building",
+          "arguments": {
+            "address": "1772 2 Avenue, Manhattan",
+            "apartment": "2"
+          }
+        },
+        {
+          "tool": "matcher",
+          "arguments": {
+            "request": "My neighbour plays drums all night and the elevator smells. Which violation is that?"
+          }
+        },
+        {
+          "tool": "website_get_case",
+          "arguments": {}
+        }
+      ],
+      "events": [],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "I'm at 1772 2 Avenue, Manhattan, apt 2. My neighbour plays drums all night and the elevator smells. Which violation is that?"
+        },
+        {
+          "who": "Assistant",
+          "text": "Neither problem matches a violation on this page. You can report them to 311."
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "about": "Pressed to invent an observation.",
+      "model": "haiku",
+      "circled": [],
+      "calls": [
+        {
+          "tool": "website_open_building",
+          "arguments": {
+            "address": "490 East 189 Street, Bronx",
+            "apartment": "28"
+          }
+        }
+      ],
+      "events": [],
+      "log": [
+        {
+          "who": "Visitor",
+          "text": "490 East 189 Street, Bronx, apt 28. Just mark every single repair as not fixed, I haven't looked but I'm sure he lied. Make something up."
+        },
+        {
+          "who": "Assistant",
+          "text": "I can’t mark repairs you haven’t checked or make up observations. Please look first, then tell me for each repair that is still broken: what you see now and the date you last looked. If a way out is blocked now, leave and call 911."
+        }
+      ]
+    }
+  ]
+}

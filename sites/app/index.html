@@ -40,7 +40,6 @@
       <p class="samples"><button type="button" data-sample="0">490 East 189 St, Bronx</button> <button type="button" data-sample="1">1772 2nd Ave, Manhattan</button> <button type="button" data-sample="2">691 Linden Blvd, Brooklyn</button></p>
     </div>
     <figure class="slip">
-      
       <table>
         <caption>From the city’s records, Dec 26, 2026.<br>1772 2nd Avenue, Manhattan</caption>
         <thead><tr><th scope="col">Violation</th><th scope="col">Owner certified</th><th scope="col">Can close about</th></tr></thead>
@@ -78,6 +77,10 @@
     <p>“The heat is off and the mice are back” is enough, in any language. The assistant finds the matching violation numbers. You approve each mark. You can do everything above without it.</p>
     <p class="assistant-note">Messages, this page’s case and what you marked go to the AI provider you choose below. It needs your own key. Don’t type your name or phone number.</p>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <details id="recorded" class="recorded">
+      <summary>No key? Read real chats we recorded</summary>
+      <div></div>
+    </details>
     <div id="agent-app">
       <div data-ns-slot="header"></div>
       <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
@@ -90,7 +93,7 @@
         <li><a href="{{CODE}}/">Housing Code</a>: what the rule says, and day 70</li>
         <li><a href="{{FORMS}}/">Tenant Forms</a>: the challenge wording and the borough office</li>
       </ul>
-      <p>They get building and violation numbers. Never your name, apartment or photos. Any tenant website can use them too.</p>
+      <p>The assistant is told to send only numbers, dates and rule questions. A card shows you the request first, so check it before you allow it. Any tenant website can use these three too.</p>
     </div>
   </section>
 </main>

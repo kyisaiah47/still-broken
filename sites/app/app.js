@@ -328,7 +328,19 @@ function renderKept(changes, message) {
   box.hidden = false;
 }
 
+/** Chats saved by tools/agent-test.mjs. Shown as recordings, never as a live answer. */
+async function showRecorded(event) {
+  const box = event.target.querySelector("div");
+  if (!event.target.open || box.childElementCount) return;
+  try {
+    const {ranOn, chats} = await (await fetch(new URL("./recorded.json", import.meta.url))).json();
+    box.replaceChildren(h("p", {className: "small"}, `Recorded ${longDate(ranOn)} on this site, with ${chats[0].model} as the AI model and a test visitor. Nothing here is live. The city’s records have changed since.`),
+      ...chats.map(chat => h("section", {}, h("h3", {}, chat.about), h("ol", {}, chat.log.map(({who, text}) => h("li", {className: who.toLowerCase()}, h("b", {}, who), h("p", {}, text)))), h("p", {className: "small"}, `What the agents did: ${chat.calls.map(call => call.tool.replace("website_", "").replaceAll("_", " ")).join(", then ") || "nothing"}. Repairs circled at the end: ${chat.circled.length}.`))));
+  } catch { box.replaceChildren(h("p", {}, "The recordings could not load.")); }
+}
+
 function start() {
+  $("#recorded")?.addEventListener("toggle", showRecorded);
   const message = $("#find-message"), choices = $("#choices"), form = $("#find"), button = form.querySelector("button");
   const finish = (result, unit, practice) => {
     choices.replaceChildren(); button.disabled = false; $("#address").removeAttribute("aria-invalid");

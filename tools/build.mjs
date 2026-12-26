@@ -7,6 +7,8 @@ import {fileURLToPath} from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...parts) => path.join(root, ...parts);
+// --out=<folder> builds somewhere else, for tests.
+const dist = process.argv.find(arg => arg.startsWith("--out="))?.slice(6) ?? at("dist");
 const local = process.argv.includes("--local");
 const HOSTS = local
   ? {APP: "http://127.0.0.1:8080", RECORDS: "http://localhost:8081", CODE: "http://localhost:8082", FORMS: "http://localhost:8083"}
@@ -24,7 +26,7 @@ const fill = text => Object.entries(HOSTS).reduce((out, [name, url]) => out.repl
 const common = (await readFile(at("tools/common.hocon.txt"), "utf8")).trimEnd();
 
 for (const [name, site] of Object.entries(SITES)) {
-  const out = at("dist", name);
+  const out = path.join(dist, name);
   await rm(out, {recursive: true, force: true});
   await mkdir(out, {recursive: true});
   if (name !== "app") await cp(at("sites/partner-common"), out, {recursive: true});
@@ -33,6 +35,10 @@ for (const [name, site] of Object.entries(SITES)) {
   await cp(at("shared"), path.join(out, "lib"), {recursive: true});
   await cp(at("vendor/agentify-website/runtime"), path.join(out, "runtime"), {recursive: true});
   for (const file of await readdir(out)) if (/\.(html|js)$/.test(file)) await writeFile(path.join(out, file), fill(await readFile(path.join(out, file), "utf8")));
+  if (name === "app") {
+    const all = JSON.parse(await readFile(at("results/agents.json"), "utf8"));
+    await writeFile(path.join(out, "recorded.json"), json({ranOn: all.ranOn, chats: ["spanish", "partner-rule", "guess", "hostile"].map(id => all.chats.find(chat => chat.id === id)).filter(Boolean)}));
+  }
   const hocon = path.join(out, `${site.network}.hocon`);
   const source = fill((await readFile(hocon, "utf8")).replace("{{COMMON}}", () => common));
   await writeFile(hocon, source);

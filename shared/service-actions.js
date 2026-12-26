@@ -8,7 +8,7 @@ export const ACTIONS = {
     {name: "list_claims", description: "List the repairs an owner has certified as done in one building that the city still has open, with the day the city can close each one. Needs the city's building number.", inputSchema: object({building_number: id("The city's building number, digits only.")}, ["building_number"]), run: records.list_claims},
   ],
   code: [
-    {name: "look_up_rule", description: "Read one housing rule about certified repairs, with its citation, link and the day it was checked.", inputSchema: object({rule: {type: "string", enum: [...Object.keys(RULE_NAMES), "time_to_fix"], description: "Which rule."}}, ["rule"]), run: code.look_up_rule},
+    {name: "look_up_rule", description: "Read one housing rule about certified repairs, with its citation, link and the day it was checked.", inputSchema: object({rule: {type: "string", enum: [...Object.keys(RULE_NAMES), "time_to_fix"], description: "how_a_claim_closes: what happens on day 70, also when nobody inspects. if_the_city_does_not_inspect: what a tenant can do about that in Housing Court. mailed_notice: the letter the city sends. reply_within: how fast to answer it. time_to_fix: how long an owner has."}}, ["rule"]), run: code.look_up_rule},
     {name: "closing_date", description: "Work out day 70 from the date an owner certified a repair, the day the city can close the violation. Lead paint and mold have no such day.", inputSchema: object({claimed_on: {type: "string", format: "date", description: "The certification date, YYYY-MM-DD."}, problem: {type: "string", enum: ["other", "lead", "mold"], description: "Use lead or mold for those problems."}}, ["claimed_on"]), run: code.closing_date},
   ],
   forms: [
