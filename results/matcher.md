@@ -1,12 +1,12 @@
 # Does the matcher find the right record?
 
-Run on 2026-12-26 with `tools/matcher-test.mjs`. 30 repair claims were drawn with a random seed (70) from the city's live data. Each sits in a list of at least 5 open records with at least 3 different problems. claude-sonnet-5-6 read the city's words and wrote how a tenant might say that problem, and one problem that is not on the list. gpt-5.6-luna then ran the matcher's own instructions on the page's own data. The writer is an AI model, not a tenant, and the site's default model can score differently.
+Run on 2026-12-26 with `tools/matcher-test.mjs`. 30 repair claims were drawn with a random seed (1127) from the city's live data. Each sits in a list of at least 5 open records with at least 3 different problems. claude-haiku-5-5 read the city's words and wrote how a tenant might say that problem, and one problem that is not on the list. claude-haiku-5-5 then ran the matcher's own instructions on the page's own data. None of these messages was seen before this run: earlier sets were used to fix our names for problems and the matcher's instructions. The writer is an AI model, not a tenant, and the site's default model can score differently.
 
 | Test | Our matcher | Plain word search |
 |---|---|---|
-| Found the right record | 30 of 30 | 13 of 30 |
-| Found it, and added no record of another problem | 29 of 30 | 9 of 30 |
-| Said "no match" when nothing fits | 30 of 30 | 24 of 30 |
+| Found the right record | 29 of 30 | 12 of 30 |
+| Found it, and added no record of another problem | 23 of 30 | 10 of 30 |
+| Said "no match" when nothing fits | 30 of 30 | 25 of 30 |
 
 The word search picks the records that share the most words with the message. It has no translation.
 
@@ -14,69 +14,75 @@ The word search picks the records that share the most words with the message. It
 
 | Language | Message | Wanted | Got |
 |---|---|---|---|
-| English | the bathroom tiles are still broken, both on the wall and down on the floor. almost cut my foot again | 8915032 | 8969168, 8969167, 8915032 |
+| Chinese (Simplified) | 房东，621那个房间天花板还在漏水，东边从南数第一间，屋顶到现在也没修好，一下雨就往下滴。 | 19300207 | 19300208, 19300207 |
+| Spanish | Hola, la lámpara del techo del pasillo de adentro sigue rota, todavía no la han arreglado | 6379794 | 6379795, 6379794 |
+| Russian | В ванной так и не покрасили, потолок и стены всё такие же. Когда уже придут? | 19169068 | 19169067, 19169068 |
+| Spanish | Oye, la ventana del baño sigue mal, la parte de abajo todavía no funciona bien y no la han arreglado. | 19358162 | 19333779, 19358162 |
+| English | hey the stone strip on the floor in the bathroom doorway still hasnt been put in, theres just a gap there | 19333677 | 19333679, 19333678, 19333677 |
+| English | hey the bottom half of the kitchen window is still busted, nobody ever fixed it | 3858647 | no match |
+| Spanish | Hola, el lavamanos del baño y el mueble que va con él siguen rotos, todavía no los han cambiado. | 19251197 | 19251200, 19251199, 19251198, 19251197, 19251196, 19251194, 19251195 |
 
 ## Every message
 
 | Language | Message | Wanted | Matcher | Word search |
 |---|---|---|---|---|
-| English | so the floor in that one room (not the kitchen) still has busted vinyl tiles. cracked pieces everywhere, nobody came | 19356799 | 19356799 | 19356804, 19356799 |
-| English | also my fridge just died. everything inside is going warm and the super isnt picking up | no match | no match | 19356783 |
-| Spanish | Oye, las cucarachas siguen igual en el apartamento. Anoche prendí la luz y salieron un montón 😩 | 19340585 | 19340585 | no match |
-| Spanish | Y ahora el fregadero está tapado, el agua se queda ahí estancada y no baja | no match | no match | no match |
-| English | its STILL dripping from the ceiling in one of our rooms. we got a bucket under it again, the leak never got fixed | 19264680 | 19264680 | 19264680 |
-| English | two of the burners on my stove wont light at all, been cooking on the other two all week | no match | no match | no match |
-| Chinese (Simplified) | 家里过道的天花板还是破的，墙皮一块一块往下掉，一直没人来弄 | 19229204 | 19229204 | no match |
-| Chinese (Simplified) | 马桶堵了，一冲水就往上涨，都快漫出来了 | no match | no match | no match |
-| Spanish | el detector de humo de la casa sigue sin funcionar, le aprieto el botón y nada | 19344702 | 18440644, 19344702 | 18440644, 18440643, 19344702, 19344701 |
-| Spanish | desde el lunes no sale agua caliente, me estoy bañando con agua helada | no match | no match | no match |
-| English | we STILL dont have a carbon monoxide alarm in the apartment. they never put one in and it freaks me out | 19287320 | 19287320 | 19287320 |
-| English | ugh now theres mice. saw one run behind the stove last night and theres droppings in the drawer | no match | no match | no match |
-| Russian | Слушай, дверь в ту комнату так и не починили. Она перекошена, в проём не входит, закрыть нормально не получается | 19341638 | 19341638, 19270374 | no match |
-| Russian | А ещё лифт в доме не работает уже четвёртый день, таскаю всё пешком по лестнице | no match | no match | no match |
-| Bengali | বাসায় এখনো ইঁদুর ঘুরে বেড়াচ্ছে, রাতে রান্নাঘরে খচখচ শব্দ পাই। কিছুই করেনি ওরা | 19347101 | 19347101 | no match |
-| Bengali | টয়লেট জ্যাম হয়ে আছে, ফ্লাশ করলে পানি উপরে উঠে আসে | no match | no match | no match |
-| English | the bathroom tiles are still broken, both on the wall and down on the floor. almost cut my foot again | 8915032 | 8969168, 8969167, 8915032 | 8969168, 8969167, 8915032 |
-| English | we got roaches now, theyre all over the kitchen counter at night. so gross | no match | no match | 14539020, 8912535, 8920783, 8920010 |
-| Haitian Creole | Fenèt ki nan chanm nan toujou pa kanpe. Lè mwen leve pati anwo a, li glise desann poukont li | 19251005 | 19251005 | no match |
-| Haitian Creole | Ravèt anvayi kay la, mwen wè yo menm lajounen kounye a | no match | no match | no match |
-| English | every time it rains water still comes thru the ceiling in the room at the north end of our apt. roof never got fixed i guess | 19260180 | 19260184, 19260180 | 19260184, 19260180 |
-| English | no hot water for 3 days now, the tap just stays cold no matter how long i run it | no match | no match | 19438877, 19438842 |
-| Spanish | El aparatito del humo está puesto pero no sirve, no suena ni cuando quemo algo. Sigue así | 19255098 | 19255098, 19048592 | no match |
-| Spanish | La estufa no prende, ni una sola hornilla, no puedo cocinar nada | no match | no match | no match |
-| English | the bathroom walls are still all broken up, like 3 of the walls have plaster crumbling and bare spots. no one came to patch them | 19224564 | 19224564 | 19257296, 19224564, 19335816 |
-| English | pretty sure we have bed bugs. woke up covered in bites and found little black dots on the mattress | no match | no match | no match |
-| Chinese (Simplified) | 我们自己家进门那个门锁还是坏的，锁不上，出门都不放心 | 19254627 | 19254627 | no match |
-| Chinese (Simplified) | 燃气灶打不着火了，这两天只能叫外卖 | no match | no match | no match |
-| Spanish | el techo del baño sigue todo feo, con pedazos caídos y la pintura levantada. no han venido a arreglarlo | 19329631 | 19329631 | no match |
-| Spanish | se rompió el vidrio de una ventana y entra un frío tremendo | no match | no match | no match |
-| English | that bathroom ceiling is still messed up, chunks of plaster coming down and they never patched or painted it | 19232661 | 19232661 | 19232661 |
-| English | the buzzer is dead, people ring downstairs and i hear nothing and cant let them in | no match | no match | no match |
-| Russian | Потолок в комнате (не в ванной) так и остался побитый, штукатурка отваливается кусками. Никто не приходил | 19273547 | 19273547 | no match |
-| Russian | И ещё в окне треснуло стекло, оттуда жутко дует | no match | no match | no match |
-| Bengali | ধোঁয়ার অ্যালার্মটা এখনো কাজ করে না, টেস্ট বাটন চাপলেও কোনো আওয়াজ হয় না | 19305126 | 19305126 | no match |
-| Bengali | বাসায় তেলাপোকার উৎপাত শুরু হয়েছে, আলমারি খুললেই দৌড়ায় | no match | no match | no match |
-| English | the light on the kitchen ceiling is still hanging loose, wobbles when the neighbors walk. scared its gonna drop on someone | 19221498 | 19221498 | 19221498 |
-| English | we havent had hot water since tuesday, boiling kettles just to wash up | no match | no match | 19221506, 19221502 |
-| Haitian Creole | Penti sou pòt twalèt la toujou ap dekale, yo pa janm vin pentire l | 19160282 | 19160282 | no match |
-| Haitian Creole | Gen sourit nan kay la, yo manje yon sak diri mwen te genyen | no match | no match | no match |
-| English | bathroom paint is still peeling off the walls and the ceiling. they never repainted it like they said | 19302597 | 19302597 | 19302597 |
-| English | heat hasnt come on in days, its freezing in here, we're sleeping in coats | no match | no match | no match |
-| Spanish | Siguen las cucarachas en la casa, ya no sé qué hacer, hasta en los platos limpios aparecen | 19285434 | 19285434 | no match |
-| Spanish | Y la llave del fregadero no para de gotear, toda la noche tic tic tic | no match | no match | no match |
-| English | roaches are still in our apartment, not just out by the trash room. found two in the cereal cabinet this morning | 19320386 | 19212092, 19320386 | 19212092, 19212093, 19320386, 19320382 and 1 more |
-| English | also the toilet wont stop running, you can hear the water going all night | no match | no match | 19212090, 19320385 |
-| Chinese (Simplified) | 卫生间天花板那块还是烂的，皮都掉下来了，洗澡时老担心砸到头 | 19201934 | 19201934 | no match |
-| Chinese (Simplified) | 家里有蟑螂了，晚上进厨房一开灯到处跑 | no match | no match | no match |
-| Spanish | mira, el techo del baño sigue roto, se le está cayendo el yeso y nadie lo ha arreglado | 19304937 | 19304937 | no match |
-| Spanish | hay ratones, anoche vi uno pasar por la sala y dejaron caquitas en la cocina | no match | no match | no match |
-| English | the wall tiles in one of the bathrooms are still cracked and broken. the actual tiles, not just the caulk | 19328629 | 19328629 | 19328629, 19328628, 19499434 |
-| English | the glass in one of our windows is cracked clean across, cold air coming right in | no match | no match | no match |
-| Russian | Унитаз в ванной всё так же не смывает нормально, приходится из ведра заливать | 19083343 | 19083343 | no match |
-| Russian | Плита не зажигается, ни одна конфорка, готовить не на чем | no match | no match | no match |
-| Bengali | রান্নাঘরের সিঙ্কের কল থেকে এখনো পানি পড়ছে, বন্ধ করলেও থামে না | 19338815 | 19365705, 19338815 | no match |
-| Bengali | শোবার ঘরের প্লাগ পয়েন্টে কারেন্ট আসে না, ফোনও চার্জ দিতে পারছি না | no match | no match | no match |
-| English | they never painted. every wall and ceiling in the whole apartment still needs it, all of it looks awful | 19307580 | 19307580, 19307574 | 19307580, 19307574 |
-| English | saw a mouse in the kitchen again, theyre chewing through the bread bags now | no match | no match | 19307570, 19307569, 19307568, 18970138 and 1 more |
-| Haitian Creole | Bag wonn metal ki bò tiyo chofaj la, anwo nan plafon twalèt la, toujou lach. Li pa kenbe ditou | 19236818 | 19236818 | 19241862, 19241851, 19236816, 19236809 and 1 more |
-| Haitian Creole | Asansè a pa mache ankò, mwen oblije monte tout eskalye yo ak komisyon yo | no match | no match | no match |
+| English | hey that mold in the bathroom is still there, on the ceiling and the wall. can someone come deal with it? | 19181922 | 19181922 | 19181922 |
+| English | hey the outlet in my bedroom stopped working, nothing i plug in there turns on. can someone take a look? | no match | no match | no match |
+| Spanish | Hola, la puerta del gabinete de abajo en la cocina sigue rota, todavía no la han arreglado 😕 | 19261789 | 19261789 | no match |
+| Spanish | Oiga, la estufa no prende, ninguna de las hornillas quiere encender desde ayer y no puedo cocinar | no match | no match | no match |
+| English | hey the ceiling in the room on the east side is still leaking, water's still coming through | 19206373 | 19206373 | 19206373 |
+| English | hey my stove stopped working, none of the burners will light and i can't cook anything | no match | no match | 19283521, 19283519, 19283515 |
+| Chinese (Simplified) | 房东，621那个房间天花板还在漏水，东边从南数第一间，屋顶到现在也没修好，一下雨就往下滴。 | 19300207 | 19300208, 19300207 | no match |
+| Chinese (Simplified) | 厨房水槽下面的柜子里有好多蟑螂，晚上一开灯到处爬，能找人来处理一下吗？ | no match | no match | no match |
+| Spanish | Hola, la lámpara del techo del pasillo de adentro sigue rota, todavía no la han arreglado | 6379794 | 6379795, 6379794 | no match |
+| Spanish | Oigan, no tenemos calefacción desde anoche, los radiadores están helados y hace muchísimo frío | no match | no match | no match |
+| English | hey the mice are still here, seeing them all over the apartment | 19354809 | 19354809 | 19354809 |
+| English | my fridge stopped getting cold and all my food is going bad | no match | no match | no match |
+| Russian | В ванной так и не покрасили, потолок и стены всё такие же. Когда уже придут? | 19169068 | 19169067, 19169068 | no match |
+| Russian | У нас батареи вообще холодные, дома дубак с самого утра. Можете кого-нибудь прислать? | no match | no match | no match |
+| Bengali | বাথরুমের জানালাটা এখনো ঠিক হয়নি, নিচের স্প্রিংটা ভাঙাই আছে। জানালা তুললে আটকে থাকে না, পড়ে যায়। | 19345455 | 19345455 | no match |
+| Bengali | কাল রাত থেকে ফ্রিজ একদম ঠান্ডা হচ্ছে না, সব খাবার নষ্ট হয়ে যাচ্ছে। কাউকে একটু পাঠাবেন? | no match | no match | no match |
+| English | hey, the two walls in that room on the east side are still messed up. the plaster is still broken and it never got painted | 19248192 | 19248192, 19284880 | 19290304, 19284886, 19248192, 19284884 and 3 more |
+| English | hi, our buzzer stopped working. people ring downstairs and we hear nothing, and we can't buzz anyone in | no match | no match | 19301839, 19301836, 19301834, 19301833 and 21 more |
+| Haitian Creole | Bonjou, plafon an nan twazyèm chanm lan toujou kraze. Plat la ak penti a poko ranje. | 19244770 | 19244770 | no match |
+| Haitian Creole | Bonjou, recho gaz nan kizin mwen an pa vle limen ditou. M pa ka fè manje. | no match | no match | no match |
+| English | hey the intercom is still broken, when someone buzzes downstairs i can't hear them or let them in from the panel in my foyer | 19283430 | 19283430 | 19283430 |
+| English | my stove burners won't light anymore, i've been trying since yesterday and nothing. can someone come fix it? | no match | no match | 18712950, 17791982, 17779494, 19286043 and 1 more |
+| Spanish | Oye, la ventana del baño sigue mal, la parte de abajo todavía no funciona bien y no la han arreglado. | 19358162 | 19333779, 19358162 | no match |
+| Spanish | Oye, la estufa no prende, le doy a las hornillas y nada, no puedo cocinar. | no match | no match | no match |
+| English | hey the stone strip on the floor in the bathroom doorway still hasnt been put in, theres just a gap there | 19333677 | 19333679, 19333678, 19333677 | 19333693, 19333692, 19333679, 19333676 and 17 more |
+| English | hey my buzzer stopped working, i cant hear when someone rings and cant let them in from upstairs | no match | no match | no match |
+| Chinese (Simplified) | 房东，4楼那个房间西边第一个窗户上面的天花板还在漏水，屋顶根本没修好啊 | 19229832 | 19229832, 19251635 | no match |
+| Chinese (Simplified) | 家里暖气一点都不热，冻死了，能找人来看看吗？ | no match | no match | no match |
+| Spanish | Oiga, el techo y la pared de la cocina siguen todos dañados, con el yeso roto y la pintura fea. Todavía no han venido a arreglarlo. | 19359453 | 19359453 | no match |
+| Spanish | Buenas, desde anoche no tenemos calefacción y el apartamento está helado. ¿Puede mandar a alguien, porfa? | no match | no match | no match |
+| English | hey the bathtub faucet in the bathroom is still leaking, can someone come fix it? | 19340720 | 19340720 | 19340720 |
+| English | hi, the radiator in my bedroom has been stone cold for two days and its freezing in here. can you send someone? | no match | no match | no match |
+| Russian | Здравствуйте, у нас в квартире до сих пор нет датчика угарного газа. Поставьте, пожалуйста, а то страшновато. | 19259998 | 19259998 | no match |
+| Russian | Здравствуйте, у нас батареи совсем холодные уже второй день, дома дубак. Можете кого-нибудь прислать? | no match | no match | no match |
+| Bengali | ভাই, ঘরের ছাদের লাইটটা এখনো ঠিক হয়নি, আগের মতোই ভাঙা পড়ে আছে। একটু দেখবেন প্লিজ? | 19320736 | 19320736 | no match |
+| Bengali | রান্নাঘরের চুলাটা জ্বলছে না, কাল থেকে রান্না করতে পারছি না। কাউকে একটু পাঠাবেন? | no match | no match | no match |
+| English | hey the bottom half of the kitchen window is still busted, nobody ever fixed it | 3858647 | no match | 3858647, 3653244 |
+| English | hi the gas stove wont light, none of the burners are working since yesterday | no match | no match | 2177197, 11167764, 8515989, 3929727 and 6 more |
+| Haitian Creole | Bonjou, plafon an ak miray la nan dezyèm chanm nan toujou kraze, plat la ak penti a poko ranje. Se menm jan an li ye toujou. | 19286713 | 19286713 | no match |
+| Haitian Creole | Bonjou, recho a pa vle limen ditou depi yè. M pa ka kwit manje, tanpri voye yon moun gade l. | no match | no match | no match |
+| English | hey the bathroom ceiling is still leaking, water keeps coming through. can someone come fix it for real this time? | 19276929 | 19276929 | 19276929 |
+| English | hi, my stove stopped working. none of the burners will light and i can't cook anything. can you send someone? | no match | no match | 19236492, 17029249, 16727397 |
+| Spanish | Hola, los azulejos de la pared del baño siguen rotos, todavía no los han arreglado. | 19283921 | 19283921 | no match |
+| Spanish | Oiga, la estufa no prende ninguna hornilla desde ayer y no puedo cocinar. ¿Puede mandar a alguien? | no match | no match | no match |
+| English | hey there's still no smoke detector in the apartment, can someone come put one in? | 19226547 | 19226547 | 19226547 |
+| English | hi my fridge stopped getting cold last night and all my food is going bad, can someone take a look? | no match | no match | no match |
+| Chinese (Simplified) | 厨房水槽下面那个木柜子还是坏的，一直没弄好，麻烦找人来看一下吧 | 19293321 | 19293321 | no match |
+| Chinese (Simplified) | 家里的门铃对讲机坏了，楼下有人按我听不到，也没法给人开楼下大门 | no match | no match | no match |
+| Spanish | Hola, el lavamanos del baño y el mueble que va con él siguen rotos, todavía no los han cambiado. | 19251197 | 19251200, 19251199, 19251198, 19251197, 19251196, 19251194, 19251195 | no match |
+| Spanish | Oye, la estufa no prende, ninguna hornilla agarra candela y no puedo cocinar. | no match | no match | no match |
+| English | hey the cover on the light switch in that room is still broken, nobody came to fix it | 19294949 | 19294949 | 19294949 |
+| English | we keep seeing mice in the kitchen at night, they're getting into our food | no match | no match | no match |
+| Russian | В прихожей в шкафу потолок и стена так и стоят ободранные, штукатурка сыплется и не покрашено. Никто ничего не сделал(( | 19277321 | 19277321 | no match |
+| Russian | У нас на кухне плита сломалась, две конфорки вообще не зажигаются. Можете кого-нибудь прислать? | no match | no match | no match |
+| Bengali | উত্তর দিকের প্রথম ঘরটার দেয়াল আর ছাদের প্লাস্টার এখনো ভাঙাই পড়ে আছে, রংও হয়নি। একটু দেখবেন প্লিজ? | 19277018 | 19277018, 19255182, 15679458 | no match |
+| Bengali | ঘরের রেডিয়েটরটা একদম গরম হচ্ছে না, দুই দিন ধরে ঠান্ডায় খুব কষ্ট হচ্ছে। কাউকে পাঠাবেন? | no match | no match | no match |
+| English | hey, we still got roaches all over the apartment. they haven't gone away at all | 19235778 | 19235778 | 19235778 |
+| English | hi, the radiator in my place is stone cold, no heat coming out since yesterday. can someone come look? | no match | no match | no match |
+| Haitian Creole | Bonjou, fenèt nan premye chanm bò lès la toujou gen menm pwoblèm nan. Pati anwo a pa vle kenbe, li glise desann poukont li. | 19359293 | 19359293 | no match |
+| Haitian Creole | Bonjou, entèkòm nan pa mache ditou. Lè moun sonnen anba a mwen pa tande anyen, e mwen pa ka louvri pòt la pou yo. | no match | no match | no match |

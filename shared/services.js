@@ -46,7 +46,7 @@ export const records = {
     const failed = sum(row => row.violationstatus !== "Close" && row.after === true && /^(NOT COMPLIED WITH|FALSE CERTIFICATION)$/.test(row.currentstatus));
     const total = sum(() => true), closed = sum(row => row.violationstatus === "Close"), watch = watchlistNote(building_number, today);
     return {ok: true, building_number: String(building_number), from: since, to: today, repairs_certified: total, closed_since: closed, found_not_fixed_after_the_claim: failed,
-      summary: total ? `The owner certified ${total} ${total === 1 ? "repair" : "repairs"} here in the last 12 months. For at least ${failed}, a city inspector later found the problem still there.` : "The city's records show no certified repairs here in the last 12 months.",
+      summary: total ? `The owner certified ${total} ${total === 1 ? "repair" : "repairs"} here in the last 12 months. ${failed ? `For at least ${failed}, a city inspector later found the problem still there.` : "No open record shows an inspector finding one still there after the claim."}` : "The city's records show no certified repairs here in the last 12 months.",
       how_we_counted: "Counts violations that are still open with the status Not complied with or False certification, dated on or after the owner's claim. Ones that were fixed and closed later are not in it, so the real number can be higher.",
       on_watchlist: watch.listed, watchlist: watch.text, watchlist_source: WATCHLIST.url, read_at: read.at, source: sourceOf("data").url};
   },

@@ -38,3 +38,10 @@ small{display:block}
 .message:empty{display:none}.message{font-weight:600}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:220px;border-bottom:2px solid var(--ink);position:relative}
+.bars div{position:relative;background:#fff;border:1px solid var(--ink);border-bottom:0;min-height:2px}.bars .after{background:var(--ink)}
+.bars b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 1rem/1.4 var(--head)}
+.bars::after{content:"Day 70";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink);padding-left:0;font:700 1.125rem/1 var(--head);text-indent:-3.2em}
+.axis{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font:600 .95rem/1 var(--head);text-align:center;color:var(--soft);margin:8px 0 14px}
+@media (max-width:640px){.bars,.axis{gap:3px}.bars b{font-size:.8125rem}.axis{font-size:.75rem;white-space:nowrap;letter-spacing:-.03em}}
+html[lang=es] .bars::after{content:"Día 70"}

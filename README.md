@@ -3,7 +3,7 @@
 **When a New York City landlord tells the city "I fixed it" and it is still broken, this helps the tenant say so before the 70 days run out.**
 
 - Live site: https://still-broken-nyc.vercel.app (try 490 East 189 St, Bronx: no account or key needed)
-- **For judges:** https://still-broken-nyc.vercel.app/judges.html runs our checks live in your browser in about 3 minutes
+- **For judges:** https://still-broken-nyc.vercel.app/judges.html runs our checks live in your browser
 - The three helper sites: [Tenant Records](https://tenant-records-nyc.vercel.app), [Housing Code](https://housing-code-nyc.vercel.app), [Tenant Forms](https://tenant-forms-nyc.vercel.app)
 
 ## The problem
@@ -28,7 +28,7 @@ Nothing is sent for the tenant. Names, phone numbers and signatures are blank li
 | Dates, days left, violation class, who can challenge, office addresses | Plain code (`shared/`) |
 | Decide a repair is not fixed | The tenant, in a dialog AI cannot press |
 
-The whole job works with no AI. The assistant needs the visitor's own key, which goes only to the AI router and never to us.
+The whole job works with no AI, in English or Spanish, and the page can read each repair aloud. The assistant needs the visitor's own key, which goes only to the AI router and never to us.
 
 ## Four sites that call each other
 
@@ -54,7 +54,7 @@ The assistant can ask three partner sites. Before the first contact, a card name
 
 They get building and violation numbers, dates and rule questions. The assistant is told never to send a name, phone number, apartment or what the tenant said about their home. The runtime does not filter the request, so the card is there to check it. If a partner does not answer, the page still does the whole job.
 
-**Use them on your own tenant site.** Add the network URL to an agent's `tools` in your HOCON file and the site to `allowed_peers` in your `agent-manifest.json`. They share only reads, and any site may ask. Each has its own page with a form to try.
+**Use them on your own tenant site.** Add the network URL to an agent's `tools` in your HOCON file and the site to `allowed_peers` in your `agent-manifest.json`. They share only reads, and any site may ask. Each has its own page where a person can use it, and see the exact call and answer another site gets.
 
 ## Safety
 
@@ -76,7 +76,7 @@ node tools/live-test.mjs             # 23 inputs on live city data, saved to res
 
 - [Live results](results/live.md): 23 inputs, including wrong, missing and unlisted addresses.
 - [Chats with the assistant](results/agents.md): ten chats on the live site, including all three partners, a refused partner, a request to invent facts, and a city record with a planted order to the AI. Made with `tools/agent-test.mjs`, where GPT-5.6 Luna, run through the Codex command line, answers instead of the site's default model.
-- [Matcher test](results/matcher.md): 30 repair claims drawn at random from the city's live data, in six languages, against a plain word search. Claude Sonnet 5.6 wrote the tenants' messages and GPT-5.6 Luna ran the matcher. Every miss is listed.
+- [Matcher test](results/matcher.md): 30 repair claims drawn at random from the city's live data, in six languages. Claude Haiku 5.5 wrote the messages and ran the matcher. It found the right record 29 times of 30 (a plain word search: 12), added a record of another problem in 6 of those, and said "no match" 30 times of 30 when nothing fit. Every miss is listed. Earlier sets were used to improve it, so this score is from a new set.
 
 `npm run build` makes the public version in `dist/`.
 

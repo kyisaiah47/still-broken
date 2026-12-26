@@ -136,6 +136,15 @@ Remove the circle from violation {}, {}|Quitar la marca de la violación {}, {}
 Circle violation {}, {}|Marcar la violación {}, {}
 Not fixed|No está arreglado
 Tap to circle|Toque para marcar
+{}% of claims {} to {} days old are closed.|El {}% de los casos de {} a {} días ya está cerrado.
+At {} to {} days it is {}%.|De {} a {} días es el {}%.
+Days {} to {}: {}% closed|Días {} a {}: {}% cerrado
+Days since the owner said it was fixed, and the share the city has closed.|Días desde que el dueño dijo que estaba arreglado, y qué parte ha cerrado la ciudad.
+Read aloud|Leer en voz alta
+Read aloud: {}|Leer en voz alta: {}
+Stop reading|Parar
+Stop reading: {}|Parar: {}
+This device has no voice for this|Este aparato no tiene voz en español
 The city's exact words|Las palabras exactas de la ciudad (en inglés)
 Owner certified it {}|El dueño lo certificó el {}
 An inspector came and could not get in. That does not stop the clock.|Vino un inspector y no pudo entrar. Eso no detiene los 70 días.

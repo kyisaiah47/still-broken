@@ -1,6 +1,7 @@
 // The page. Buttons and the assistant's actions both go through `page`.
 import {findAddresses, readBuilding, readOwner, readViolations, shift} from "./lib/city-records.js";
-import {countWaiting} from "./lib/city-count.js";
+import {closedByAge, countWaiting} from "./lib/city-count.js";
+import {cliff} from "./cliff.js";
 import {CHECKED, CITY_PHONE, OFFICES, RULES, SOURCES, sourceOf} from "./lib/facts.js";
 import {WINDOW_DAYS, checkMarks, cityDate, cleanUnit, longDate, readCase, readRecord, shortDate, todayInNewYork} from "./lib/rules.js";
 import {watchlistNote} from "./lib/services.js";
@@ -173,6 +174,30 @@ function markPanel(record) {
     }}), h("span", {className: "small"}, record.topic.shoot ? `${record.topic.shoot} ` : "", "Up to 3. They stay on this device, and location data is removed."), photoMessage), photos);
 }
 
+/** Reads the words next to the button aloud, with a voice stored on this device. A second tap stops it. */
+function listen(name, words) {
+  if (typeof speechSynthesis === "undefined") return null;
+  const start = ["Read aloud", `Read aloud: ${name}`], show = ([text, label]) => { button.textContent = say(text); button.setAttribute("aria-label", say(label)); };
+  const button = h("button", {type: "button", className: "listen", onclick: async () => {
+    const playing = button.dataset.on === "1", lang = inSpanish() ? "es" : "en";
+    speechSynthesis.cancel(); document.querySelectorAll(".listen[data-on]").forEach(other => other.dispatchEvent(new Event("quiet")));
+    if (playing) return;
+    // Some browsers load their voices only after the first question.
+    if (!speechSynthesis.getVoices().length) await new Promise(done => { speechSynthesis.addEventListener("voiceschanged", done, {once: true}); setTimeout(done, 1500); });
+    const voices = speechSynthesis.getVoices().filter(voice => voice.localService && voice.lang.toLowerCase().startsWith(lang));
+    const voice = voices.find(item => item.default) ?? voices.find(item => /-(us|mx)$/i.test(item.lang)) ?? voices[0];
+    if (!voice) { show(["This device has no voice for this", `Read aloud: ${name}`]); return; }
+    const speech = Object.assign(new SpeechSynthesisUtterance(words(button)), {voice, lang: voice.lang, rate: .95});
+    speech.onend = speech.onerror = () => button.dispatchEvent(new Event("quiet"));
+    button.dataset.on = "1"; show(["Stop reading", `Stop reading: ${name}`]);
+    speechSynthesis.speak(speech);
+  }});
+  button.addEventListener("quiet", () => { delete button.dataset.on; show(start); });
+  show(start);
+  return button;
+}
+const aloud = nodes => [...nodes].map(node => node.textContent.trim().replace(/ · /g, ", ").replace(/[.]?$/, ".")).join(" ");
+
 /** Redraw a photo at a smaller size. The new copy has no location or camera data. */
 async function cleanPhoto(file) {
   const picture = await createImageBitmap(file), scale = Math.min(1, 1400 / Math.max(picture.width, picture.height));
@@ -185,7 +210,7 @@ function line(record) {
   const marked = state.marks.has(record.id);
   const item = h("li", {className: `line${marked ? " marked" : ""}`, id: `v-${record.id}`},
     h("div", {className: "circle"}, h("button", {type: "button", className: "no", "aria-pressed": String(marked), "aria-label": `${marked ? "Remove the circle from" : "Circle"} violation ${record.id}, ${record.topic.name}`, onclick: () => toggle(record)}, record.id, ring()), h("span", {className: "hint"}, marked ? "Not fixed" : "Tap to circle")),
-    h("div", {className: "what"}, h("h3", {}, record.topic.name), h("p", {className: "small"}, [where(record), record.class && `class ${record.class}`].filter(Boolean).join(" · ")), record.topic.look && h("p", {}, record.topic.look), h("details", {open: ["repair", "other", "nuisance"].includes(record.topic.key) || visible().filter(other => other.kind === "claimed" && other.topic.name === record.topic.name).length > 1}, h("summary", {}, "The city’s exact words"), h("p", {className: "city", lang: "en", translate: "no"}, record.plain))),
+    h("div", {className: "what"}, h("h3", {}, record.topic.name), h("p", {className: "small"}, [where(record), record.class && `class ${record.class}`].filter(Boolean).join(" · ")), record.topic.look && h("p", {}, record.topic.look), h("details", {open: ["repair", "other", "nuisance"].includes(record.topic.key) || visible().filter(other => other.kind === "claimed" && other.topic.name === record.topic.name).length > 1}, h("summary", {}, "The city’s exact words"), h("p", {className: "city", lang: "en", translate: "no"}, record.plain)), listen(record.topic.name, button => aloud(button.closest(".line").querySelectorAll(".what > h3, .what > p, .when > p")))),
     h("div", {className: "when"}, h("p", {className: "small"}, `Owner certified it ${brief(record.claimedOn)}`), rail(record), record.visit && h("p", {className: "visit"}, record.visit === "missed" ? "An inspector came and could not get in. That does not stop the clock." : "The city plans to check it. That does not stop the clock."), record.late && h("p", {className: "small"}, "Filed late, so it may stay open longer."), (record.special === "lead" || record.special === "mold") && h("p", {className: "small"}, "It still helps to tell the city.")));
   if (marked) item.append(markPanel(record));
   return item;
@@ -299,7 +324,7 @@ function renderPack() {
       keepEnglish(() => h("article", {className: "sheet", lang: "en"}, h("p", {className: "tab"}, "City copy"), stamp(), h("h3", {}, "Tenant challenge: repairs not made"), h("p", {className: "small"}, "This is not the city’s own form. If you got form CIV-14 in the mail, circle these same numbers on it too."),
         h("dl", {className: "boxes"}, [["To", `HPD Code Enforcement, ${office.borough}`], ["Address", pack.where], ["Building no.", pack.buildingId], ["Date", shortDate(pack.madeOn)]].map(([label, value]) => h("div", {}, h("dt", {}, label), h("dd", {}, value)))),
         table, h("p", {}, `The violations circled above have not been corrected. I challenge the owner’s certification and ask for a reinspection.${pack.access ? " I can let the inspector in." : ""}`), sign(["Name", "Phone", "Signature", "Date signed"]), photos.length ? h("div", {className: "evidence"}, h("h4", {}, "Photos"), photos) : null)),
-      h("article", {className: "sheet yours"}, h("p", {className: "tab"}, "Your copy"), stamp(), h("h3", {}, "What to do, in order"),
+      h("article", {className: "sheet yours"}, h("p", {className: "tab"}, "Your copy"), stamp(), h("h3", {}, "What to do, in order"), listen("What to do, in order", button => aloud(button.closest(".sheet").querySelectorAll(".todo > li"))),
         h("ol", {className: "todo"}, pack.steps.map(step => h("li", {}, h("strong", {}, step.title), step.when && h("time", {datetime: step.when}, shortDate(step.when)), h("p", {}, step.text)))),
         h("h4", {}, "Where it goes"), h("p", {}, `Challenge line ${CITY_PHONE.number}. ${office.borough} office ${office.phone}, ${places}. ${pack.email.toNote}`),
         h("h4", {}, "What to say on the phone"), keepEnglish(() => h("p", {className: "script", lang: "en"}, pack.phone)), inSpanish() && h("p", {className: "script small"}, pack.phone), h("h4", {}, "Write down"), sign(["Date called", "Who answered", "Inspection date"])),
@@ -352,7 +377,7 @@ async function showRecorded() {
 }
 
 /** A live count for the whole city. Stays hidden when the city's data does not answer. */
-let counted = null;
+let counted = null, ages = null;
 async function showNow() {
   const reply = counted ?? await countWaiting(todayInNewYork());
   if (!reply.ok) return;
@@ -361,16 +386,24 @@ async function showNow() {
   $("#now").textContent = say(`Today ${n(reply.value.waiting)} repairs in the city wait on the owner’s word. ${n(reply.value.week)} of them reach day 70 within a week.`);
   $("#now").hidden = false;
 }
+async function showCliff() {
+  ages ??= closedByAge(todayInNewYork());
+  const reply = await ages;
+  if (!reply.ok) return; // The page reads well without it.
+  $("#cliff").replaceChildren(...cliff(reply.value, h));
+  $("#cliff").hidden = false;
+}
 
 /** Every fixed piece of text on the page, with its English, so the language can change both ways. */
 function fixedText() {
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: node => !node.data.trim() || node.parentElement.closest("script, noscript, #agent-app, #now, #case, #pack, #saved, #recorded div, #assistant-status, [translate=no]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: node => !node.data.trim() || node.parentElement.closest("script, noscript, #agent-app, #now, #cliff, #case, #pack, #saved, #recorded div, #assistant-status, [translate=no]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
   const found = [];
   while (walk.nextNode()) found.push({node: walk.currentNode, english: walk.currentNode.data});
   return found;
 }
 /** Change the language. Marks, notes and photos stay as they are. */
 function speak(spanish, fixed) {
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
   setSpanish(spanish);
   document.documentElement.lang = spanish ? "es" : "en";
   for (const {node, english} of fixed) node.data = say(english);
@@ -381,7 +414,7 @@ function speak(spanish, fixed) {
   $("#made-by-ai").hidden = !spanish;
   $("#find-message").textContent = ""; $("#choices").replaceChildren();
   if (state.list) { renderCase(); renderPack(); }
-  renderKept(); showRecorded(); showNow();
+  renderKept(); showRecorded(); showNow(); showCliff();
   const url = new URL(location.href);
   spanish ? url.searchParams.set("lang", "es") : url.searchParams.delete("lang");
   history.replaceState(null, "", url);

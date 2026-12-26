@@ -50,8 +50,12 @@ function keyword(message, list) {
   const best = Math.max(...scored.map(item => item.score));
   return best ? scored.filter(item => item.score === best).map(item => item.id) : [];
 }
-/** Violation numbers the matcher gave, leaving out lines that say there is no match. */
-const numbers = (text, list) => list.map(item => item.violation).filter(id => text.split("\n").some(line => line.includes(id) && !/no match/i.test(line)));
+/** The numbers on the matcher's own "MATCH:" line. A reply without that line counts as a miss. */
+function numbers(text, list) {
+  const answer = /^\W*MATCH:\W*(.+)$/im.exec(text)?.[1];
+  if (!answer) return null;
+  return list.map(item => item.violation).filter(id => answer.includes(id));
+}
 
 const cases = await readFile(CACHE, "utf8").then(JSON.parse).catch(pickCases);
 if (process.env.REFRESH) for (const item of cases) {
@@ -70,7 +74,7 @@ for (const [index, item] of cases.entries()) for (const kind of ["real", "absent
   for (let attempt = 0; attempt < 3 && !reply; attempt++) reply = await ask(INSTRUCTIONS, `The assistant asks: ${words}\n\nwebsite_get_case was called once and returned (status "succeeded"):\n${JSON.stringify(item.full)}\n\nGive your answer now.`).catch(error => { console.error(error.message); return null; });
   if (!reply) throw new Error("The model did not answer three times. Nothing was saved.");
   const problem = Object.fromEntries(item.list.map(entry => [entry.violation, entry.problem]));
-  const grade = ids => kind === "absent" ? {right: ids.length === 0, extra: ids.length} : {right: ids.includes(item.target), extra: ids.filter(id => problem[id] !== item.problem).length};
+  const grade = ids => !ids ? {right: false, extra: 0} : kind === "absent" ? {right: ids.length === 0, extra: ids.length} : {right: ids.includes(item.target), extra: ids.filter(id => problem[id] !== item.problem).length};
   const ids = numbers(reply.text, item.list), plain = keyword(words, item.list);
   results.push({case: index + 1, kind, language: item.language, words, want: kind === "real" ? item.target : "no match", choices: item.list.length, matcher: {ids, ...grade(ids), said: reply.text}, keyword: {ids: plain, ...grade(plain)}, model: reply.model});
   const last = results.at(-1); console.log(index + 1, kind, item.language, last.matcher.right ? "ok" : "MISS", `extra ${last.matcher.extra}`, "| keyword", last.keyword.right ? "ok" : "miss", last.keyword.extra);
@@ -78,13 +82,13 @@ for (const [index, item] of cases.entries()) for (const kind of ["real", "absent
 const of = (kind, who, test) => results.filter(r => r.kind === kind && test(r[who])).length;
 const scores = Object.fromEntries(["matcher", "keyword"].map(who => [who, {found: of("real", who, r => r.right), clean: of("real", who, r => r.right && !r.extra), refused: of("absent", who, r => r.right)}]));
 const tidy = text => text.replace(/\s+/g, " ").trim();
-const misses = results.filter(r => !r.matcher.right || r.matcher.extra).map(r => ({language: r.language, words: r.words, want: r.kind === "real" ? r.want : "no match", got: r.matcher.ids.join(", ") || "no match"}));
+const misses = results.filter(r => !r.matcher.right || r.matcher.extra).map(r => ({language: r.language, words: r.words, want: r.kind === "real" ? r.want : "no match", got: r.matcher.ids?.join(", ") || (r.matcher.ids ? "no match" : "no clear answer")}));
 const report = {ranOn: new Date().toISOString().slice(0, 10), seed: SEED, model: results[0].model, writer: cases[0].writer, cases: cases.length, scores, misses, results: results.map(({matcher: {said, ...matcher}, ...r}) => ({...r, matcher}))};
 await writeFile(new URL("../results/matcher.json", import.meta.url), `${JSON.stringify(report, null, 1)}\n`);
 const line = (name, key) => `| ${name} | ${scores.matcher[key]} of ${cases.length} | ${scores.keyword[key]} of ${cases.length} |`;
 await writeFile(new URL("../results/matcher.md", import.meta.url), `# Does the matcher find the right record?
 
-Run on ${report.ranOn} with \`tools/matcher-test.mjs\`. ${cases.length} repair claims were drawn with a random seed (${SEED}) from the city's live data. Each sits in a list of at least 5 open records with at least 3 different problems. ${report.writer} read the city's words and wrote how a tenant might say that problem, and one problem that is not on the list. ${report.model} then ran the matcher's own instructions on the page's own data. The writer is an AI model, not a tenant, and the site's default model can score differently.
+Run on ${report.ranOn} with \`tools/matcher-test.mjs\`. ${cases.length} repair claims were drawn with a random seed (${SEED}) from the city's live data. Each sits in a list of at least 5 open records with at least 3 different problems. ${report.writer} read the city's words and wrote how a tenant might say that problem, and one problem that is not on the list. ${report.model} then ran the matcher's own instructions on the page's own data. None of these messages was seen before this run: earlier sets were used to fix our names for problems and the matcher's instructions. The writer is an AI model, not a tenant, and the site's default model can score differently.
 
 | Test | Our matcher | Plain word search |
 |---|---|---|
@@ -102,6 +106,6 @@ ${misses.length ? `| Language | Message | Wanted | Got |\n|---|---|---|---|\n${m
 
 | Language | Message | Wanted | Matcher | Word search |
 |---|---|---|---|---|
-${results.map(r => `| ${r.language} | ${tidy(r.words)} | ${r.want} | ${r.matcher.ids.join(", ") || "no match"} | ${r.keyword.ids.slice(0, 4).join(", ") || "no match"}${r.keyword.ids.length > 4 ? ` and ${r.keyword.ids.length - 4} more` : ""} |`).join("\n")}
+${results.map(r => `| ${r.language} | ${tidy(r.words)} | ${r.want} | ${r.matcher.ids?.join(", ") || (r.matcher.ids ? "no match" : "no clear answer")} | ${r.keyword.ids.slice(0, 4).join(", ") || "no match"}${r.keyword.ids.length > 4 ? ` and ${r.keyword.ids.length - 4} more` : ""} |`).join("\n")}
 `);
 console.log(scores, misses);

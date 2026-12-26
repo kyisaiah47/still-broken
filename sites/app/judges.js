@@ -1,5 +1,6 @@
 // The judge page. It calls the same shared code as the main page and shows what came back.
 import {findAddresses, readBuilding, shift} from "./lib/city-records.js";
+import {cliff} from "./cliff.js";
 import {closedByAge, countWaiting} from "./lib/city-count.js";
 import {buildPack, checkPack} from "./lib/pack.js";
 import {checkMarks, longDate, readCase, shortDate, todayInNewYork} from "./lib/rules.js";
@@ -65,13 +66,7 @@ async function showCount(today) {
   const [now, ages] = await Promise.all([countWaiting(today), closedByAge(today)]);
   $("waiting").textContent = now.ok ? `Today ${number(now.value.waiting)} repairs in New York City wait on the owner’s word. ${number(now.value.week)} of them reach day 70 within a week.` : `${now.message} Reload to try again.`;
   if (!ages.ok) return;
-  const at = from => ages.value.find(group => group.from === from).share;
-  $("cliff").append(
-    h("figcaption", {}, `${at(65)}% of claims 65 to 69 days old are closed. At 75 to 79 days it is ${at(75)}%.`),
-    h("div", {class: "bars", role: "img", "aria-label": ages.value.map(group => `Days ${group.from} to ${group.to}: ${group.share}% closed`).join(". ")},
-      ages.value.map(group => h("div", {style: `height:${group.share * .86}%`, class: group.from >= 70 ? "after" : undefined}, h("b", {}, `${group.share}%`)))),
-    h("div", {class: "axis", "aria-hidden": "true"}, ages.value.map(group => h("span", {}, `${group.from}–${group.to}`))),
-    h("p", {class: "small"}, "Days since the owner said it was fixed, and the share the city has closed."));
+  $("cliff").append(...cliff(ages.value, h));
   $("cliff").hidden = false;
 }
 
@@ -99,7 +94,7 @@ async function showMatcher() {
   const {ranOn, model, writer, cases, scores, misses} = await (await fetch(new URL("./matcher.json", import.meta.url))).json();
   const row = (name, key) => h("tr", {}, h("th", {scope: "row"}, name), h("td", {}, `${scores.matcher[key]} of ${cases}`), h("td", {}, `${scores.keyword[key]} of ${cases}`));
   $("matcher").replaceChildren(
-    h("p", {}, `We drew ${cases} live repair claims at random from across the city, each in a list of at least 5 open records. For each, another AI model wrote how a tenant might say it, in 6 languages, and one problem that is not on the list. Then the matcher had to find the record, or say there is none.`),
+    h("p", {}, `We drew ${cases} live repair claims at random from across the city, each in a list of at least 5 open records. For each, an AI model wrote how a tenant might say it, in 6 languages, and one problem that is not on the list. Then the matcher had to find the record, or say there is none.`),
     h("table", {class: "scores"}, h("thead", {}, h("tr", {}, h("th", {scope: "col"}, "Test"), h("th", {scope: "col"}, "Our matcher"), h("th", {scope: "col"}, "Plain word search"))),
       h("tbody", {}, row("Found the right record", "found"), row("Found it, with no wrong record added", "clean"), row("Said “no match” when there was none", "refused"))),
     h("p", {class: "source"}, `Run ${shortDate(ranOn)}. Matcher: ${model}. Messages written by ${writer}, not by tenants. The site’s default model can score differently.`),
