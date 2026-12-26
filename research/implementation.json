@@ -1,0 +1,65 @@
+[
+  {
+    "name": "KnowYourBuilding (TenantHelper)",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/LuckyPrado/TenantHelper",
+    "how_it_was_built": "A Next.js site loads nine sources together, mostly NYC records. Each source keeps its own value or error, so a failed call is not shown as zero. Plain rules set the building grade and show their reasons. Fixed text explains rights with official links. Gemini gets one job: turn a fact sheet into a short summary. If it fails, the box hides and the report still works. Reports are cached for an hour. Tests run offline, with separate checks for live city data and Gemini.",
+    "build_evidence": "lib/nyc/socrata.ts; lib/nyc/report.ts; lib/grade.ts; lib/gemini.ts; 23 test files, 204 declared cases (not run). Live URL not found."
+  },
+  {
+    "name": "URBAN",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/Steve-Dusty/urban",
+    "how_it_was_built": "A FastAPI server uses LangGraph to send work to several agents. Gemini reads a policy PDF and writes a summary. Web search finds city facts, with set defaults when facts are missing. Results stream to a Next.js page with a moving Mapbox map. The simulation itself uses random changes and canned activity lines, so its numbers are not a real forecast. The strong part is the live feel of agents working on a map.",
+    "build_evidence": "backend/simulation_agents/orchestrate.py; simulation_agent.py; city_data_agent.py; frontend/lib/services/policyMetricsService.ts. Tests, evals and live URL not found."
+  },
+  {
+    "name": "Marionette",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/youneslaaroussi/Marionette",
+    "how_it_was_built": "A Chrome extension runs Gemini Nano on the user's device. The model writes tool calls as text; code repairs small format errors and runs the tool. The loop stops at 60 turns and warns when it repeats itself. Page elements are chosen by number, not by model-made selectors. Saved pages are split into chunks and searched by meaning inside the browser. Tools return clear errors and next steps. No confirm step was found before clicks in the code read.",
+    "build_evidence": "lib/ai.ts; lib/tools.ts; lib/tool-registry.ts (25 active entries); lib/chat-context.tsx; lib/vault.ts. Assertion-based tests and measured results not found."
+  },
+  {
+    "name": "AAC Board AI",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/shayc/aac-board-ai",
+    "how_it_was_built": "A React web app works offline with no backend. Chrome's built-in AI makes three kinds of phrase suggestions. Code removes bad or repeated ones, and the user picks. Speech never needs AI or a network. Boards are stored in the browser. Translations are made once and saved; a failure keeps the original words. Lint rules control which folders may use AI or storage. Tests use a fake AI and check offline use, keyboard use and contrast.",
+    "build_evidence": "docs/architecture.md; src/features/board/suggestions/; src/shared/testing/stub-built-in-ai.ts; e2e/pwa-offline.spec.ts; 104 test files, 1022 declared cases (not run). Live: entry page only."
+  },
+  {
+    "name": "Hindsight",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/gmassello/hindsight",
+    "how_it_was_built": "A Python agent works through six phases. Each has its own allowed tools, turn limit and checked final form. Code works out the damage area and drops changes to items not seen in the run. It then stops for human approval. After saving, it reads the result back through a second API. Past reports help the next run. The public site replays recorded runs without a server and pauses at approval too. Test misses are published with the passes.",
+    "build_evidence": "agent/orchestrator.py; agent/phase_agent.py; agent/phases/propose.py; safety/verify.py; frontend/public/recordings.json; reported 5/5, 4/4, 5/6, 8/9; 12 test files, 37 declared cases (not run). Live: entry page only. Devpost link in repo, not opened: https://devpost.com/software/hindsight-cpxymj"
+  },
+  {
+    "name": "Paracelsus",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/fiya-chris-and-AI/paracelsus",
+    "how_it_was_built": "A Python engine scores data risk with a fixed formula and a file of weights. No AI model call was found. Missing proof raises uncertainty and gives a written reason. Advice comes from templates. Each write is read back to check it. The engine saves JSON, and a plain web page shows it. One toggle moves cards from the simple ranking to the risk ranking, so the main idea is easy to see. Seeded cards carry a clear badge.",
+    "build_evidence": "engine/risk_engine.py; weights.yaml; write_back.py; preflight.py; board/app.js; examples/naive_vs_real_five_seeded_incidents.md. Automated tests not found. Live: entry page only."
+  },
+  {
+    "name": "Anchor",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/JaivardhanSamadhiya/Anchor",
+    "how_it_was_built": "A static web app reads benefit letters on the device. Code finds facts, keeps the source words and leaves date conflicts open. The cloud AI gets only a chosen public topic, never the letter. Server and browser both check its reply for bad claims and unknown sources. If AI fails, labeled source guidance appears. Users check dates before they reach the calendar. The app makes a PDF packet, fills official forms and has a separate demo mode.",
+    "build_evidence": "web/engine.js; supabase/functions/anchor-assistant/handler.ts; program-policy.ts; web/models/evaluation.json (reported 24/24 on made-up text); 37 test files, 315 declared cases (not run). Live: entry page only."
+  },
+  {
+    "name": "CounterNotice",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/manojmulammagari/CounterNotice",
+    "how_it_was_built": "A Next.js app sends an eviction notice photo to Gemini once. Gemini returns set fields and is told not to judge the law. Plain rules then mark each item pass, violation or unknown. Code works out the date and makes a calendar file. A fixed template writes the letter. The page puts the notice words beside the law. Seven samples make it quick to try. Weak point: AI fields are not checked at runtime, and demo mode can replace a real photo.",
+    "build_evidence": "src/lib/extraction/gemini.ts; src/lib/engine/evaluate.ts; src/lib/deadline/compute.ts; src/lib/letter/template.ts; 5 test files, 30 declared cases (not run). Live URL not found."
+  },
+  {
+    "name": "BlackBox",
+    "devpost_name": "not found",
+    "repo_url": "https://github.com/alejandro-publius/blackbox-datahub",
+    "how_it_was_built": "A Python agent uses 16 tools to find a data fault. Tools that fetch facts give each result an evidence ID. Code rejects a cause unless the IDs, field, asset and odd numbers check out, then tells the model what to fix. A person approves repair. Edits are limited to related files. Unproven repairs are undone. Tests grade saved state, logs and code changes, not the model's word. Failed runs stay public. Preview data has a constant label.",
+    "build_evidence": "backend/blackbox/agent/tools.py; agent/investigator.py; evals/ (mixed results kept); tests/test_completion_claims.py; 6 test files, 81 declared cases (not run). Hosted app not found; Devpost page returned 403. Link: https://devpost.com/software/project-blackbox"
+  }
+]

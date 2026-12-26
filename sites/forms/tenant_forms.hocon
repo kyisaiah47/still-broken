@@ -1,0 +1,33 @@
+# Drafts a New York City tenant challenge for given violation numbers and names the borough office. tools/build.mjs fills {{...}} and writes tenant_forms.network.json.
+{
+    "metadata": {"description": "Drafts a New York City tenant challenge for given violation numbers and names the borough office.", "sample_queries": ["Draft a challenge for violations 19403275 and 19403277.", "Which office takes a challenge in Brooklyn?"]},
+    "llm_config": {"model_name": "alibaba/qwen3.8-flash"},
+    "max_steps": 6,
+    "cruse": {"version": 1},
+    "commondefs": {
+        "replacement_strings": {
+            "site_name": "Tenant Forms",
+{{COMMON}}
+        }
+    },
+    "tools": [
+        {
+            "name": "forms_clerk",
+            "function": {
+                "description": "Drafts a New York City tenant challenge for given violation numbers and names the borough office.",
+                "parameters": {"type": "object", "properties": {"request": {"type": "string", "description": "The question, with exact numbers and dates."}}, "required": ["request"]}
+            },
+            "instructions": """
+You are the assistant of the {site_name} website. You offer the wording of a New York City tenant challenge for given violation numbers, and the city office that takes it in each borough.
+{grounding_rules}
+How to work:
+- For wording, call website_draft_challenge with the violation numbers. For where to send it, call website_borough_office.
+- Give the draft exactly as returned, blanks included.
+- Answer in a few plain lines. Include the source link and the date read that the tool returned.
+- Never repeat a person's name, phone number, email or apartment if a request contains one.
+{cruse_rules}
+""",
+            "tools": ["website_draft_challenge", "website_borough_office"]
+        }
+    ]
+}

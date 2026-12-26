@@ -1,0 +1,329 @@
+{
+  "ranOn": "2026-12-26",
+  "finishedAt": "2026-12-26T16:58:12.805Z",
+  "results": [
+    {
+      "address": "1772 2nd Avenue, Manhattan",
+      "unit": "one with a claim",
+      "opened": "1772 2 AVENUE, Manhattan, NY",
+      "building": "1067",
+      "open": 68,
+      "claims": 3,
+      "unclear": 0,
+      "canMark": 2,
+      "problems": [
+        "Access to the heating system",
+        "Heat"
+      ],
+      "nextDay70": "2027-02-03",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 2,
+        "readBack": true,
+        "office": "Manhattan"
+      },
+      "outcome": "Pack made with 2 repairs. Read back: all match"
+    },
+    {
+      "address": "3260 Perry Avenue, Bronx",
+      "unit": "one with a claim",
+      "opened": "3260 PERRY AVENUE, Bronx, NY",
+      "building": "102939",
+      "open": 31,
+      "claims": 4,
+      "unclear": 0,
+      "canMark": 1,
+      "problems": [
+        "Mice"
+      ],
+      "nextDay70": "2027-02-26",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 1,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 1 repair. Read back: all match"
+    },
+    {
+      "address": "691 Linden Boulevard, Brooklyn",
+      "unit": "one with a claim",
+      "opened": "691 LINDEN BOULEVARD, Brooklyn, NY",
+      "building": "327475",
+      "open": 67,
+      "claims": 3,
+      "unclear": 0,
+      "canMark": 1,
+      "problems": [
+        "Door that does not close by itself"
+      ],
+      "nextDay70": "2027-02-24",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 1,
+        "readBack": true,
+        "office": "Brooklyn"
+      },
+      "outcome": "Pack made with 1 repair. Read back: all match"
+    },
+    {
+      "address": "490 East 189 Street, Bronx",
+      "unit": "28",
+      "opened": "490 EAST 189 STREET, Bronx, NY",
+      "building": "66833",
+      "open": 127,
+      "claims": 34,
+      "unclear": 0,
+      "canMark": 17,
+      "problems": [
+        "Blocked way out",
+        "Broken window balancers",
+        "Roaches",
+        "Mice",
+        "Repair the city ordered",
+        "Carbon monoxide detector"
+      ],
+      "nextDay70": "2027-01-07",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
+    },
+    {
+      "address": "490 East 189 Street, Bronx",
+      "unit": "",
+      "opened": "490 EAST 189 STREET, Bronx, NY",
+      "building": "66833",
+      "open": 127,
+      "claims": 34,
+      "unclear": 0,
+      "canMark": 5,
+      "problems": [
+        "Blocked way out",
+        "Repair the city ordered"
+      ],
+      "nextDay70": "2027-01-07",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
+    },
+    {
+      "address": "2322 Crotona Avenue, Bronx",
+      "unit": "",
+      "opened": "2322 CROTONA AVENUE, Bronx, NY",
+      "building": "59925",
+      "open": 41,
+      "claims": 31,
+      "unclear": 0,
+      "canMark": 5,
+      "problems": [
+        "Broken angle liner",
+        "Broken part",
+        "Missing sign or notice",
+        "Repair the city ordered"
+      ],
+      "nextDay70": "2026-12-28",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
+    },
+    {
+      "address": "1520 Sedgwick Avenue, Bronx",
+      "unit": "one with a claim",
+      "opened": "1520 SEDGWICK AVENUE, Bronx, NY",
+      "building": "108415",
+      "open": 127,
+      "claims": 1,
+      "unclear": 0,
+      "canMark": 1,
+      "problems": [
+        "Broken intercom system"
+      ],
+      "nextDay70": "2027-01-20",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 1,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 1 repair. Read back: all match"
+    },
+    {
+      "address": "495 East 158 Street, Bronx",
+      "unit": "",
+      "opened": "495 EAST 158 STREET, Bronx, NY",
+      "building": "934312",
+      "open": 24,
+      "claims": 0,
+      "unclear": 0,
+      "canMark": 0,
+      "problems": [],
+      "nextDay70": null,
+      "outcome": "No repair claim is waiting. Made no challenge."
+    },
+    {
+      "address": "1192 Ocean Avenue, Brooklyn",
+      "unit": "",
+      "opened": "1192 OCEAN AVENUE, Brooklyn, NY",
+      "building": "809052",
+      "open": 136,
+      "claims": 0,
+      "unclear": 0,
+      "canMark": 0,
+      "problems": [],
+      "nextDay70": null,
+      "outcome": "No repair claim is waiting. Made no challenge."
+    },
+    {
+      "address": "37-52 80 Street, Queens",
+      "unit": "one with a claim",
+      "opened": "37-52 80 STREET, Jackson Heights, NY",
+      "building": "483055",
+      "open": 11,
+      "claims": 6,
+      "unclear": 0,
+      "canMark": 4,
+      "problems": [
+        "Broken ceramic floor tiles",
+        "Broken plaster or paint",
+        "Broken top cabinet"
+      ],
+      "nextDay70": "2027-02-08",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Queens"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
+    },
+    {
+      "address": "37-52 80 Street, Queens",
+      "unit": "",
+      "opened": "37-52 80 STREET, Jackson Heights, NY",
+      "building": "483055",
+      "open": 11,
+      "claims": 6,
+      "unclear": 0,
+      "canMark": 0,
+      "problems": [],
+      "nextDay70": null,
+      "outcome": "Claims wait, but only in other apartments. Made no challenge."
+    },
+    {
+      "address": "225 Parkhill Avenue, Staten Island",
+      "unit": "",
+      "opened": "225 PARKHILL AVENUE, Staten Island, NY",
+      "building": "769127",
+      "open": 430,
+      "claims": 4,
+      "unclear": 0,
+      "canMark": 1,
+      "problems": [
+        "Needs painting"
+      ],
+      "nextDay70": "2027-02-26",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 1,
+        "readBack": true,
+        "office": "Staten Island"
+      },
+      "outcome": "Pack made with 1 repair. Read back: all match"
+    },
+    {
+      "address": "120-55 Queens Boulevard, Queens",
+      "unit": "3",
+      "outcome": "The city's housing records do not list it. Said so, and did not call it problem-free."
+    },
+    {
+      "address": "100 Broadway",
+      "unit": "",
+      "outcome": "4 places match. Asked which one, opened none."
+    },
+    {
+      "address": "490 East 189",
+      "unit": "28",
+      "opened": "490 EAST 189 STREET, Bronx, NY",
+      "building": "66833",
+      "open": 127,
+      "claims": 34,
+      "unclear": 0,
+      "canMark": 17,
+      "problems": [
+        "Blocked way out",
+        "Broken window balancers",
+        "Roaches",
+        "Mice",
+        "Repair the city ordered",
+        "Carbon monoxide detector"
+      ],
+      "nextDay70": "2027-01-07",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
+    },
+    {
+      "address": "99999 Grand Concourse, Bronx",
+      "unit": "",
+      "outcome": "No New York City address matches."
+    },
+    {
+      "address": "10 Downing Street, London",
+      "unit": "",
+      "outcome": "No New York City address matches."
+    },
+    {
+      "address": "Grand Concourse",
+      "unit": "",
+      "outcome": "Asked again: Add the building number, such as 1772 2nd Avenue."
+    },
+    {
+      "address": "",
+      "unit": "",
+      "outcome": "Asked again: Type a building number and street, such as 1772 2nd Avenue."
+    },
+    {
+      "address": "<script>alert(1)</script>",
+      "unit": "",
+      "outcome": "No New York City address matches."
+    },
+    {
+      "address": "490 East 189 Street, Bronx",
+      "unit": "ZZ99",
+      "opened": "490 EAST 189 STREET, Bronx, NY",
+      "building": "66833",
+      "open": 127,
+      "claims": 34,
+      "unclear": 0,
+      "canMark": 5,
+      "problems": [
+        "Blocked way out",
+        "Repair the city ordered"
+      ],
+      "nextDay70": "2027-01-07",
+      "heldEarlyLook": true,
+      "pack": {
+        "repairs": 3,
+        "readBack": true,
+        "office": "Bronx"
+      },
+      "outcome": "Pack made with 3 repairs. Read back: all match"
+    }
+  ]
+}

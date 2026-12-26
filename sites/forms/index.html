@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenant Forms | New York City</title><meta name="description" content="Give the violation numbers. Get text that matches the city’s record, with blanks for what only the tenant knows."><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./partner.css"><script type="module" src="./partner.js"></script></head>
+<body data-site="forms" data-network="tenant_forms"><header class="wrap"><a class="brand" href="./">Tenant Forms</a></header>
+<main class="wrap"><h1>Get the words for a tenant challenge</h1><p class="lede">Give the violation numbers. Get text that matches the city’s record, with blanks for what only the tenant knows.</p><div id="tools"></div>
+<section aria-labelledby="use"><h2 id="use">Use it on your own tenant website</h2>
+<p>This site publishes an agent that other sites can call. It answers from the same code as the forms above. Your visitor sees the question and says yes before it is sent.</p>
+<ol><li>Add this address to your agent’s tools: <code id="network"></code></li><li>Add this site to <code>allowed_peers</code> in your manifest: <code id="origin"></code></li><li>Ask with building or violation numbers. Never send a name, phone number or apartment.</li></ol>
+<p>Files: <a href="./agent-manifest.json">agent manifest</a>, <a href="./tenant_forms.network.json">agent network</a>. First site to use it: <a href="{{APP}}/">Still Broken</a>.</p></section></main>
+<footer class="wrap"><p>General information, not legal advice. Not connected to the City of New York. Nothing you type is kept.</p></footer></body></html>

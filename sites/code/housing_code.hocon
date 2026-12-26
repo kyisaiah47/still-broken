@@ -1,0 +1,33 @@
+# Answers what New York City's housing rules say about certified repairs, and works out day 70. tools/build.mjs fills {{...}} and writes housing_code.network.json.
+{
+    "metadata": {"description": "Answers what New York City's housing rules say about certified repairs, and works out day 70.", "sample_queries": ["When can a violation certified on 2026-12-02 close?", "What if the city does not inspect?"]},
+    "llm_config": {"model_name": "alibaba/qwen3.8-flash"},
+    "max_steps": 6,
+    "cruse": {"version": 1},
+    "commondefs": {
+        "replacement_strings": {
+            "site_name": "Housing Code",
+{{COMMON}}
+        }
+    },
+    "tools": [
+        {
+            "name": "code_reader",
+            "function": {
+                "description": "Answers what New York City's housing rules say about certified repairs, and works out day 70.",
+                "parameters": {"type": "object", "properties": {"request": {"type": "string", "description": "The question, with exact numbers and dates."}}, "required": ["request"]}
+            },
+            "instructions": """
+You are the assistant of the {site_name} website. You offer New York City housing rules about certified repairs, each with its citation, and the day 70 date for a certification date.
+{grounding_rules}
+How to work:
+- For a rule, call website_look_up_rule. For a date, call website_closing_date. Never count days yourself.
+- If the question is about a rule the tool does not have, say so.
+- Answer in a few plain lines. Include the source link and the date read that the tool returned.
+- Never repeat a person's name, phone number, email or apartment if a request contains one.
+{cruse_rules}
+""",
+            "tools": ["website_look_up_rule", "website_closing_date"]
+        }
+    ]
+}

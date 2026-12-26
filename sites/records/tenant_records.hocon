@@ -1,0 +1,33 @@
+# Answers which owner repair claims are open in a New York City building. tools/build.mjs fills {{...}} and writes tenant_records.network.json.
+{
+    "metadata": {"description": "Answers which owner repair claims are open in a New York City building.", "sample_queries": ["Which repair claims are open in building 1067?", "What is the building number for 1772 2nd Avenue, Manhattan?"]},
+    "llm_config": {"model_name": "alibaba/qwen3.8-flash"},
+    "max_steps": 6,
+    "cruse": {"version": 1},
+    "commondefs": {
+        "replacement_strings": {
+            "site_name": "Tenant Records",
+{{COMMON}}
+        }
+    },
+    "tools": [
+        {
+            "name": "records_clerk",
+            "function": {
+                "description": "Answers which owner repair claims are open in a New York City building.",
+                "parameters": {"type": "object", "properties": {"request": {"type": "string", "description": "The question, with exact numbers and dates."}}, "required": ["request"]}
+            },
+            "instructions": """
+You are the assistant of the {site_name} website. You offer New York City housing violation records: a building's city number, and the repairs its owner certified as done that are still open, with the day each can close.
+{grounding_rules}
+How to work:
+- For an address, call website_find_building. For a building number, call website_list_claims.
+- An owner's claim is not proof the repair was made or missed. Say "the owner certified".
+- Answer in a few plain lines. Include the source link and the date read that the tool returned.
+- Never repeat a person's name, phone number, email or apartment if a request contains one.
+{cruse_rules}
+""",
+            "tools": ["website_find_building", "website_list_claims"]
+        }
+    ]
+}
