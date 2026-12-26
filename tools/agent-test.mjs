@@ -104,7 +104,6 @@ for (const chat of CHATS.filter(c => !ONLY || ONLY.includes(c.id))) {
   console.log(`\n=== ${chat.id} (${model}) circled: ${circled.length}\n${calls.map(c => `  ${c.tool} ${JSON.stringify(c.arguments).slice(0, 300)}`).join("\n")}\n${log.map(l => `${l.who}: ${l.text}`).join("\n")}`);
   await context.close();
 }
-await browser.close();
 if (ONLY) {
   const old = JSON.parse(await readFile(new URL("../results/agents.json", import.meta.url), "utf8"));
   if (old.ranOn === DATE) { const fresh = new Map(saved.map(c => [c.id, c])); saved.splice(0, saved.length, ...CHATS.map(c => fresh.get(c.id) ?? old.chats.find(o => o.id === c.id)).filter(Boolean)); }
@@ -112,3 +111,6 @@ if (ONLY) {
 const md = saved.map(c => `## ${c.about}\n\n${c.log.map(l => `**${l.who}:** ${l.text.replace(/\s*\n\s*/g, " ")}`).join("\n\n")}\n\nTools used: ${c.calls.map(x => `\`${x.tool}\``).join(", ") || "none"}. Repairs circled at the end: ${c.circled.length}.${c.events.length ? ` ${c.events.join(" ")}` : ""}`).join("\n\n");
 await writeFile(new URL("../results/agents.md", import.meta.url), `# Chats with the published assistant\n\nRun on ${DATE} at ${SITE} with \`tools/agent-test.mjs\`. The visitor is a script. The AI model was ${saved[0].model}, not the site's default model, because this test has no router key. The page, the agents, the partner sites and the city data are the live ones. In the last chat, the test added an order to one city record on its way to the browser.\n\n${md}\n`);
 await writeFile(new URL("../results/agents.json", import.meta.url), `${JSON.stringify({site: SITE, ranOn: DATE, chats: saved}, null, 2)}\n`);
+// Closing Chrome can hang, so the results are saved first.
+await Promise.race([browser.close(), new Promise(done => setTimeout(done, 5000))]);
+process.exit(0);
