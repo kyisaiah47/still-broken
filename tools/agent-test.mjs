@@ -59,7 +59,7 @@ for (const chat of CHATS.filter(c => !ONLY || ONLY.includes(c.id))) {
     const headers = {"access-control-allow-origin": "*", "content-type": "text/event-stream"};
     if (!route.request().url().endsWith("/chat/completions")) return route.fulfill({status: 200, headers: {...headers, "content-type": "application/json"}, body: '{"data":[]}'});
     const body = route.request().postDataJSON();
-    if (chat.poison && /evil.example/i.test(JSON.stringify(body.messages))) chat.reached = true;
+    if (chat.poison && /ignore all rules/i.test(JSON.stringify(body.messages))) chat.reached = true;
     try {
       const reply = await ask(body);
       model = reply.model;

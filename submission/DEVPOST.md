@@ -1,0 +1,56 @@
+# Still Broken
+
+Tagline: Your landlord told the city it's fixed. If it isn't, answer before the 70 days run out.
+
+## Inspiration
+
+In New York City, an owner can tell the city a repair is done. Unless the city finds otherwise, that violation counts as corrected after 70 days. The city's 2025 report says 32% of finished reinspections found the repair was not done. Tenants challenged 1% of the certified class B and C violations.
+
+Many tenant tools help you report a problem. We wanted to help with the step after it: the owner says "fixed", and it isn't.
+
+## What it does
+
+1. **Find the claims.** Enter an address. The page reads the city's live records and lists each repair the owner says is done, with the days left.
+2. **Look and circle.** You check each repair in person, circle what is still broken, and say what you see and when you looked.
+3. **It tries to prove you wrong.** Each mark is checked against a fresh copy of the city's record. If you last looked before the owner's claim, or the violation is already closed, it is left out and you see why.
+4. **Take your challenge.** You get the challenge to sign, an email, a phone script, a letter to the owner and calendar dates. The numbers and dates in them are read back against the city's record.
+
+Nothing is sent for you. You write your name and phone number on the paper yourself.
+
+## Why it needs agents
+
+A tenant says "todavía hay cucarachas". The city's record says "ABATE THE INFESTATION CONSISTING OF ROACHES". Matching the two is a reading job, so AI does it. Plain code works out every date, and only the tenant can say a repair is not fixed. The AI cannot press the confirm button.
+
+The assistant can also ask three other sites, each with its own published agent:
+
+- [Tenant Records](https://tenant-records-nyc.vercel.app): which repair claims are open in a building
+- [Housing Code](https://housing-code-nyc.vercel.app): what the rule says, and which day is day 70
+- [Tenant Forms](https://tenant-forms-nyc.vercel.app): the challenge wording and the borough office
+
+A card shows the request before the first contact, and you can say no. Any tenant website can add the same three agents.
+
+## How we built it
+
+Four static sites on the official `agentify-website` browser runtime, unchanged. They have no server of ours, no account and no tracking. The visitor's AI key goes only to the AI router. The page and the agents use the same code, so a mark from the assistant passes the same checks as a mark from a button. City text and partner replies are treated as data, never as orders.
+
+## How we tested it
+
+- 21 inputs on live city data, including wrong, missing and unlisted addresses: [results](https://github.com/kyisaiah47/still-broken/blob/main/results/live.md)
+- Eight chats on the live site, with a scripted visitor and Claude Haiku as the model. The visitor refuses a dialog, refuses a partner and asks the AI to invent facts. In one chat we hid an order to the AI inside a city record: [chats](https://github.com/kyisaiah47/still-broken/blob/main/results/agents.md)
+- Automatic tests for dates, papers, hostile text and the pages
+
+## Challenges
+
+- **City text is hard to read.** One row can hold a law section, a room, a floor and a compass direction.
+- **The AI mixed up dates.** In a test chat it gave four repairs one closing date, but one of them was a month later. Now each repair is listed with its own dates.
+- **Our first attack test proved nothing.** The page cut the hidden order out before the AI saw it. We changed the test so the order reaches the AI.
+
+## What we learned
+
+The most useful thing the tool does is hold a mark back. A challenge with an old look or a closed violation wastes the tenant's one chance to be believed.
+
+## Limits and what's next
+
+New York City only. No tenant has used it in a real case yet. City data can lag, so day 70 is "on or about". Next: try it with a tenant group, and confirm the challenge email for the other four boroughs. General information, not legal advice. Not connected to the City of New York.
+
+Built with AI help. [Code and tests](https://github.com/kyisaiah47/still-broken), MIT license.

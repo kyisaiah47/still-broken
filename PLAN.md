@@ -70,7 +70,4 @@ Filing anything for the tenant, legal advice, other cities, accounts.
 | Idea | The missing second half of an inspection record: the tenant's answer |
 
 ## Schedule
-- Dec 26-28: engine, page, four sites, public link, first official check
-- Dec 29-31: 12+ address tests, reviewer who tries to reject it, fixes
-- Jan 1-5: video script, screenshots, Devpost draft
-- Jan 6: ready for recording. Jan 10: submit
+Submit as soon as it is finished and checked. Order: review fixes, comparison with winners, Devpost draft, voice recording by Isaiah, submit.

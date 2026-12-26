@@ -48,7 +48,7 @@ export function readRecord(row, today) {
   const base = {
     id: String(row.violationid), buildingId: String(row.buildingid ?? ""), noticeId: row.novid ? String(row.novid) : null,
     class: /^[ABC]$/.test(row.class ?? "") ? row.class : null, order: String(row.ordernumber ?? ""), topic, unit: unit || null,
-    floor: row.story ? String(row.story) : null, room: roomOf(row), plain: plainOrder(row), cityWords: String(row.novdescription ?? "").replace(/\s+/g, " ").trim(),
+    floor: row.story ? String(row.story) : null, room: roomOf(row), plain: plainOrder(row),
     issuedOn: cityDate(row.novissueddate), fixBy, claimedOn, status, statusOn: cityDate(row.currentstatusdate),
     closesOn: null, daysLeft: null, special: null, canDispute: false,
   };

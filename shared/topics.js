@@ -79,7 +79,9 @@ function partOf(text) {
 
 /** The city's order without the legal reference in front, in sentence case. */
 export function plainOrder(row) {
-  const text = String(row.novdescription ?? "").replace(/\s+/g, " ").trim();
+  // The city links only to nyc.gov, so any other email or link in a record did not come from the city.
+  const text = String(row.novdescription ?? "").replace(/\u001a/g, "’").replace(/\s+/g, " ")
+    .replace(/\S+@\S+\.\S+|(?:https?:\/\/|www\.)\S+/gi, found => /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)*nyc\.gov(?:\/\S*|\.)?$/i.test(found) ? found : "[contact removed]").trim();
   if (!text) return "The city's record has no description.";
   const verb = /\b(PROPERLY|REPAIR|REPLACE|PROVIDE|ABATE|TRACE|PAINT|REMOVE|INSTALL|POST|CLEANSE|REFIT|ADJUST|SECURE|CORRECT|CERTIFY|RESET|SCRAPE|FIRE E|FILE|MAINTAIN|DISCONTINUE|RESTORE)/.exec(text.toUpperCase());
   const body = (verb && verb.index < 220 ? text.slice(verb.index) : text)

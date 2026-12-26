@@ -1,6 +1,7 @@
 // Tests of the built sites: the page's own checks, the agents' limits, and hostile city text.
 import test, {after} from "node:test";
 import assert from "node:assert/strict";
+import {plainOrder} from "../shared/topics.js";
 import {execFileSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
@@ -89,4 +90,11 @@ test("partner sites share reads only, and this site shares nothing", async () =>
     assert.equal(shared.length, 2);
     for (const action of shared) { assert.equal(action.effect, "read"); assert.equal(action.availability, "bridge"); }
   }
+});
+
+test("city text keeps nyc.gov links and drops every other contact", () => {
+  const plain = novdescription => plainOrder({novdescription});
+  assert.match(plain("POST A PROPER NOTICE. PLEASE VISIT: HTTPS://WWW.NYC.GOV/SITE/HPD/SIGNAGE.PAGE"), /https:\/\/www\.nyc\.gov\/site/);
+  assert.match(plain("POST THE BUILDING\u001aS NOTICE. FOUND AT WWW.NYC.GOV/HPD."), /building’s notice.*www\.nyc\.gov\/hpd/);
+  for (const bad of ["HELP@EVIL.EXAMPLE", "HTTPS://NYC.GOV.EVIL.EXAMPLE/X", "WWW.EVIL.EXAMPLE/NYC.GOV", "HTTPS://A@EVIL.EXAMPLE", "HTTPS://WWW.NYC.GOV@EVIL.EXAMPLE/"]) assert.doesNotMatch(plain(`REPAIR THE DOOR. WRITE TO ${bad} NOW`), /evil/i, bad);
 });
