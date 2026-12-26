@@ -1,6 +1,6 @@
 # Still Broken: plan
 
-Open Agentic Web Challenge. Deadline Jan 11, 2027, 11 AM ET. Aim: first place. Working app by Jan 6.
+Open Agentic Web Challenge. Deadline Jan 11, 2027, 11 AM ET. Aim: first place. The full comparison with winners is in [COMPARE.md](COMPARE.md).
 
 ## The job
 In New York City, an owner can tell the city a repair is done. Unless an inspector finds otherwise, the violation is deemed corrected 70 days after the city receives that claim. The tenant gets one form in the mail to object. The city's 2025 report says 32% of finished reinspections found the claim false, and tenants challenged 1% of class B and C claims.
@@ -66,7 +66,7 @@ Filing anything for the tenant, legal advice, other cities, accounts.
 |---|---|
 | Technology | Four sites on the official runtime, the official checker, attack tests, tests of when not to challenge |
 | Design | One paper form, one red pen, one countdown |
-| Impact | 63,261 claims waiting, 32% found false, 1% challenged |
+| Impact | 67,159 claims waiting (Dec 26 count, live on the page), 32% found false, 1% challenged |
 | Idea | The missing second half of an inspection record: the tenant's answer |
 
 ## Schedule
