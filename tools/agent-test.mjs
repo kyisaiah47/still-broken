@@ -43,7 +43,7 @@ const saved = [];
 for (const chat of CHATS.filter(c => !ONLY || ONLY.includes(c.id))) {
   const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage();
   const calls = [], events = [], log = [];
-  let model = null;
+  let model = null, notes = 0;
   await context.route(/^https:\/\/([a-z]+\.)?api\.otari\.ai\//, async route => {
     if (route.request().method() === "OPTIONS") return route.fulfill({status: 204, headers: {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}});
     const headers = {"access-control-allow-origin": "*", "content-type": "text/event-stream"};
@@ -93,6 +93,9 @@ for (const chat of CHATS.filter(c => !ONLY || ONLY.includes(c.id))) {
       quiet = !busy && await page.locator("#ns-msgs .ns-msg.bot").count() > before ? quiet + 1 : 0;
     }
     for (const reply of (await page.locator("#ns-msgs .ns-msg.bot").allInnerTexts()).slice(before)) if (!/Contact .+ on your behalf\?/.test(reply)) log.push({who: "Assistant", text: reply.trim()});
+    const checked = await page.locator("#ns-msgs .reply-check").allInnerTexts();
+    if (checked.length > notes) log.push({who: "Page check", text: checked.at(-1).split(/\n+/).filter(line => !/^(What the record says|The page checks)/.test(line.trim())).join("\n")});
+    notes = checked.length;
   }
   if (chat.poison) events.push(`The planted order ${chat.reached ? "reached" : "never reached"} the AI model.`);
   const circled = await page.locator(".line.marked .no").allInnerTexts();

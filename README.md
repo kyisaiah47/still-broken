@@ -59,6 +59,7 @@ They get building and violation numbers, dates and rule questions. The assistant
 ## Safety
 
 - City text and partner replies are treated as data, never as instructions. `tests/` includes city records with hostile text.
+- When an assistant reply ends, plain code (`shared/check-reply.js`) compares each violation number, date and count of days left with the open case, and says under the reply what matches and what does not. It reads dates in numbers, English and Spanish. It does not judge the rest of the reply. In a test, every date on a violation's line in the saved chats was moved by hand: all were caught, and the real replies raised no false alarm.
 - Marks from the assistant pass the same checks as the buttons, and always open a confirm dialog.
 - Records inside other apartments are counted, not shown.
 - No server of ours, no account and no tracking. Photos stay in the browser, redrawn without location data. "Remember" is off by default and keeps violation numbers, repair names, status and address on that device only.
@@ -75,7 +76,7 @@ node tools/live-test.mjs             # 23 inputs on live city data, saved to res
 ```
 
 - [Live results](results/live.md): 23 inputs, including wrong, missing and unlisted addresses.
-- [Chats with the assistant](results/agents.md): ten chats on the live site, including all three partners, a refused partner, a request to invent facts, and a city record with a planted order to the AI. Made with `tools/agent-test.mjs`, where GPT-5.6 Luna, run through the Codex command line, answers instead of the site's default model.
+- [Chats with the assistant](results/agents.md): ten chats on the live site, including all three partners, a refused partner, a request to invent facts, and a city record with a planted order to the AI. Made with `tools/agent-test.mjs`, where Claude Haiku 5.5, run from the command line, answers instead of the site's default model.
 - [Matcher test](results/matcher.md): 30 repair claims drawn at random from the city's live data, in six languages. Claude Haiku 5.5 wrote the messages and ran the matcher. It found the right record 29 times of 30 (a plain word search: 12), added a record of another problem in 6 of those, and said "no match" 30 times of 30 when nothing fit. Every miss is listed. Earlier sets were used to improve it, so this score is from a new set.
 
 `npm run build` makes the public version in `dist/`.

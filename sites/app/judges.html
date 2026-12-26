@@ -18,7 +18,7 @@
 </header>
 <main class="wrap">
   <h1>Check our work</h1>
-  <p class="lede">Checks 1 to 3 run in your browser when you open this page, on today’s city records. No key, no account, no server of ours. Check 4 shows a saved test.</p>
+  <p class="lede">Checks 1 to 4 run in your browser when you open this page, on today’s city records. No key, no account, no server of ours. Check 5 shows a saved test.</p>
 
   <section id="one" aria-labelledby="one-title">
     <h2 id="one-title">1. Is the problem real?</h2>
@@ -41,13 +41,19 @@
   </section>
 
   <section aria-labelledby="four-title">
-    <h2 id="four-title">4. Does the AI pick the right repair?</h2>
-    <div id="matcher"><p>Loading the test results…</p></div>
+    <h2 id="four-title">4. What if the AI gets a date wrong?</h2>
+    <p>An AI model can mix up dates. So when a reply ends, plain code compares each violation number, date and count of days left with the city’s record, and says under the reply what does not match. These replies are written for this check. No AI runs here.</p>
+    <ul id="replies" class="tricks"></ul>
   </section>
 
   <section aria-labelledby="five-title">
-    <h2 id="five-title">5. The agents and the three other sites</h2>
-    <p>The assistant has a caseworker, a matcher and a reader. When it needs an outside answer it asks another website’s own agent, and only after you allow that request on a card. Each site below works alone, and any tenant website can use it.</p>
+    <h2 id="five-title">5. Does the AI pick the right repair?</h2>
+    <div id="matcher"><p>Loading the test results…</p></div>
+  </section>
+
+  <section aria-labelledby="six-title">
+    <h2 id="six-title">6. The agents and the three other sites</h2>
+    <p>The assistant has a caseworker and a matcher. When it needs an outside answer it asks another website’s own agent, and only after you allow that request on a card. Each site below works alone, and any tenant website can use it.</p>
     <ul class="links">
       <li><a href="{{RECORDS}}/">Tenant Records</a> reads repair claims and how an owner’s earlier claims turned out.</li>
       <li><a href="{{CODE}}/">Housing Code</a> explains the rule and counts day 70.</li>
@@ -56,10 +62,11 @@
     <p>With your own key you can talk to it on <a href="./#assistant">the main page</a>. Without one, <a href="./#recorded">read real chats</a>, including one where a city record holds a hidden order to the AI.</p>
   </section>
 
-  <section aria-labelledby="six-title">
-    <h2 id="six-title">What it cannot do</h2>
+  <section aria-labelledby="limits-title">
+    <h2 id="limits-title">What it cannot do</h2>
     <ul>
       <li>It cannot see your home. If you circle something that is fixed, only your own look can catch that.</li>
+      <li>The check on AI replies reads numbers, dates and days left. It cannot tell if the rest of a sentence is true.</li>
       <li>It does not send anything, and it cannot make the city inspect.</li>
       <li>Day 70 is “on or about”. City records can be late or wrong.</li>
       <li>Only the Bronx form prints a challenge email address we could confirm. For the other boroughs, use the address on your notice or call.</li>

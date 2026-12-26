@@ -99,24 +99,29 @@ test("city text keeps nyc.gov links and drops every other contact", () => {
   for (const bad of ["HELP@EVIL.EXAMPLE", "HTTPS://NYC.GOV.EVIL.EXAMPLE/X", "WWW.EVIL.EXAMPLE/NYC.GOV", "HTTPS://A@EVIL.EXAMPLE", "HTTPS://WWW.NYC.GOV@EVIL.EXAMPLE/"]) assert.doesNotMatch(plain(`REPAIR THE DOOR. WRITE TO ${bad} NOW`), /evil/i, bad);
 });
 test("the judge page: bad marks and damaged papers are refused, and the good ones pass", async () => {
-  const {trials, damage} = await load("app/judges.js");
+  const {trials, damage, replies} = await load("app/judges.js");
   const saved = json("app/example.json"), today = saved.readAt.slice(0, 10);
   const {list} = trials(saved.building, today);
   assert.ok(list.length >= 7);
   assert.deepEqual(list.filter(item => item.passed).map(item => item.wantPass), [true]);
   const papers = damage(saved.building, list[0].ready, today);
   assert.deepEqual(papers.map(item => item.passed), [true, false, false, false]);
+  assert.deepEqual(replies(saved.building, list[0].ready[0].record, today).map(item => item.passed), [true, false, false, false, false]);
   assert.equal(trials({...saved.building, open: [], closed: []}, today), null);
 });
 
 test("Spanish: every problem has a translation, and the papers do not change", async () => {
-  const {TOPICS} = await load("app/lib/topics.js"), {say, setSpanish, keepEnglish, missing} = await load("app/spanish.js");
+  const {replyNote} = await load("app/lib/check-reply.js"), {TOPICS} = await load("app/lib/topics.js"), {say, setSpanish, keepEnglish, missing} = await load("app/spanish.js");
   const english = JSON.stringify(await page.makePack());
   setSpanish(true); missing.clear();
   for (const topic of Object.values(TOPICS)) for (const text of [topic.name, topic.look, topic.shoot, ...topic.see ?? []]) if (text) say(text);
   assert.deepEqual([...missing], []);
   assert.equal(say("The first can close about Thu, January 7, 2027, 12 days from now."), "La primera puede cerrarse hacia el jueves 7 de enero de 2027, en 12 días.");
   assert.equal(say("Apt 28, 4th room · class C"), "Apto. 28, cuarto n.º 4 · clase C");
+  for (const part of [{numbers: 2, dates: 3}, {numbers: 1, dates: 1}, {numbers: 1}, {numbers: 3, dates: 1, other: 2}, {numbers: 1, dates: 2, other: 1}, {problems: [{kind: "number", id: "1"}, {kind: "days", id: "1", said: 3, want: 1}, {kind: "date", id: "1", said: "May 1", want: "2026-05-02", day70: true}, {kind: "date", id: "1", said: "May 1", want: "2026-05-02"}, {}]}]) {
+    const {title, lines} = replyNote({numbers: 0, dates: 0, days: 0, other: 0, problems: [], ...part});
+    for (const text of [title, ...lines]) assert.notEqual(say(text), text);
+  }
   assert.equal(say("What the tenant typed stays"), "What the tenant typed stays");
   assert.equal(keepEnglish(() => say("Not fixed")), "Not fixed");
   const clean = text => text.replace(/"readAt":"[^"]*"|DTSTAMP:\w+/g, "");

@@ -1,11 +1,10 @@
 // Asks one AI model from the command line. Used by agent-test.mjs and matcher-test.mjs.
 //   MODEL   the exact model name. It goes into the saved results, so there is no short name like "haiku".
-//   RUNNER  a command that takes the options of `claude -p`. For the saved results it was a
-//           wrapper around the Codex command line, which is why they name an OpenAI model.
+//   RUNNER  a command that takes the options of `claude -p`, if it is not `claude` itself.
 import {spawn} from "node:child_process";
 import {tmpdir} from "node:os";
 export const MODEL = process.env.MODEL ?? "";
-if (!/\d/.test(MODEL)) throw new Error("Set MODEL to the exact model name, such as MODEL=gpt-5.6-luna.");
+if (!/\d/.test(MODEL)) throw new Error("Set MODEL to the exact model name, such as MODEL=claude-haiku-5-5.");
 export function ask(system, prompt, model = MODEL) {
   return new Promise((resolve, reject) => {
     const run = spawn(process.env.RUNNER ?? "claude", ["-p", "--model", model, "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--output-format", "json", "--system-prompt", system], {cwd: tmpdir()});

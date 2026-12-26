@@ -1,6 +1,7 @@
 // The page. Buttons and the assistant's actions both go through `page`.
 import {findAddresses, readBuilding, readOwner, readViolations, shift} from "./lib/city-records.js";
 import {closedByAge, countWaiting} from "./lib/city-count.js";
+import {checkReply, replyNote} from "./lib/check-reply.js";
 import {cliff} from "./cliff.js";
 import {CHECKED, CITY_PHONE, OFFICES, RULES, SOURCES, sourceOf} from "./lib/facts.js";
 import {WINDOW_DAYS, checkMarks, cityDate, cleanUnit, longDate, readCase, readRecord, shortDate, todayInNewYork} from "./lib/rules.js";
@@ -137,9 +138,24 @@ async function makePack() {
   return {ok: true};
 }
 
-export const page = {getState, openBuilding, checkProposal, markRepairs, makePack, state};
+export const page = {getState, openBuilding, checkProposal, markRepairs, makePack, replyCheck, state};
+
+/** Compare a finished AI reply with the open case. Null when it names no violation, or no building is open. */
+function replyCheck(text, said = "") {
+  if (!state.list) return null;
+  const {records} = state.list, result = checkReply(text, {records, buildingId: state.building.buildingId, marks: [...state.marks.values()], today: todayInNewYork(), said});
+  const note = replyNote(result);
+  return note && {...note, records: result.ids.map(id => records.find(record => record.id === id))};
+}
 
 // ---------- Everything below draws the page ----------
+
+/** The note under an AI reply: what matched or did not, and the record's own dates. */
+export function drawReplyCheck({ok, title, lines, records}) {
+  return h("div", {className: `reply-check${ok ? "" : " bad"}`, role: ok ? undefined : "alert"}, h("p", {}, h("strong", {}, title)), lines.map(text => h("p", {}, text)),
+    records.length > 0 && h("details", {}, h("summary", {}, "What the record says"), h("ul", {}, records.map(record => h("li", {}, record.place === "other" ? h("b", {}, record.id) : h("a", {href: `#v-${record.id}`}, record.id), ", ", h("span", {}, record.topic.name), ". ", h("span", {}, record.claimedOn ? `Owner certified it ${shortDate(record.claimedOn)}` : "The owner has not claimed a repair"), ". ", record.closesOn && record.canDispute && h("span", {}, `Can close about ${shortDate(record.closesOn)}`), record.closesOn && record.canDispute && ".")))),
+    h("p", {className: "small"}, "The page checks violation numbers, dates and days left. It does not check the rest of the reply."));
+}
 
 function rail(record) {
   if (record.daysLeft === null || record.daysLeft === undefined) return h("p", {className: "days"}, "No 70-day limit");

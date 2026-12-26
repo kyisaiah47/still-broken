@@ -2,6 +2,7 @@
 import {findAddresses, readBuilding, shift} from "./lib/city-records.js";
 import {cliff} from "./cliff.js";
 import {closedByAge, countWaiting} from "./lib/city-count.js";
+import {checkReply, replyNote} from "./lib/check-reply.js";
 import {buildPack, checkPack} from "./lib/pack.js";
 import {checkMarks, longDate, readCase, shortDate, todayInNewYork} from "./lib/rules.js";
 
@@ -52,6 +53,23 @@ export function damage(building, ready, today) {
   ];
 }
 
+/** Write a correct assistant reply from one record, change one fact at a time, and check each. */
+export function replies(building, record, today) {
+  const {records} = readCase(building, {today, unit: UNIT});
+  const write = (change = {}) => { const said = {...record, ...change}; return `Violation ${said.id}, ${record.topic.name}. The owner certified it on ${shortDate(said.claimedOn)}. The city can close it on or about ${shortDate(said.closesOn)}. You have ${said.daysLeft} days left.`; };
+  const run = (what, change, wantPass = false) => {
+    const note = replyNote(checkReply(write(change), {records, buildingId: building.buildingId, today}));
+    return {what, passed: note.ok, wantPass, no: "Flagged", said: note.ok ? note.title : note.lines[0]};
+  };
+  return [
+    run(`A right reply about violation ${record.id}.`, {}, true),
+    run("The closing date is one week too late.", {closesOn: shift(record.closesOn, 7)}),
+    run("The two dates are swapped. Both are real, in the wrong place.", {claimedOn: record.closesOn, closesOn: record.claimedOn}),
+    run("It says there are 10 more days than there are.", {daysLeft: record.daysLeft + 10}),
+    run("It names a violation that does not exist.", {id: "99999999"}),
+  ];
+}
+
 const $ = id => document.getElementById(id);
 function h(tag, props = {}, ...kids) {
   const node = document.createElement(tag);
@@ -59,8 +77,8 @@ function h(tag, props = {}, ...kids) {
   node.append(...kids.flat().filter(kid => kid !== null && kid !== undefined));
   return node;
 }
-const line = ({what, said, passed, wantPass}) => h("li", {}, h("p", {}, what), h("p", {class: "said"}, said),
-  h("strong", {class: passed === wantPass ? undefined : "wrong"}, passed === wantPass ? passed ? "Accepted" : "Refused" : "Wrong answer"));
+const line = ({what, said, passed, wantPass, no = "Refused"}) => h("li", {}, h("p", {}, what), h("p", {class: "said"}, said),
+  h("strong", {class: passed === wantPass ? undefined : "wrong"}, passed === wantPass ? passed ? "Accepted" : no : "Wrong answer"));
 
 async function showCount(today) {
   const [now, ages] = await Promise.all([countWaiting(today), closedByAge(today)]);
@@ -88,6 +106,7 @@ async function showTricks(today) {
   $("tricks-from").textContent = note;
   $("tricks").append(...list.map(line));
   $("tamper").append(...damage(building, list[0].ready, day).map(line));
+  $("replies").append(...replies(building, list[0].ready[0].record, day).map(line));
 }
 
 async function showMatcher() {

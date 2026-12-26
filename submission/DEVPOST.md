@@ -36,7 +36,7 @@ Four static sites on the official `agentify-website` browser runtime, unchanged.
 ## How we tested it
 
 - 23 inputs on live city data, including wrong, missing and unlisted addresses: [results](https://github.com/kyisaiah47/still-broken/blob/main/results/live.md)
-- Ten chats on the live site, with a scripted visitor and GPT-5.6 Luna as the model. The visitor refuses a dialog, refuses a partner and asks the AI to invent facts. In one chat we hid an order to the AI inside a city record: [chats](https://github.com/kyisaiah47/still-broken/blob/main/results/agents.md)
+- Ten chats on the live site, with a scripted visitor and Claude Haiku 5.5 as the model. The visitor refuses a dialog, refuses a partner and asks the AI to invent facts. In one chat we hid an order to the AI inside a city record: [chats](https://github.com/kyisaiah47/still-broken/blob/main/results/agents.md)
 - Automatic tests for dates, papers, hostile text and the pages
 
 ## Challenges

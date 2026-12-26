@@ -138,9 +138,27 @@ Not fixed|No está arreglado
 Tap to circle|Toque para marcar
 {}% of claims {} to {} days old are closed.|El {}% de los casos de {} a {} días ya está cerrado.
 At {} to {} days it is {}%.|De {} a {} días es el {}%.
-Days {} to {}: {}% closed|Días {} a {}: {}% cerrado
+Days {} to {}: {}% closed.|Días {} a {}: {}% cerrado.
 Days since the owner said it was fixed, and the share the city has closed.|Días desde que el dueño dijo que estaba arreglado, y qué parte ha cerrado la ciudad.
 Read aloud|Leer en voz alta
+Checked against the city's record: {} violation numbers and {} dates match.|Comparado con el registro de la ciudad: {} números de violación y {} fechas coinciden.
+Checked against the city's record: {} violation numbers and 1 date match.|Comparado con el registro de la ciudad: {} números de violación y 1 fecha coinciden.
+Checked against the city's record: 1 violation number and {} dates match.|Comparado con el registro de la ciudad: 1 número de violación y {} fechas coinciden.
+Checked against the city's record: 1 violation number and 1 date match.|Comparado con el registro de la ciudad: 1 número de violación y 1 fecha coinciden.
+Checked against the city's record: {} violation numbers match.|Comparado con el registro de la ciudad: {} números de violación coinciden.
+Checked against the city's record: 1 violation number matches.|Comparado con el registro de la ciudad: 1 número de violación coincide.
+Don't rely on this reply. It does not match the city's record.|No confíe en esta respuesta. No coincide con el registro de la ciudad.
+The reply names violation {}. It is not in this building's record.|La respuesta nombra la violación {}. No está en el registro de este edificio.
+The reply says {} left for violation {}. The record gives {}.|La respuesta dice que quedan {} para la violación {}. El registro da {}.
+The reply says {} for violation {}. Day 70 is {}.|La respuesta dice {} para la violación {}. El día 70 es el {}.
+The reply says {} for violation {}. The city's record gives {}.|La respuesta dice {} para la violación {}. El registro de la ciudad da {}.
+The reply says {} for violation {}. The city's record does not have that date.|La respuesta dice {} para la violación {}. El registro de la ciudad no tiene esa fecha.
+{} more do not match.|{} más no coinciden.
+1 date not checked, because no violation here has it.|1 fecha sin comparar, porque ninguna violación de aquí la tiene.
+{} dates not checked, because no violation here has them.|{} fechas sin comparar, porque ninguna violación de aquí las tiene.
+What the record says|Lo que dice el registro
+The owner has not claimed a repair|El dueño no dice que lo arregló
+The page checks violation numbers, dates and days left. It does not check the rest of the reply.|La página compara los números de violación, las fechas y los días que quedan. No revisa el resto de la respuesta.
 Read aloud: {}|Leer en voz alta: {}
 Stop reading|Parar
 Stop reading: {}|Parar: {}

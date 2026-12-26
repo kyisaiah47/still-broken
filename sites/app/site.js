@@ -2,7 +2,7 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
-import { page } from "./app.js";
+import { drawReplyCheck, page } from "./app.js";
 import { say } from "./spanish.js";
 
 /**
@@ -48,6 +48,7 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      AssistantMount.watchReplies();
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
@@ -101,6 +102,40 @@ export class AssistantMount {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) {
       first.textContent = say(AssistantMount.GREETING);
+    }
+  }
+
+  /**
+   * Check each finished reply against the city's record with plain code, and say under the
+   * reply what matched. The runtime marks its input bar while a turn runs, so the check
+   * waits for the end of the turn and never reads half a reply.
+   */
+  static watchReplies() {
+    const bar = document.querySelector("#agent-app .ns-inputbar");
+    if (!bar) {
+      return;
+    }
+    new MutationObserver((changes) => {
+      // A short turn can start and end before this runs, so look at the old values.
+      if (bar.dataset.turnActive !== "true" && changes.some((change) => change.oldValue === "true")) {
+        AssistantMount.checkLastReply();
+      }
+    }).observe(bar, {attributes: true, attributeOldValue: true, attributeFilter: ["data-turn-active"]});
+  }
+
+  /**
+   * Read everything shown since the visitor's last message, and add the check under it.
+   */
+  static checkLastReply() {
+    const box = document.querySelector("#ns-msgs");
+    const messages = [...box.children];
+    const last = messages.findLastIndex((item) => item.matches(".ns-msg.user"));
+    const shown = messages.slice(last + 1).filter((item) => !item.matches(".ns-consent, .ns-linker, .ns-turn-status, .reply-check"));
+    const said = messages.filter((item) => item.matches(".ns-msg.user")).map((item) => item.innerText).join("\n");
+    const check = page.replyCheck(shown.map((item) => item.innerText).join("\n\n"), said);
+    if (check) {
+      box.append(drawReplyCheck(check));
+      requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
     }
   }
 
