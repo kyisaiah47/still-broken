@@ -69,11 +69,14 @@ Needs Node 20 or later and no packages.
 
 ```sh
 npm run build:local && npm start     # app on http://127.0.0.1:8080, helpers on localhost:8081 to 8083
-npm test                             # rules, papers, helper sites
-node tools/live-test.mjs             # 20 inputs on live city data, saved to results/
+npm test                             # rules, papers, page and helper site checks
+node tools/live-test.mjs             # 21 inputs on live city data, saved to results/
 ```
 
-[Live results](results/live.md). `npm run build` makes the public version in `dist/`.
+- [Live results](results/live.md): 21 inputs, including wrong, missing and unlisted addresses.
+- [Chats with the assistant](results/agents.md): eight chats on the live site, including a refused partner, a request to invent facts, and a city record with a planted order to the AI. Made with `tools/agent-test.mjs`, where Claude Haiku answers instead of the site's default model.
+
+`npm run build` makes the public version in `dist/`.
 
 ## Files
 
