@@ -73,7 +73,7 @@ test("requests to the city hold no apartment and nothing the tenant wrote", () =
 });
 test("each network has one front agent, HTTPS partners and only its own actions", () => {
   const app = json("app/agent-manifest.json");
-  assert.deepEqual(app.allowed_peers, ["https://tenant-records-nyc.vercel.app", "https://housing-code-nyc.vercel.app", "https://tenant-forms-nyc.vercel.app"]);
+  assert.deepEqual(app.allowed_peers, ["https://tenant-records.kyisaiah47.dev", "https://housing-code.kyisaiah47.dev", "https://tenant-forms.kyisaiah47.dev"]);
   for (const [folder, network] of [["app", "still_broken"], ["records", "tenant_records"], ["code", "housing_code"], ["forms", "tenant_forms"]]) {
     const manifest = json(`${folder}/agent-manifest.json`), tools = json(`${folder}/${network}.network.json`).tools;
     assert.ok(tools.some(tool => tool.name === manifest.networks[0].front_man));

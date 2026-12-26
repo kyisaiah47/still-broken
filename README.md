@@ -2,9 +2,9 @@
 
 **When a New York City landlord tells the city "I fixed it" and it is still broken, this helps the tenant say so before the 70 days run out.**
 
-- Live site: https://still-broken-nyc.vercel.app (try 490 East 189 St, Bronx: no account or key needed)
-- **For judges:** https://still-broken-nyc.vercel.app/judges.html runs our checks live in your browser
-- The three helper sites: [Tenant Records](https://tenant-records-nyc.vercel.app), [Housing Code](https://housing-code-nyc.vercel.app), [Tenant Forms](https://tenant-forms-nyc.vercel.app)
+- Live site: https://kyisaiah47.dev/hackathons/still-broken/ (try 490 East 189 St, Bronx: no account or key needed)
+- **For judges:** https://kyisaiah47.dev/hackathons/still-broken/judges.html runs our checks live in your browser
+- The three helper sites: [Tenant Records](https://tenant-records.kyisaiah47.dev), [Housing Code](https://housing-code.kyisaiah47.dev), [Tenant Forms](https://tenant-forms.kyisaiah47.dev)
 
 ## The problem
 
@@ -48,9 +48,9 @@ The assistant can ask three partner sites. Before the first contact, a card name
 
 | Site | Network URL | Reads it shares |
 |---|---|---|
-| Tenant Records | `https://tenant-records-nyc.vercel.app/tenant_records` | `find_building`, `list_claims`, `check_track_record` |
-| Housing Code | `https://housing-code-nyc.vercel.app/housing_code` | `look_up_rule`, `closing_date` |
-| Tenant Forms | `https://tenant-forms-nyc.vercel.app/tenant_forms` | `borough_office`, `draft_challenge` |
+| Tenant Records | `https://tenant-records.kyisaiah47.dev/tenant_records` | `find_building`, `list_claims`, `check_track_record` |
+| Housing Code | `https://housing-code.kyisaiah47.dev/housing_code` | `look_up_rule`, `closing_date` |
+| Tenant Forms | `https://tenant-forms.kyisaiah47.dev/tenant_forms` | `borough_office`, `draft_challenge` |
 
 They get building and violation numbers, dates and rule questions. The assistant is told never to send a name, phone number, apartment or what the tenant said about their home. The runtime does not filter the request, so the card is there to check it. If a partner does not answer, the page still does the whole job.
 

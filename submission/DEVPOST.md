@@ -27,9 +27,9 @@ When the AI answers, plain code reads the answer. It compares each violation num
 
 The assistant can also ask three other sites, each with its own published agent:
 
-- [Tenant Records](https://tenant-records-nyc.vercel.app): which repair claims are open in a building, and how the owner's earlier claims turned out
-- [Housing Code](https://housing-code-nyc.vercel.app): what the rule says, and which day is day 70
-- [Tenant Forms](https://tenant-forms-nyc.vercel.app): the challenge wording and the borough office
+- [Tenant Records](https://tenant-records.kyisaiah47.dev): which repair claims are open in a building, and how the owner's earlier claims turned out
+- [Housing Code](https://housing-code.kyisaiah47.dev): what the rule says, and which day is day 70
+- [Tenant Forms](https://tenant-forms.kyisaiah47.dev): the challenge wording and the borough office
 
 A card shows the request before the first contact, and you can say no. Any tenant website can add the same three agents. Each helper site also works by itself, for a person, with no AI.
 
@@ -39,7 +39,7 @@ Four static sites on the official `agentify-website` browser runtime, unchanged.
 
 ## How we tested it
 
-Start with the [judge page](https://still-broken-nyc.vercel.app/judges.html). It runs its checks in your browser, on live records, with no key.
+Start with the [judge page](https://kyisaiah47.dev/hackathons/still-broken/judges.html). It runs its checks in your browser, on live records, with no key.
 
 - 23 inputs on live city data, including wrong, missing and unlisted addresses: [results](https://github.com/kyisaiah47/still-broken/blob/main/results/live.md)
 - Ten chats on the live site, with a scripted visitor and Claude Haiku 5.5 as the model. The visitor refuses a dialog, refuses a partner and asks the AI to invent facts. In one chat we hid an order to the AI inside a city record: [chats](https://github.com/kyisaiah47/still-broken/blob/main/results/agents.md)

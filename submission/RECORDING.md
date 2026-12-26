@@ -4,7 +4,7 @@ The video must be public on YouTube, under 2 minutes, show the site working in a
 
 ## Set up (about 5 minutes)
 
-1. Open https://still-broken-nyc.vercel.app in a clean browser window. Hide bookmarks and other tabs.
+1. Open https://kyisaiah47.dev/hackathons/still-broken/ in a clean browser window. Hide bookmarks and other tabs.
 2. Go to **Ask the assistant**, open **AI model settings** and click **Connect with OpenRouter**. It uses a free model with a daily limit. Don't buy credits.
 3. Send one test message. When it answers, reload the page. If it doesn't, record anyway and scroll to **No key? Read what it did in real chats** for that part. Say that it is a recording.
 4. On a Mac, press **Shift-Command-5**, choose **Record Selected Portion**, frame only the page, and pick your microphone under **Options**. Keep any key out of the picture.

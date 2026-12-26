@@ -12,7 +12,7 @@ const dist = process.argv.find(arg => arg.startsWith("--out="))?.slice(6) ?? at(
 const local = process.argv.includes("--local");
 const HOSTS = local
   ? {APP: "http://127.0.0.1:8080", RECORDS: "http://localhost:8081", CODE: "http://localhost:8082", FORMS: "http://localhost:8083"}
-  : {APP: "https://still-broken-nyc.vercel.app", RECORDS: "https://tenant-records-nyc.vercel.app", CODE: "https://housing-code-nyc.vercel.app", FORMS: "https://tenant-forms-nyc.vercel.app"};
+  : {APP: "https://kyisaiah47.dev/hackathons/still-broken", RECORDS: "https://tenant-records.kyisaiah47.dev", CODE: "https://housing-code.kyisaiah47.dev", FORMS: "https://tenant-forms.kyisaiah47.dev"};
 const ROUTER = "https://api.otari.ai/api/v1";
 const partners = [HOSTS.RECORDS, HOSTS.CODE, HOSTS.FORMS];
 const SITES = {
@@ -64,15 +64,13 @@ for (const [name, site] of Object.entries(SITES)) {
     await mkdir(path.join(out, "bridge"), {recursive: true});
     await writeFile(path.join(out, "bridge/bridge-actions.js"), actions("../", true));
   }
-  const open = source => ({source, headers: [{key: "Access-Control-Allow-Origin", value: "*"}]});
-  await writeFile(path.join(out, "vercel.json"), json({
-    $schema: "https://openapi.vercel.sh/vercel.json", framework: null,
-    headers: [
-      open(`/(agent-manifest.json|${site.network}.network.json|links.json|agent-mcp.json)`), open("/.well-known/(.*)"), open("/bridge/agent-manifest.json"),
-      {source: "/(.*)", headers: [{key: "X-Content-Type-Options", value: "nosniff"}, {key: "Referrer-Policy", value: "strict-origin-when-cross-origin"}]},
-      {source: "/runtime/sandbox-worker.js", headers: [{key: "Content-Security-Policy", value: "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"}]},
-    ],
-  }));
+  // Response headers, in the format Cloudflare reads from a _headers file. deploy.sh adds the path the site lives under.
+  const open = "  Access-Control-Allow-Origin: *";
+  await writeFile(path.join(out, "_headers"), [
+    "/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin",
+    ...["agent-manifest.json", `${site.network}.network.json`, "links.json", "agent-mcp.json", ".well-known/*", "bridge/agent-manifest.json"].flatMap(file => [`/${file}`, open]),
+    "/runtime/sandbox-worker.js", "  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'", "",
+  ].join("\n"));
   const builder = at("vendor/agentify-website/scripts/build_network.mjs");
   for (const extra of [[], ["--check"]]) execFileSync(process.execPath, [builder, hocon, "--manifest", path.join(out, "agent-manifest.json"), ...extra], {stdio: ["ignore", extra.length ? "ignore" : "inherit", "inherit"]});
 }

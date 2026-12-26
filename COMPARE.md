@@ -47,9 +47,9 @@ Nine more winners were read in code only: [`research/implementation-study.md`](r
 
 | Site | Alone, for a stranger | As a partner | Verdict |
 |---|---|---|---|
-| [Tenant Records](https://tenant-records-nyc.vercel.app) | Look up a building's open claims | Answers with record numbers and dates | **Ahead of Alza's partner**, which is a demo shop |
-| [Housing Code](https://housing-code-nyc.vercel.app) | Work out day 70 and read the rule | Rule with its source and date read | **Ahead**: useful with no AI |
-| [Tenant Forms](https://tenant-forms-nyc.vercel.app) | Find the office and wording | Wording and office for one borough | **Equal.** Smallest of the three. Four boroughs have no confirmed email |
+| [Tenant Records](https://tenant-records.kyisaiah47.dev) | Look up a building's open claims | Answers with record numbers and dates | **Ahead of Alza's partner**, which is a demo shop |
+| [Housing Code](https://housing-code.kyisaiah47.dev) | Work out day 70 and read the rule | Rule with its source and date read | **Ahead**: useful with no AI |
+| [Tenant Forms](https://tenant-forms.kyisaiah47.dev) | Find the office and wording | Wording and office for one borough | **Equal.** Smallest of the three. Four boroughs have no confirmed email |
 
 ## The four judging points
 
@@ -66,7 +66,7 @@ Nine more winners were read in code only: [`research/implementation-study.md`](r
 |---|---|---|---|
 | Wrong dates from the AI went unmarked. Plainletter and Tally check theirs | Technology, Idea | Plain code reads every AI reply and marks each number, date and day count | Behind, now **equal**. It does not judge other words, or a real number from the wrong repair |
 | No city-wide view. Instanter shows its number live | Impact | Live city count and a day-70 chart | Behind, now **ahead** |
-| No quick path for judges. Tally and Instanter have one | Technology, Design | [Judge page](https://still-broken-nyc.vercel.app/judges.html) with live checks and no key | Behind, now **equal** |
+| No quick path for judges. Tally and Instanter have one | Technology, Design | [Judge page](https://kyisaiah47.dev/hackathons/still-broken/judges.html) with live checks and no key | Behind, now **equal** |
 | No score on unseen cases | Technology | A new set of 30 real records in six languages, with each miss listed | Behind, now **equal** |
 | Helper sites were bare pages | Design, Technology | Each does its job for a person too | Behind, now **ahead** |
 | One language, no audio. Before The Vote has both | Design | Spanish pages and read-aloud | Behind, now **equal** |

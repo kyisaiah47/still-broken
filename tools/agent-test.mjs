@@ -7,7 +7,7 @@ import {readFile, writeFile} from "node:fs/promises";
 import {createRequire} from "node:module";
 import {ask as askModel} from "./model.mjs";
 const {chromium} = createRequire(`${process.env.PLAYWRIGHT}/`)("playwright-core");
-const SITE = process.argv[2] ?? "https://still-broken-nyc.vercel.app/";
+const SITE = process.argv[2] ?? "https://kyisaiah47.dev/hackathons/still-broken/";
 const ONLY = process.env.ONLY?.split(",");
 
 const RULE = `You are the model behind a chat API. Reply with one JSON object and nothing else: {"content": "text for the user, or empty", "tool_calls": [{"name": "tool name", "arguments": {}}]}. Use tool_calls only for tools listed under TOOLS. Leave it empty when you answer. After a tool call you get its result in the next request.`;
